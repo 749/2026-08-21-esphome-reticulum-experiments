@@ -1,0 +1,104 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+DATA,factory_mac,a4:cf:12:24:94:00
+DATA,softap_mac,a4:cf:12:24:94:01
+DATA,espnow_logical_mac,e6:84:23:d9:9d:10
+DATA,espnow_complete_mac,e6:84:23:d9:9d:10
+DATA,espnow_start_mac,e6:84:23:d9:9d:11
+DATA,espnow_continuation_mac,e6:84:23:d9:9d:12
+METRIC,mac_switch,0,767,1,1
+00:00:00.174 [INF] Total SRAM: 325648 bytes
+00:00:00.178 [INF] Free SRAM: 249764 bytes
+00:00:00.182 [INF] Total PSRAM: 0 bytes
+00:00:00.186 [INF] Total flash: 0 bytes
+00:00:00.189 [INF] Free flash: 0 bytes
+00:00:00.194 [INF] Starting Transport...
+00:00:00.198 [INF] Transport starting...
+00:00:00.201 [VRB] No cache directory, creating...
+00:00:00.209 [INF] Transport mode is disabled
+METRIC,mixed_rns_ready,1
+METRIC,free_heap_setup,245744
+METRIC,rns_pack_us,68975,8,115
+METRIC,mac_switch,0,244,1,1
+METRIC,tx_frame,0,115,1
+MIXED_RNS,send,target=A,length=8,ok=1
+METRIC,tx_ack,0,1,3827
+METRIC,mac_switch,0,142,1,1
+METRIC,transport_send_us,5306
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,352242,target=A,origin=c0,sequence=0,length=8
+METRIC,rns_pack_us,68617,8,115
+METRIC,mac_switch,0,213,1,1
+METRIC,tx_frame,0,115,1
+MIXED_RNS,send,target=B,length=8,ok=1
+METRIC,tx_ack,0,1,2615
+METRIC,mac_switch,0,131,1,1
+METRIC,transport_send_us,5103
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,349545,target=B,origin=c0,sequence=1,length=8
+METRIC,rns_pack_us,69232,383,483
+METRIC,mac_switch,1,978,1,1
+METRIC,tx_frame,0,250,1
+MIXED_RNS,send,target=A,length=383,ok=1
+METRIC,tx_ack,0,1,4593
+METRIC,mac_switch,2,762,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,3792
+METRIC,mac_switch,0,734,1,1
+METRIC,transport_send_us,12502
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,359857,target=A,origin=c0,sequence=2,length=383
+METRIC,rns_pack_us,69261,383,483
+METRIC,mac_switch,1,799,1,1
+METRIC,tx_frame,0,250,1
+MIXED_RNS,send,target=B,length=383,ok=1
+METRIC,tx_ack,0,1,4798
+METRIC,mac_switch,2,833,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,3850
+METRIC,mac_switch,0,718,1,1
+METRIC,transport_send_us,14935
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,363626,target=B,origin=c0,sequence=3,length=383
+METRIC,rx_complete_bytes,115
+MIXED_RNS,rx,origin=a1,sequence=0,length=8,exact=1
+METRIC,mac_switch,0,254,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,4357
+METRIC,mac_switch,0,132,1,1
+METRIC,transport_send_us,5632
+METRIC,rx_complete_bytes,483
+MIXED_RNS,rx,origin=a1,sequence=1,length=383,exact=1
+METRIC,mac_switch,0,192,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,2398
+METRIC,mac_switch,0,148,1,1
+METRIC,transport_send_us,4655
+METRIC,rx_complete_bytes,115
+MIXED_RNS,rx,origin=b1,sequence=0,length=8,exact=1
+METRIC,mac_switch,0,202,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,2429
+METRIC,mac_switch,0,129,1,1
+METRIC,transport_send_us,3613
+METRIC,rx_complete_bytes,483
+MIXED_RNS,rx,origin=b1,sequence=1,length=383,exact=1
+METRIC,mac_switch,0,195,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,2411
+METRIC,mac_switch,0,131,1,1
+METRIC,transport_send_us,3609
+MIXED_RNS,summary,4,4,4,4,0,0
+METRIC,free_heap_final,243524

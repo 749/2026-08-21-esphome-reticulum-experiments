@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esphome-reticulum-gateway"
+version = "0.1.0"
+description = "ESPHome Native API TCP transport gateway over Reticulum Buffer"
+requires-python = ">=3.11"
+dependencies = [
+  "aioesphomeapi==42.8.0",
+  "pyserial==3.5",
+  "PyYAML==6.0.2",
+  "rns==1.4.2",
+]
+
+[project.scripts]
+esphome-reticulum-gateway = "esphome_reticulum_gateway.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["esphome_reticulum_gateway*"]

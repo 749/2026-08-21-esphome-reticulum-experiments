@@ -1,0 +1,123 @@
+diff --git a/src/microReticulum/Cryptography/Ed25519.h b/src/microReticulum/Cryptography/Ed25519.h
+index d1ff1ca..c4987d7 100644
+--- a/src/microReticulum/Cryptography/Ed25519.h
++++ b/src/microReticulum/Cryptography/Ed25519.h
+@@ -19,6 +19,7 @@
+ #include <Ed25519.h>
+ 
+ #include <memory>
++#include <stdexcept>
+ 
+ /*
+ 
+@@ -76,6 +77,13 @@ namespace RNS { namespace Cryptography {
+ 			// derive public key from private key
+ 			Ed25519::derivePublicKey(_publicKey.writable(32), _privateKey.data());
+ 		}
++		Ed25519PrivateKey(const Bytes& privateKey, const Bytes& publicKey) {
++			if (privateKey.size() != 32 || publicKey.size() != 32) {
++				throw std::invalid_argument("Cached Ed25519 key sizes must be 32 bytes");
++			}
++			_privateKey = privateKey;
++			_publicKey = publicKey;
++		}
+ 		~Ed25519PrivateKey() {}
+ 
+ 	public:
+@@ -90,6 +98,9 @@ namespace RNS { namespace Cryptography {
+ 		static inline Ptr from_private_bytes(const Bytes& privateKey) {
+ 			return Ptr(new Ed25519PrivateKey(privateKey));
+ 		}
++		static inline Ptr from_private_bytes(const Bytes& privateKey, const Bytes& publicKey) {
++			return Ptr(new Ed25519PrivateKey(privateKey, publicKey));
++		}
+ 
+ 		inline const Bytes& private_bytes() {
+ 			return _privateKey;
+diff --git a/src/microReticulum/Cryptography/X25519.h b/src/microReticulum/Cryptography/X25519.h
+index 738908f..83d8263 100644
+--- a/src/microReticulum/Cryptography/X25519.h
++++ b/src/microReticulum/Cryptography/X25519.h
+@@ -102,6 +102,13 @@ namespace RNS { namespace Cryptography {
+ 				Curve25519::dh1(_publicKey.writable(32), _privateKey.writable(32));
+ 			}
+ 		}
++		X25519PrivateKey(const Bytes& privateKey, const Bytes& publicKey) {
++			if (privateKey.size() != 32 || publicKey.size() != 32) {
++				throw std::invalid_argument("Cached X25519 key sizes must be 32 bytes");
++			}
++			_privateKey = privateKey;
++			_publicKey = publicKey;
++		}
+ 		~X25519PrivateKey() {}
+ 
+ 	public:
+@@ -124,6 +131,9 @@ namespace RNS { namespace Cryptography {
+ 		static inline Ptr from_private_bytes(const Bytes& privateKey) {
+ 			return Ptr(new X25519PrivateKey(privateKey));
+ 		}
++		static inline Ptr from_private_bytes(const Bytes& privateKey, const Bytes& publicKey) {
++			return Ptr(new X25519PrivateKey(privateKey, publicKey));
++		}
+ 
+ /*
+ 		inline const Bytes private_bytes() {
+diff --git a/src/microReticulum/Identity.cpp b/src/microReticulum/Identity.cpp
+index bbe69cb..9ce2c28 100644
+--- a/src/microReticulum/Identity.cpp
++++ b/src/microReticulum/Identity.cpp
+@@ -106,19 +106,33 @@ Load a private key into the instance.
+ :returns: True if the key was loaded, otherwise False.
+ */
+ bool Identity::load_private_key(const Bytes& prv_bytes) {
++	return load_private_key(prv_bytes, {Bytes::NONE});
++}
++
++bool Identity::load_private_key(const Bytes& prv_bytes, const Bytes& cached_pub_bytes) {
+ 	assert(_object);
+ 
+ 	try {
++		if (prv_bytes.size() != Type::Identity::KEYSIZE/8) {
++			throw std::invalid_argument("Private identity key must be 64 bytes");
++		}
++		if (cached_pub_bytes && cached_pub_bytes.size() != Type::Identity::KEYSIZE/8) {
++			throw std::invalid_argument("Cached public identity key must be 64 bytes");
++		}
+ 
+ 		//p self.prv_bytes     = prv_bytes[:Identity.KEYSIZE//8//2]
+ 		_object->_prv_bytes     = prv_bytes.left(Type::Identity::KEYSIZE/8/2);
+-		_object->_prv           = X25519PrivateKey::from_private_bytes(_object->_prv_bytes);
++		_object->_prv           = cached_pub_bytes
++			? X25519PrivateKey::from_private_bytes(_object->_prv_bytes, cached_pub_bytes.left(32))
++			: X25519PrivateKey::from_private_bytes(_object->_prv_bytes);
+ 		assert(_object->_prv);
+ 		//TRACEF("Identity::load_private_key: prv bytes:     %s", _object->_prv_bytes.toHex().c_str());
+ 
+ 		//p self.sig_prv_bytes = prv_bytes[Identity.KEYSIZE//8//2:]
+ 		_object->_sig_prv_bytes = prv_bytes.mid(Type::Identity::KEYSIZE/8/2);
+-		_object->_sig_prv       = Ed25519PrivateKey::from_private_bytes(_object->_sig_prv_bytes);
++		_object->_sig_prv       = cached_pub_bytes
++			? Ed25519PrivateKey::from_private_bytes(_object->_sig_prv_bytes, cached_pub_bytes.mid(32))
++			: Ed25519PrivateKey::from_private_bytes(_object->_sig_prv_bytes);
+ 		assert(_object->_sig_prv);
+ 		//TRACEF("Identity::load_private_key: sig prv bytes: %s", _object->_sig_prv_bytes.toHex().c_str());
+ 
+diff --git a/src/microReticulum/Identity.h b/src/microReticulum/Identity.h
+index 8fdce81..5c3eb74 100644
+--- a/src/microReticulum/Identity.h
++++ b/src/microReticulum/Identity.h
+@@ -89,6 +89,7 @@ namespace RNS {
+ 			return _object->_pub_bytes + _object->_sig_pub_bytes;
+ 		}
+ 		bool load_private_key(const Bytes& prv_bytes);
++		bool load_private_key(const Bytes& prv_bytes, const Bytes& cached_pub_bytes);
+ 		void load_public_key(const Bytes& pub_bytes);
+ 		inline void update_hashes() {
+ 			assert(_object);
+@@ -205,4 +206,4 @@ namespace RNS {
+ 	friend class Transport;
+ 	};
+ 
+-}
+\ No newline at end of file
++}

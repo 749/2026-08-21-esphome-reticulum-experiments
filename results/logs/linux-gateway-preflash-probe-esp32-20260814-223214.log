@@ -1,0 +1,41 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+DATA,factory_mac,a4:cf:12:24:94:00
+DATA,softap_mac,a4:cf:12:24:94:01
+DATA,espnow_logical_mac,e6:84:23:d9:9d:10
+DATA,espnow_complete_mac,e6:84:23:d9:9d:10
+DATA,espnow_start_mac,e6:84:23:d9:9d:11
+DATA,espnow_continuation_mac,e6:84:23:d9:9d:12
+METRIC,mac_switch,0,731,1,1
+00:00:00.176 [INF] Total SRAM: 321464 bytes
+00:00:00.181 [INF] Free SRAM: 245580 bytes
+00:00:00.184 [INF] Total PSRAM: 0 bytes
+00:00:00.188 [INF] Total flash: 0 bytes
+00:00:00.192 [INF] Free flash: 0 bytes
+00:00:00.196 [INF] Starting Transport...
+00:00:00.200 [INF] Transport starting...
+00:00:00.204 [VRB] No cache directory, creating...
+00:00:00.212 [INF] Transport mode is disabled
+IDENTITY_GATE,node=A,public=fd48f23ef47e1f185f29f0d186c2d89702dc4dc60f967551393de7cf85560739066e89d8bdd6c0db8d82e0b204e6d9db2671f080d710fa96c30cb4cb0936b33d,destination=885c5e8046967bd1b7ec4284536acf7e,complete_mac=96:6b:ec:65:f3:2c
+IDENTITY_GATE,node=B,public=816491a044f014012f17c0bb59323f4676024ea21e0d2bb000c43a6f4fedd41c1bf2e6d4cbf91c7d7918b3c1522859fb683d299006d8c95915b905c22e495f08,destination=c1f9a9751517544ba902b9c9c1be6d51,complete_mac=0a:62:f2:56:fd:c8
+IDENTITY_GATE,node=CONTROLLER,public=bf9a83a93e8b7d557155485876799c3021ef9675c769fa89f2c79ef1ec213531e1fc434bfb894883377d08a7c0e14d6482805d3ded8cc250e9375c3fc4a5bc02,destination=cc2ff96ae486eeda8b6e6d5e0b20dd17,complete_mac=e6:84:23:d9:9d:10
+IDENTITY_GATE,assert,identity_A_ne_B=1,destination_A_ne_B=1,complete_mac_A_ne_B=1,all_unique=1
+IDENTITY_GATE,local,public=bf9a83a93e8b7d557155485876799c3021ef9675c769fa89f2c79ef1ec213531e1fc434bfb894883377d08a7c0e14d6482805d3ded8cc250e9375c3fc4a5bc02,destination=cc2ff96ae486eeda8b6e6d5e0b20dd17
+METRIC,mixed_rns_ready,1
+METRIC,free_heap_setup,241560
+METRIC,rns_pack_us,69019,8,115
+METRIC,rns_send,transaction=1,packet_hash=6153081999531c0c2391624b97e0b84880eed54ee5315157037fb044affd5be9,raw_length=115,raw_sha256=d53092e5c8a3de89,attempt=1,identical=1
+METRIC,injected_data_tx_drop,1
+ENDURANCE,controller_send,1,target=A,length=8,at=3083,prev_proof=0,leaf_response=0,last_radio_tx=0,queue=0,slots=0

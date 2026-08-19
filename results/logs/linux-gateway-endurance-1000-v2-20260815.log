@@ -1,0 +1,14 @@
+METRIC,checkpoint,transactions=100,failures=0,responses=100,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+METRIC,checkpoint,transactions=200,failures=0,responses=200,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+METRIC,checkpoint,transactions=300,failures=0,responses=300,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+METRIC,checkpoint,transactions=400,failures=0,responses=400,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+METRIC,checkpoint,transactions=500,failures=0,responses=500,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+METRIC,checkpoint,transactions=600,failures=0,responses=600,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+METRIC,checkpoint,transactions=700,failures=0,responses=700,invalid=0,duplicates=0,wrong_destination=0,rss_kb=358356
+ERROR,retry_exhaustion,transaction=788,target=A,attempts=7
+METRIC,checkpoint,transactions=800,failures=1,responses=800,invalid=0,duplicates=0,wrong_destination=1,rss_kb=358356
+METRIC,checkpoint,transactions=900,failures=1,responses=900,invalid=0,duplicates=0,wrong_destination=1,rss_kb=358356
+METRIC,checkpoint,transactions=1000,failures=1,responses=1000,invalid=0,duplicates=0,wrong_destination=1,rss_kb=358356
+METRIC,retry_distribution,attempt1=908,attempt2=72,attempt3=19,attempt4=0,attempt5=0,attempt6=0,attempt7=1
+METRIC,linux_gateway_endurance,transactions=1000,logical_deliveries=1999,failures=1,responses=1000,response_timeouts=0,invalid=0,duplicates=0,wrong_destination=1,replay_suppressed=13,serial_inbound_drops=0,modem_queue_drops=0,modem_tx_frames=5808,modem_rx_frames=5369,rss_start_kb=358356,rss_end_kb=358356,elapsed_s=1234.590
+METRIC,linux_gateway_endurance_pass,0

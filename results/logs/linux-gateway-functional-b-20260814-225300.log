@@ -1,0 +1,9 @@
+EVENT,linux_tx,target=B,sequence=1,plaintext=8,raw=115,raw_hash=3a348484b002a4bb
+METRIC,linux_to_b_8,1,attempts=1,raw=115
+EVENT,linux_tx,target=B,sequence=2,plaintext=383,raw=483,raw_hash=8256ad7a857aa022
+EVENT,linux_rx,length=383,raw_hash=609a6cf4b38bec16
+METRIC,linux_to_b_383,1,attempts=1,raw=483
+EVENT,linux_rx,length=8,raw_hash=aa3158a078416336
+METRIC,b_to_linux_received,2
+METRIC,modem_radio,rx_frames=17,rx_packets=14,rx_fragments=3,rx_queue_drop=0,tx_frames=17,tx_packets=13,tx_callback_fail=0
+METRIC,linux_interface,rx_bytes=764,tx_bytes=764,inbound_drops=0

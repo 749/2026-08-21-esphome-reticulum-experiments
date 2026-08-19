@@ -1,0 +1,30 @@
+esphome:
+  name: rns-test
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          ESP_LOGI("metrics", "METRIC,cpu_freq_mhz,%u", ESP.getCpuFreqMHz());
+          ESP_LOGI("metrics", "METRIC,esphome_ready_free_heap,%u", ESP.getFreeHeap());
+          ESP_LOGI("metrics", "METRIC,esphome_ready_largest_block,%u", ESP.getMaxFreeBlockSize());
+          ESP_LOGI("metrics", "METRIC,esphome_ready_fragmentation_pct,%u", ESP.getHeapFragmentation());
+
+esp8266:
+  board: d1_mini
+  framework:
+    version: recommended
+
+logger:
+
+sensor:
+  - platform: uptime
+    name: Uptime
+
+binary_sensor:
+  - platform: gpio
+    pin: D1
+    name: Test Input
+
+deep_sleep:
+  run_duration: 10s
+  sleep_duration: 60s

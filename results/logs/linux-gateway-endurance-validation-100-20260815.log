@@ -1,0 +1,4 @@
+METRIC,checkpoint,transactions=100,failures=0,responses=100,invalid=0,duplicates=0,wrong_destination=0,rss_kb=357216
+METRIC,retry_distribution,attempt1=92,attempt2=7,attempt3=1,attempt4=0,attempt5=0,attempt6=0,attempt7=0
+METRIC,linux_gateway_endurance,transactions=100,logical_deliveries=200,failures=0,responses=100,response_timeouts=0,invalid=0,duplicates=0,wrong_destination=0,replay_suppressed=0,serial_inbound_drops=0,modem_queue_drops=0,modem_tx_frames=3073,modem_rx_frames=2842,rss_start_kb=357216,rss_end_kb=357216,elapsed_s=110.451
+METRIC,linux_gateway_endurance_pass,1

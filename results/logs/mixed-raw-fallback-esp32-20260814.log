@@ -1,0 +1,7 @@
+Script started on 2026-08-14 09:17:59+02:00 [COMMAND=".venv/bin/pio device monitor -p /dev/ttyUSB0 -b 115200" <not executed on terminal>]
+--- Terminal on /dev/ttyUSB0 | 115200 8-N-1
+--- Available filters and text transformations: debug, default, direct, esp8266_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+
+Script done on 2026-08-14 09:18:41+02:00 [COMMAND_EXIT_CODE="0"]

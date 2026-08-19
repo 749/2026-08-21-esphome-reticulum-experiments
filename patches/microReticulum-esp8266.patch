@@ -1,0 +1,19 @@
+diff --git a/src/microReticulum/Log.h b/src/microReticulum/Log.h
+index 6760951..c2e44d3 100644
+--- a/src/microReticulum/Log.h
++++ b/src/microReticulum/Log.h
+@@ -174,0 +175 @@ namespace RNS {
++#if !defined(ARDUINO_ARCH_ESP8266)
+@@ -175,0 +177 @@ namespace RNS {
++#endif
+@@ -184,0 +187 @@ namespace RNS {
++#if !defined(ARDUINO_ARCH_ESP8266)
+@@ -185,0 +189 @@ namespace RNS {
++#endif
+diff --git a/src/microReticulum/Transport.h b/src/microReticulum/Transport.h
+index 4ce06bd..feaea01 100644
+--- a/src/microReticulum/Transport.h
++++ b/src/microReticulum/Transport.h
+@@ -91 +91 @@ namespace RNS {
+-		using PersistedBytesList = microStore::TypedKeyStore<Bytes, PathStore>;
++		using PersistedBytesList = microStore::TypedKeyStore<Bytes, BytesStore>;

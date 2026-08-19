@@ -1,0 +1,80 @@
+substitutions:
+  node_name: api-reticulum-node
+  node_variant: "1"
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [rns_api_transport]
+
+esphome:
+  name: ${node_name}
+  includes:
+    - ../src/espnow_identity_mac.h
+    - ../firmware/esp32-modem/src/mac_role_reassembly.h
+    - ../src/mac_role_espnow_interface.h
+  libraries:
+    - ESP8266WiFi
+    - microReticulum=symlink://../upstream/microReticulum
+    - microStore=symlink://../upstream/microStore
+    - Crypto=symlink://../upstream/Crypto
+  platformio_options:
+    board_build.f_cpu: 160000000L
+    build_unflags: [-fno-exceptions]
+    build_flags:
+      - -DPIO_FRAMEWORK_ARDUINO_ENABLE_EXCEPTIONS
+      - -fexceptions
+      - -DRNS_LOG_LEVEL=0
+      - -DRNS_PERSIST_PATHS=0
+      - -DRNS_PERSIST_KNOWN_DESTINATIONS=0
+      - -DRNS_PERSIST_HASHLIST=0
+      - -DRNS_PATH_TABLE_MAX=4
+      - -DRNS_HASHLIST_MAX=16
+      - -DRNS_API_NODE_VARIANT=${node_variant}
+
+esp8266:
+  board: d1_mini
+  framework:
+    version: recommended
+
+logger:
+
+network:
+
+mdns:
+  disabled: true
+
+api:
+  id: reticulum_api_server
+  reboot_timeout: 0s
+  batch_delay: 25ms
+
+sensor:
+  - platform: template
+    id: proof_sensor
+    name: Proof Sensor
+    update_interval: never
+
+binary_sensor:
+  - platform: template
+    id: proof_binary_sensor
+    name: Proof Binary Sensor
+
+switch:
+  - platform: template
+    id: proof_switch
+    name: Proof Switch
+    optimistic: true
+
+interval:
+  - interval: 2s
+    then:
+      - lambda: |-
+          id(proof_sensor).publish_state(21.5f);
+          id(proof_sensor).publish_state(22.5f);
+          id(proof_binary_sensor).publish_state(true);
+          id(proof_binary_sensor).publish_state(false);
+
+rns_api_transport:
+  api_id: reticulum_api_server

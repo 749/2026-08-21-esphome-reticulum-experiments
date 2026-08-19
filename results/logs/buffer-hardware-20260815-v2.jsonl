@@ -1,0 +1,6 @@
+EVENT,announce,destination=3d63973d1c90c582592fbeadf4a83c7f
+EVENT,announce,destination=3d63973d1c90c582592fbeadf4a83c7f
+EVENT,link_established,rtt=0.399536,channel_mdu=425,buffer_mdu=417
+EVENT,injected_channel_data_drop,count=1
+METRIC,buffer_payload,index=1,length=20,sent=20,received_total=0,exact=0,sha256=057982582bb7d050d75d12532aa27b04d63c40c9fde90f517553b60eb02403bb
+RESULT,FAIL,reason=stream_mismatch

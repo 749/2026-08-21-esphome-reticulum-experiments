@@ -1,0 +1,214 @@
+diff --git a/src/microReticulum/Destination.cpp b/src/microReticulum/Destination.cpp
+index 33064ef..31321c9 100644
+--- a/src/microReticulum/Destination.cpp
++++ b/src/microReticulum/Destination.cpp
+@@ -409,11 +409,12 @@ bool Destination::deregister_request_handler(const Bytes& path) {
+ 	return (_object->_request_handlers.erase(path_hash) > 0);
+ }
+ 
+-void Destination::receive(const Packet& packet) {
++bool Destination::receive(const Packet& packet) {
+ 	assert(_object);
+ 	if (packet.packet_type() == Type::Packet::LINKREQUEST) {
+ 		Bytes plaintext(packet.data());
+ 		incoming_link_request(plaintext, packet);
++		return true;
+ 	}
+ 	else {
+ 		// CBA TODO Why isn't the Packet decrypting itself?
+@@ -439,8 +440,10 @@ void Destination::receive(const Packet& packet) {
+ 					}
+ 				}
+ 			}
++			return true;
+ 		}
+ 	}
++	return false;
+ }
+ 
+ void Destination::incoming_link_request(const Bytes& data, const Packet& packet) {
+diff --git a/src/microReticulum/Destination.h b/src/microReticulum/Destination.h
+index c3bfc46..33d987e 100644
+--- a/src/microReticulum/Destination.h
++++ b/src/microReticulum/Destination.h
+@@ -206,7 +206,7 @@ namespace RNS {
+ 			_object->_proof_strategy = proof_strategy;
+ 		}
+ 
+-		void receive(const Packet& packet);
++		bool receive(const Packet& packet);
+ 		void incoming_link_request(const Bytes& data, const Packet& packet);
+ 
+ 		virtual const Bytes encrypt(const Bytes& data);
+@@ -291,4 +291,4 @@ namespace RNS {
+ 
+ 	};
+ 
+-}
+\ No newline at end of file
++}
+diff --git a/src/microReticulum/Packet.cpp b/src/microReticulum/Packet.cpp
+index ebfce55..cae2cbc 100644
+--- a/src/microReticulum/Packet.cpp
++++ b/src/microReticulum/Packet.cpp
+@@ -519,6 +519,23 @@ PacketReceipt Packet::receipt_send() {
+ 	}
+ }
+ 
++/*
++Re-sends the byte-identical packed packet and creates a fresh receipt for the
++same packet hash. This is deliberately separate from resend(), whose reference
++Reticulum semantics repack encrypted packets with fresh ciphertext.
++*/
++PacketReceipt Packet::receipt_resend() {
++	assert(_object);
++	if (!_object->_sent || !_object->_packed) {
++		throw std::logic_error("Packet was not previously sent and packed");
++	}
++	if (Transport::outbound(*this)) {
++		return _object->_receipt;
++	}
++	ERROR("No interfaces could process the byte-identical outbound retry");
++	return {Type::NONE};
++}
++
+ /*
+ Re-sends the packet.
+ 
+@@ -1105,4 +1122,4 @@ void ArduinoJson::convertFromJson(JsonVariantConst src, RNS::Packet& dst) {
+ 		dst = {RNS::Type::NONE};
+ 	}
+ }
+-*/
+\ No newline at end of file
++*/
+diff --git a/src/microReticulum/Packet.h b/src/microReticulum/Packet.h
+index 303025b..d02c461 100644
+--- a/src/microReticulum/Packet.h
++++ b/src/microReticulum/Packet.h
+@@ -274,6 +274,7 @@ namespace RNS {
+ 		void pack();
+ 		bool unpack();
+ 		PacketReceipt receipt_send();
++		PacketReceipt receipt_resend();
+ 		bool resend();
+ 		void prove(const Destination& destination = {Type::NONE});
+ 
+diff --git a/src/microReticulum/Transport.cpp b/src/microReticulum/Transport.cpp
+index 8c64da3..25b9255 100644
+--- a/src/microReticulum/Transport.cpp
++++ b/src/microReticulum/Transport.cpp
+@@ -119,6 +119,10 @@ extern "C" volatile int rns_diag_inbound_value = 0;
+ /*static*/ Transport::BytesStore Transport::_packet_hash_store;
+ #endif
+ /*static*/ Transport::PersistedBytesList Transport::_packet_hashlist(Transport::_packet_hash_store);
++/*static*/ std::list<Transport::ProvenPacket> Transport::_locally_proven_packets;
++/*static*/ uint32_t Transport::_duplicate_packet_seen = 0;
++/*static*/ uint32_t Transport::_duplicate_packet_suppressed = 0;
++/*static*/ uint32_t Transport::_duplicate_proof_replayed = 0;
+ /*static*/ std::list<PacketReceipt> Transport::_receipts;
+ 
+ /*static*/ Transport::AnnounceTable Transport::_announce_table;
+@@ -1865,7 +1869,35 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 		}
+ 	}
+ 	if (accept) {
+-		accept = packet_filter(packet);
++		bool locally_replayed = false;
++		for (auto& proven : _locally_proven_packets) {
++			if (proven.first == packet.packet_hash() &&
++				packet.packet_type() == Type::Packet::DATA &&
++				packet.destination_hash() == proven.second.hash() &&
++				packet.destination_type() == proven.second.type()) {
++				// The original copy was authenticated, decrypted and accepted by
++				// this exact local destination. Suppress application redispatch,
++				// but regenerate its proof so a lost proof can be recovered. Check
++				// this before the general hash filter because its bounded history
++				// can evict a locally proven packet while a delayed copy is in flight.
++				packet.destination(proven.second);
++				packet.prove();
++				++_duplicate_packet_seen;
++				++_duplicate_packet_suppressed;
++				++_duplicate_proof_replayed;
++				locally_replayed = true;
++				break;
++			}
++		}
++		if (locally_replayed) {
++			accept = false;
++		}
++		else {
++			accept = packet_filter(packet);
++			if (!accept) {
++			++_duplicate_packet_seen;
++			}
++		}
+ 	}
+ #if defined(RNS_DIAG_INBOUND)
+ 	rns_diag_inbound_stage = 3;
+@@ -2891,23 +2923,32 @@ TRACEF("path_announce_emitted=%lu", path_announce_emitted);
+ 					if (destination.type() == packet.destination_type()) {
+ 						TRACEF("Transport::inbound: Packet destination type %d matched, processing", packet.destination_type());
+ 						packet.destination(destination);
+-						destination.receive(packet);
++						const bool delivered = destination.receive(packet);
++						bool should_prove = false;
+ 
+-						if (destination.proof_strategy() == Type::Destination::PROVE_ALL) {
+-							packet.prove();
++						if (delivered && destination.proof_strategy() == Type::Destination::PROVE_ALL) {
++							should_prove = true;
+ 						}
+-						else if (destination.proof_strategy() == Type::Destination::PROVE_APP) {
++						else if (delivered && destination.proof_strategy() == Type::Destination::PROVE_APP) {
+ 							if (destination.callbacks()._proof_requested) {
+ 								try {
+-									if (destination.callbacks()._proof_requested(packet)) {
+-										packet.prove();
+-									}
++									should_prove = destination.callbacks()._proof_requested(packet);
+ 								}
+ 								catch (const std::exception& e) {
+ 									ERRORF("Error while executing proof request callback. The contained exception was: %s", e.what());
+ 								}
+ 							}
+ 						}
++						if (should_prove) {
++							for (auto it = _locally_proven_packets.begin(); it != _locally_proven_packets.end();) {
++								if (it->first == packet.packet_hash()) it = _locally_proven_packets.erase(it);
++								else ++it;
++							}
++							_locally_proven_packets.push_back({packet.packet_hash(), destination});
++							while (_locally_proven_packets.size() > RNS_HASHLIST_MAX)
++								_locally_proven_packets.pop_front();
++							packet.prove();
++						}
+ 					}
+ 					else {
+ 						RNS_DIAG_METRIC("destination_type_match", 0);
+diff --git a/src/microReticulum/Transport.h b/src/microReticulum/Transport.h
+index feaea01..9102c2e 100644
+--- a/src/microReticulum/Transport.h
++++ b/src/microReticulum/Transport.h
+@@ -540,6 +540,9 @@ namespace RNS {
+ 		inline static const std::set<Destination>& control_destinations() { return _control_destinations; }
+ 		inline static const std::set<Bytes>& control_hashes() { return _control_hashes; }
+ 		inline static const PersistedBytesList& packet_hashlist() { return _packet_hashlist; }
++		inline static uint32_t duplicate_packet_seen() { return _duplicate_packet_seen; }
++		inline static uint32_t duplicate_packet_suppressed() { return _duplicate_packet_suppressed; }
++		inline static uint32_t duplicate_proof_replayed() { return _duplicate_proof_replayed; }
+ 		inline static const std::list<PacketReceipt>& receipts() { return _receipts; }
+ 		inline static const TunnelTable& tunnels() { return _tunnels; }
+ 
+@@ -574,6 +577,11 @@ namespace RNS {
+ 		static std::set<Link> _active_links;		// Links that are active
+ 		static BytesStore _packet_hash_store;
+ 		static PersistedBytesList _packet_hashlist;  // Set of packet hashes for duplicate detection
++		using ProvenPacket = std::pair<Bytes, Destination>;
++		static std::list<ProvenPacket> _locally_proven_packets;
++		static uint32_t _duplicate_packet_seen;
++		static uint32_t _duplicate_packet_suppressed;
++		static uint32_t _duplicate_proof_replayed;
+ 		static std::list<PacketReceipt> _receipts;	// Receipts of all outgoing packets for proof processing
+ 
+ 		static AnnounceTable _announce_table;	// A table for storing announces currently waiting to be retransmitted

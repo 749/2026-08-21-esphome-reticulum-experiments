@@ -1,0 +1,1347 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (445) esp_core_dump_flash: Core dump `f—ÖÅcheck failed:
+Calculated checksum='a5765b80'
+Image checksum='ffffffff'
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.061 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.101 [INF] Total SRAM: 328768 bytes
+00:00:00.105 [INF] Free SRAM: 301352 bytes
+00:00:00.109 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.100 [INF] Total SRAM: 328768 bytes
+00:00:00.104 [INF] Free SRAM: 301352 bytes
+00:00:00.108 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+00:00:00.060 [INF] Total SRAM: 328768 bytes
+00:00:00.065 [INF] Free SRAM: 301352 bytes
+00:00:00.069 [INF] Total PSRAM: 0 bytes
+
+abort() was called at PC 0x401672ab on core 1
+
+
+Backtrace: 0x4008368d:0x3ffb2050 0x4008bd51:0x3ffb2070 0x40091129:0x3ffb2090 0x401672ab:0x3ffb2110 0x401672f2:0x3ffb2130 0x40167633:0x3ffb2150 0x400eaaaf:0x3ffb2170 0x400eab75:0x3ffb2190 0x400d412b:0x3ffb21b0 0x40100996:0x3ffb2290
+
+
+
+
+ELF file SHA256: a131666a58506f99
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4

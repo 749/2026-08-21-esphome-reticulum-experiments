@@ -1,0 +1,47 @@
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [rns_leaf]
+
+esphome:
+  name: esp-rns
+  libraries:
+    - ESP8266WiFi
+    - microReticulum=symlink://../upstream/microReticulum
+    - microStore=symlink://../upstream/microStore
+    - Crypto=symlink://../upstream/Crypto
+  platformio_options:
+    board_build.f_cpu: 160000000L
+    build_unflags: [-fno-exceptions]
+    build_flags:
+      - -DPIO_FRAMEWORK_ARDUINO_ENABLE_EXCEPTIONS
+      - -fexceptions
+      - -DRNS_LOG_LEVEL=0
+      - -DRNS_PERSIST_PATHS=0
+      - -DRNS_PERSIST_KNOWN_DESTINATIONS=0
+      - -DRNS_PERSIST_HASHLIST=0
+      - -DRNS_PATH_TABLE_MAX=4
+      - -DRNS_HASHLIST_MAX=16
+
+esp8266:
+  board: d1_mini
+  framework:
+    version: recommended
+
+logger:
+
+sensor:
+  - platform: uptime
+    name: Uptime
+
+binary_sensor:
+  - platform: gpio
+    pin: D1
+    name: Test Input
+
+rns_leaf:
+
+deep_sleep:
+  run_duration: 10s
+  sleep_duration: 60s

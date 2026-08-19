@@ -1,0 +1,157 @@
+diff --git a/src/microReticulum/Destination.cpp b/src/microReticulum/Destination.cpp
+index 4c650b2..33064ef 100644
+--- a/src/microReticulum/Destination.cpp
++++ b/src/microReticulum/Destination.cpp
+@@ -23,10 +23,19 @@
+ #include <time.h>
+ #include <string.h>
+ 
++#if defined(ARDUINO_ARCH_ESP8266) && defined(RNS_DIAG_INBOUND)
++#include <Arduino.h>
++#endif
++
+ using namespace RNS;
+ using namespace RNS::Type::Destination;
+ using namespace RNS::Utilities;
+ 
++#if defined(RNS_DIAG_INBOUND)
++extern "C" volatile int rns_diag_inbound_stage;
++extern "C" volatile int rns_diag_inbound_value;
++#endif
++
+ Destination::Destination(const Identity& identity, const directions direction, const types type, const char* app_name, const char* aspects) : _object(new Object(identity)) {
+ 	assert(_object);
+ 	MEMF("Destination object creating..., this: %p, data: %p", (void*)this, (void*)_object.get());
+@@ -409,6 +418,15 @@ void Destination::receive(const Packet& packet) {
+ 	else {
+ 		// CBA TODO Why isn't the Packet decrypting itself?
+ 		Bytes plaintext(decrypt(packet.data()));
++#if defined(RNS_DIAG_INBOUND)
++		rns_diag_inbound_stage = 6;
++		rns_diag_inbound_value = plaintext ? static_cast<int>(plaintext.size()) : -1;
++#endif
++#if defined(ARDUINO_ARCH_ESP8266) && defined(RNS_DIAG_INBOUND)
++		Serial.printf("DIAG,decrypt_ok,%u\n", plaintext ? 1 : 0);
++		Serial.printf("DIAG,plaintext_bytes,%u\n", static_cast<unsigned>(plaintext.size()));
++		Serial.flush();
++#endif
+ 		//TRACEF("Destination::receive: decrypted data: %s", plaintext.toHex().c_str());
+ 		if (plaintext) {
+ 			if (packet.packet_type() == Type::Packet::DATA) {
+diff --git a/src/microReticulum/Packet.h b/src/microReticulum/Packet.h
+index 33e9bb3..303025b 100644
+--- a/src/microReticulum/Packet.h
++++ b/src/microReticulum/Packet.h
+@@ -101,7 +101,7 @@ namespace RNS {
+ 		//bool validate_proof(const Bytes& proof, const Packet& proof_packet = {Type::NONE});
+ 		bool validate_proof(const Bytes& proof);
+ 		bool validate_proof(const Bytes& proof, const Packet& proof_packet);
+-		inline double get_rtt() { assert(_object); return _object->_concluded_at - _object->_sent_at; }
++		inline double get_rtt() const { assert(_object); return _object->_concluded_at - _object->_sent_at; }
+ 		inline bool is_timed_out() { assert(_object); return ((_object->_sent_at + _object->_timeout) < Utilities::OS::time()); }
+ 		void check_timeout();
+ 
+diff --git a/src/microReticulum/Transport.cpp b/src/microReticulum/Transport.cpp
+index 89b5238..8c64da3 100644
+--- a/src/microReticulum/Transport.cpp
++++ b/src/microReticulum/Transport.cpp
+@@ -36,11 +36,26 @@
+ #include <unistd.h>
+ #include <time.h>
+ 
++#if defined(ARDUINO_ARCH_ESP8266) && defined(RNS_DIAG_INBOUND)
++#include <Arduino.h>
++#define RNS_DIAG_METRIC(name, value) do { \
++	Serial.printf("DIAG,%s,%ld\n", name, static_cast<long>(value)); \
++	Serial.flush(); \
++} while (0)
++#else
++#define RNS_DIAG_METRIC(name, value) do { } while (0)
++#endif
++
+ using namespace RNS;
+ using namespace RNS::Type::Transport;
+ using namespace RNS::Utilities;
+ using namespace RNS::Persistence;
+ 
++#if defined(RNS_DIAG_INBOUND)
++extern "C" volatile int rns_diag_inbound_stage = 0;
++extern "C" volatile int rns_diag_inbound_value = 0;
++#endif
++
+ #ifndef RNS_PATH_TABLE_MAX
+ #define RNS_PATH_TABLE_MAX 100
+ #endif
+@@ -1789,9 +1804,19 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 
+ 	Packet packet(Destination(Type::NONE), raw);
+ 	if (!packet.unpack()) {
++#if defined(RNS_DIAG_INBOUND)
++		rns_diag_inbound_stage = 1;
++#endif
++		RNS_DIAG_METRIC("unpack_ok", 0);
+ 		WARNING("Transport::inbound: Packet unpack failed!");
+ 		return;
+ 	}
++#if defined(RNS_DIAG_INBOUND)
++	rns_diag_inbound_stage = 2;
++#endif
++	RNS_DIAG_METRIC("unpack_ok", 1);
++	RNS_DIAG_METRIC("packet_type", packet.packet_type());
++	RNS_DIAG_METRIC("destination_type", packet.destination_type());
+ #ifndef NDEBUG
+ 	TRACEF("Transport::inbound: packet: %s", packet.debugString().c_str());
+ #endif
+@@ -1842,6 +1867,11 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 	if (accept) {
+ 		accept = packet_filter(packet);
+ 	}
++#if defined(RNS_DIAG_INBOUND)
++	rns_diag_inbound_stage = 3;
++	rns_diag_inbound_value = accept ? 1 : 0;
++#endif
++	RNS_DIAG_METRIC("filter_accept", accept ? 1 : 0);
+ 	if (accept) {
+ 		TRACE("Transport::inbound: Packet accepted by filter");
+ 
+@@ -2238,6 +2268,10 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 				// CBA TODO determine why packet destination hash is being searched in destinations again since we entered this logic becuase it did not exist above
+ 				//if (not any(packet.destination_hash == d.hash for d in Transport.destinations) and packet.hops < Transport.PATHFINDER_M+1):
+ 				auto iter = _destinations.find(packet.destination_hash());
++#if defined(RNS_DIAG_INBOUND)
++				rns_diag_inbound_stage = 4;
++				rns_diag_inbound_value = iter != _destinations.end() ? 1 : 0;
++#endif
+ 				if (iter == _destinations.end() && packet.hops() < (PATHFINDER_M+1)) {
+ 					uint64_t announce_emitted = Transport::announce_emitted(packet);
+ TRACEF("announce_emitted=%lu", announce_emitted);
+@@ -2756,9 +2790,14 @@ TRACEF("path_announce_emitted=%lu", path_announce_emitted);
+ 			if (!packet.transport_id() || packet.transport_id() == _identity.hash()) {
+ 				TRACE("Transport::inbound: Checking if LINKREQUEST is for local destination");
+ 				auto iter = _destinations.find(packet.destination_hash());
++				RNS_DIAG_METRIC("destination_found", iter != _destinations.end() ? 1 : 0);
+ 				if (iter != _destinations.end()) {
+ 					auto& destination = (*iter).second;
+ 					if (destination.type() == packet.destination_type()) {
++#if defined(RNS_DIAG_INBOUND)
++						rns_diag_inbound_stage = 5;
++#endif
++						RNS_DIAG_METRIC("destination_type_match", 1);
+ 						TRACE("Transport::inbound: Found local destination for LINKREQUEST");
+ 
+ 						// MTU clamping. The link request carries the initiator's
+@@ -2871,6 +2910,7 @@ TRACEF("path_announce_emitted=%lu", path_announce_emitted);
+ 					}
+ 					else {
++						RNS_DIAG_METRIC("destination_type_match", 0);
+ 						DEBUGF("Transport::inbound: Packet destination type %d mismatch, ignoring", packet.destination_type());
+ 					}
+ 				}
+ 				else {
+@@ -6115,4 +6155,4 @@ TRACEF("Transport::write_path_table: buffer size %lu bytes", Persistence::_buffe
+ /*static*/ Bytes Transport::get_identity_prv() {
+ 	RNS::Bytes prv_bytes;
+ 	return _identity.get_private_key();
+-}
+\ No newline at end of file
++}

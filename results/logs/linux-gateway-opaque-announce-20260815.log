@@ -1,0 +1,2 @@
+EVENT,opaque_announce,raw=188,raw_sha256=2cecd776e6d47331,tx_packets_before=12,tx_packets_after=13
+METRIC,opaque_announce,1,queue_drops=0,interface_tx_bytes=188

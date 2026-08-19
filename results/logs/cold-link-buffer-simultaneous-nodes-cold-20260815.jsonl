@@ -1,0 +1,196 @@
+{"application": "raw_buffer_echo", "at": 0.438716, "gateway_cold": false, "kind": "matrix_start", "nodes_cold": true, "trials": 10}
+{"at": 0.539047, "kind": "node_reset", "node": "a", "trial": 1}
+{"at": 0.639441, "kind": "node_reset", "node": "b", "trial": 1}
+{"at": 1.011161, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 1}
+{"at": 1.011215, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 1}
+{"at": 1.119119, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 1}
+{"at": 1.119178, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 1}
+{"at": 1.434389, "elapsed_ms": 794.901, "kind": "link_request", "node": "a"}
+{"at": 1.634468, "elapsed_ms": 994.972, "kind": "link_request", "node": "b"}
+{"at": 1.911487, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 1}
+{"at": 1.911536, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 1}
+{"at": 2.034967, "channel_mdu": 425, "elapsed_ms": 1395.474, "kind": "link_active", "node": "a", "rtt_ms": 599.524}
+{"at": 2.119486, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 1}
+{"at": 2.119527, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 1}
+{"at": 2.234988, "channel_mdu": 425, "elapsed_ms": 1595.491, "kind": "link_active", "node": "b", "rtt_ms": 799.036}
+{"at": 3.43623, "elapsed_ms": 2796.717, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 1}
+{"at": 3.512079, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 1}
+{"at": 3.512127, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 1}
+{"at": 3.719996, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 1}
+{"at": 3.720045, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 1}
+{"at": 5.436311, "kind": "node_reset", "node": "a", "trial": 2}
+{"at": 5.536732, "kind": "node_reset", "node": "b", "trial": 2}
+{"at": 5.912859, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 2}
+{"at": 5.912913, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 2}
+{"at": 5.920707, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 2}
+{"at": 6.020771, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 2}
+{"at": 6.637122, "elapsed_ms": 1100.345, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 6.837186, "elapsed_ms": 1300.335, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 7.113229, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 2}
+{"at": 7.113286, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 2}
+{"at": 7.237623, "channel_mdu": 425, "elapsed_ms": 1700.846, "kind": "link_active", "node": "a", "rtt_ms": 500.531}
+{"at": 7.321568, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 2}
+{"at": 7.321603, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 2}
+{"at": 7.437661, "channel_mdu": 425, "elapsed_ms": 1900.811, "kind": "link_active", "node": "b", "rtt_ms": 600.568}
+{"at": 8.638775, "elapsed_ms": 1801.541, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 2}
+{"at": 8.713903, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 2}
+{"at": 8.713952, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 2}
+{"at": 8.922563, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 2}
+{"at": 8.922617, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 2}
+{"at": 10.638906, "kind": "node_reset", "node": "a", "trial": 3}
+{"at": 10.739787, "kind": "node_reset", "node": "b", "trial": 3}
+{"at": 11.114614, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 3}
+{"at": 11.114662, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 3}
+{"at": 11.123749, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 3}
+{"at": 11.223842, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 3}
+{"at": 11.839889, "elapsed_ms": 1100.054, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 12.039945, "elapsed_ms": 1300.053, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 12.315, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 3}
+{"at": 12.315048, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 3}
+{"at": 12.440454, "channel_mdu": 425, "elapsed_ms": 1700.616, "kind": "link_active", "node": "a", "rtt_ms": 500.297}
+{"at": 12.524359, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 3}
+{"at": 12.5244, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 3}
+{"at": 12.640498, "channel_mdu": 425, "elapsed_ms": 1900.603, "kind": "link_active", "node": "b", "rtt_ms": 600.669}
+{"at": 13.841629, "elapsed_ms": 1801.645, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 3}
+{"at": 13.915496, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 3}
+{"at": 13.915539, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 3}
+{"at": 14.124964, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 3}
+{"at": 14.125017, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 3}
+{"at": 15.84177, "kind": "node_reset", "node": "a", "trial": 4}
+{"at": 15.942043, "kind": "node_reset", "node": "b", "trial": 4}
+{"at": 16.316156, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 4}
+{"at": 16.316216, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 4}
+{"at": 16.325715, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 4}
+{"at": 16.425795, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 4}
+{"at": 17.042797, "elapsed_ms": 1100.704, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 17.242839, "elapsed_ms": 1300.688, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 17.516626, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 4}
+{"at": 17.516703, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 4}
+{"at": 17.643364, "channel_mdu": 425, "elapsed_ms": 1701.268, "kind": "link_active", "node": "a", "rtt_ms": 500.914}
+{"at": 17.726353, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 4}
+{"at": 17.726408, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 4}
+{"at": 17.843336, "channel_mdu": 425, "elapsed_ms": 1901.184, "kind": "link_active", "node": "b", "rtt_ms": 600.64}
+{"at": 19.044457, "elapsed_ms": 1801.573, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 4}
+{"at": 19.117269, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 4}
+{"at": 19.117323, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22616,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 4}
+{"at": 19.327081, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 4}
+{"at": 19.327122, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 4}
+{"at": 21.044999, "kind": "node_reset", "node": "a", "trial": 5}
+{"at": 21.145381, "kind": "node_reset", "node": "b", "trial": 5}
+{"at": 21.517883, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 5}
+{"at": 21.517939, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 5}
+{"at": 21.52855, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 5}
+{"at": 21.628622, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 5}
+{"at": 22.245294, "elapsed_ms": 1099.871, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 22.445381, "elapsed_ms": 1299.9, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 22.718284, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 5}
+{"at": 22.718344, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=22224,min=22224,largest=22160,fragmentation=1", "node": "a", "trial": 5}
+{"at": 22.845831, "channel_mdu": 425, "elapsed_ms": 1700.406, "kind": "link_active", "node": "a", "rtt_ms": 500.179}
+{"at": 22.929131, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 5}
+{"at": 22.929192, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 5}
+{"at": 23.045918, "channel_mdu": 425, "elapsed_ms": 1900.435, "kind": "link_active", "node": "b", "rtt_ms": 600.625}
+{"at": 24.247063, "elapsed_ms": 1801.627, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 5}
+{"at": 24.318824, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 5}
+{"at": 24.31888, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=23264,min=20856,largest=20056,fragmentation=14", "node": "a", "trial": 5}
+{"at": 24.52966, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 5}
+{"at": 24.529708, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=19064,fragmentation=16", "node": "b", "trial": 5}
+{"at": 26.247233, "kind": "node_reset", "node": "a", "trial": 6}
+{"at": 26.347568, "kind": "node_reset", "node": "b", "trial": 6}
+{"at": 26.719525, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 6}
+{"at": 26.71959, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 6}
+{"at": 26.73025, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 6}
+{"at": 26.830319, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 6}
+{"at": 27.448086, "elapsed_ms": 1100.454, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 27.648169, "elapsed_ms": 1300.478, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 27.919905, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 6}
+{"at": 27.919961, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 6}
+{"at": 28.048646, "channel_mdu": 425, "elapsed_ms": 1701.014, "kind": "link_active", "node": "a", "rtt_ms": 500.756}
+{"at": 28.130677, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 6}
+{"at": 28.130714, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 6}
+{"at": 28.248659, "channel_mdu": 425, "elapsed_ms": 1900.967, "kind": "link_active", "node": "b", "rtt_ms": 600.603}
+{"at": 29.249574, "elapsed_ms": 1601.349, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 6}
+{"at": 29.320298, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 6}
+{"at": 29.320338, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 6}
+{"at": 29.531068, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 6}
+{"at": 29.53111, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 6}
+{"at": 31.249749, "kind": "node_reset", "node": "a", "trial": 7}
+{"at": 31.350122, "kind": "node_reset", "node": "b", "trial": 7}
+{"at": 31.720844, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 7}
+{"at": 31.720898, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 7}
+{"at": 31.731527, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 7}
+{"at": 31.831579, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 7}
+{"at": 32.450462, "elapsed_ms": 1100.295, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 32.650496, "elapsed_ms": 1300.272, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 32.921187, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 7}
+{"at": 32.921231, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 7}
+{"at": 33.051001, "channel_mdu": 425, "elapsed_ms": 1700.83, "kind": "link_active", "node": "a", "rtt_ms": 500.488}
+{"at": 33.131888, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 7}
+{"at": 33.131932, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 7}
+{"at": 33.251005, "channel_mdu": 425, "elapsed_ms": 1900.779, "kind": "link_active", "node": "b", "rtt_ms": 600.651}
+{"at": 34.452184, "elapsed_ms": 1801.643, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 7}
+{"at": 34.521669, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 7}
+{"at": 34.521711, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 7}
+{"at": 34.732696, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 7}
+{"at": 34.732737, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=19064,fragmentation=16", "node": "b", "trial": 7}
+{"at": 36.452296, "kind": "node_reset", "node": "a", "trial": 8}
+{"at": 36.552681, "kind": "node_reset", "node": "b", "trial": 8}
+{"at": 36.922539, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 8}
+{"at": 36.922595, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 8}
+{"at": 36.933626, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 8}
+{"at": 37.03368, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 8}
+{"at": 37.653171, "elapsed_ms": 1100.452, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 37.853227, "elapsed_ms": 1300.45, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 38.123133, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 8}
+{"at": 38.123184, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 8}
+{"at": 38.253651, "channel_mdu": 425, "elapsed_ms": 1700.931, "kind": "link_active", "node": "a", "rtt_ms": 500.606}
+{"at": 38.334024, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 8}
+{"at": 38.334058, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 8}
+{"at": 38.453671, "channel_mdu": 425, "elapsed_ms": 1900.893, "kind": "link_active", "node": "b", "rtt_ms": 600.549}
+{"at": 39.654925, "elapsed_ms": 1801.643, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 8}
+{"at": 39.723611, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 8}
+{"at": 39.723663, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22616,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 8}
+{"at": 39.934466, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 8}
+{"at": 39.934501, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 8}
+{"at": 41.655097, "kind": "node_reset", "node": "a", "trial": 9}
+{"at": 41.755521, "kind": "node_reset", "node": "b", "trial": 9}
+{"at": 42.125175, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 9}
+{"at": 42.125231, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 9}
+{"at": 42.235031, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 9}
+{"at": 42.235067, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 9}
+{"at": 42.856135, "elapsed_ms": 1100.577, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 43.056177, "elapsed_ms": 1300.561, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 43.325573, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 9}
+{"at": 43.325633, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21480,min=21480,largest=21384,fragmentation=1", "node": "a", "trial": 9}
+{"at": 43.456644, "channel_mdu": 425, "elapsed_ms": 1701.085, "kind": "link_active", "node": "a", "rtt_ms": 500.785}
+{"at": 43.535396, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 9}
+{"at": 43.535441, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 9}
+{"at": 43.656841, "channel_mdu": 425, "elapsed_ms": 1901.223, "kind": "link_active", "node": "b", "rtt_ms": 600.533}
+{"at": 44.857922, "elapsed_ms": 1801.706, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 15, "sent": 15}, "b": {"exact": true, "linked": true, "received": 15, "sent": 15}}, "success": true, "trial": 9}
+{"at": 44.926438, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 9}
+{"at": 44.926489, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=20112,largest=19320,fragmentation=15", "node": "a", "trial": 9}
+{"at": 45.135865, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 9}
+{"at": 45.13591, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 9}
+{"at": 46.858149, "kind": "node_reset", "node": "a", "trial": 10}
+{"at": 46.958507, "kind": "node_reset", "node": "b", "trial": 10}
+{"at": 47.327114, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 10}
+{"at": 47.327174, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 10}
+{"at": 47.436426, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 10}
+{"at": 47.436474, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 10}
+{"at": 48.059112, "elapsed_ms": 1100.564, "kind": "link_request", "node": "a", "source": "cached_path"}
+{"at": 48.259158, "elapsed_ms": 1300.547, "kind": "link_request", "node": "b", "source": "cached_path"}
+{"at": 48.52751, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "a", "trial": 10}
+{"at": 48.527567, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=22224,min=22224,largest=22160,fragmentation=1", "node": "a", "trial": 10}
+{"at": 48.659617, "channel_mdu": 425, "elapsed_ms": 1701.067, "kind": "link_active", "node": "a", "rtt_ms": 500.756}
+{"at": 48.736814, "kind": "node_log", "line": "EVENT,buffer_link_established,count=1,mdu=423", "node": "b", "trial": 10}
+{"at": 48.736854, "kind": "node_log", "line": "METRIC,buffer_heap,phase=buffer_ready,free=21384,min=21384,largest=21296,fragmentation=1", "node": "b", "trial": 10}
+{"at": 48.859718, "channel_mdu": 425, "elapsed_ms": 1901.103, "kind": "link_active", "node": "b", "rtt_ms": 600.594}
+{"at": 52.028386, "kind": "node_log", "line": "METRIC,buffer_traffic,rx=16,tx=16,pending=0,channel_pending=0", "node": "a", "trial": 10}
+{"at": 52.028449, "kind": "node_log", "line": "METRIC,buffer_heap,phase=traffic,free=22544,min=20856,largest=20056,fragmentation=11", "node": "a", "trial": 10}
+{"at": 52.037509, "kind": "node_log", "line": "METRIC,buffer_traffic,rx=0,tx=0,pending=0,channel_pending=0", "node": "b", "trial": 10}
+{"at": 52.037543, "kind": "node_log", "line": "METRIC,buffer_heap,phase=traffic,free=21800,min=21384,largest=20832,fragmentation=5", "node": "b", "trial": 10}
+{"at": 54.061156, "elapsed_ms": 5801.957, "kind": "trial_result", "nodes": {"a": {"exact": true, "linked": true, "received": 16, "sent": 16}, "b": {"exact": true, "linked": true, "received": 16, "sent": 16}}, "success": true, "trial": 10}
+{"at": 54.129373, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "a", "trial": 10}
+{"at": 54.129407, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=23264,min=20856,largest=20056,fragmentation=14", "node": "a", "trial": 10}
+{"at": 54.538447, "kind": "node_log", "line": "EVENT,buffer_link_closed,count=1", "node": "b", "trial": 10}
+{"at": 54.538497, "kind": "node_log", "line": "METRIC,buffer_heap,phase=link_closed,free=22520,min=19728,largest=18968,fragmentation=16", "node": "b", "trial": 10}
+{"at": 55.961154, "kind": "matrix_complete"}

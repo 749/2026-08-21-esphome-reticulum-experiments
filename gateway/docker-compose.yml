@@ -1,0 +1,10 @@
+services:
+  gateway:
+    build: .
+    network_mode: host
+    devices:
+      - ${MODEM_DEVICE:?set_MODEM_DEVICE}:/dev/espnow-modem
+    volumes:
+      - ${GATEWAY_DATA_DIR:-./data}:/var/lib/esphome-reticulum
+      - ./config/gateway.example.yaml:/etc/esphome-reticulum/config.yaml:ro
+    command: ["/etc/esphome-reticulum/config.yaml"]

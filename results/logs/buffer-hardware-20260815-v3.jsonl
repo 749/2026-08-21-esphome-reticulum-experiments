@@ -1,0 +1,4 @@
+EVENT,announce,destination=3d63973d1c90c582592fbeadf4a83c7f
+EVENT,link_established,rtt=0.399697,channel_mdu=425,buffer_mdu=417
+METRIC,buffer_payload,index=1,length=20,sent=20,received_total=20,exact=1,sha256=057982582bb7d050d75d12532aa27b04d63c40c9fde90f517553b60eb02403bb
+METRIC,buffer_payload,index=2,length=1024,sent=1024,received_total=1044,exact=1,sha256=5a9c49688ed0b5b9cd5fb19a6b1113e9bd93662109f14a9a661048f9dd9fc48d

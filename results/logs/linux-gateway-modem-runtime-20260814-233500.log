@@ -1,0 +1,2 @@
+EVENT,modem_restart,cycle=1,ready=1,mac=e68423d99d10,free_heap=254912,minimum_heap=252792,ok=1
+METRIC,modem_restart_recovery,1,cycles=1,reconfigurations=1

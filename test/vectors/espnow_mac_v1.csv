@@ -1,0 +1,4 @@
+name,public_identity_hex,digest_hex,logical_mac,complete_mac,start_mac,continuation_mac
+existing_hardware_identity,fd48f23ef47e1f185f29f0d186c2d89702dc4dc60f967551393de7cf85560739066e89d8bdd6c0db8d82e0b204e6d9db2671f080d710fa96c30cb4cb0936b33d,956bec65f32d74233bf811fb4d2d331484e5817ad6d0375b0262c0d70497b795,96:6b:ec:65:f3:2c,96:6b:ec:65:f3:2c,96:6b:ec:65:f3:2d,96:6b:ec:65:f3:2e
+sender_transport_identity,07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7ce7f162a10bec559afea195e4dce84b69568d5d2cb0963eb446c0685e2b17f2f0,a15fb39cbea79dd8cd7dcc5e779e06eb2881fda9db6816678803238baf09e6b9,a2:5f:b3:9c:be:a4,a2:5f:b3:9c:be:a4,a2:5f:b3:9c:be:a5,a2:5f:b3:9c:be:a6
+independent_identity,64b101b1d0be5a8704bd078f9895001fc03e8e9f9522f188dd128d9846d48466882d0ea3b2864e7a587f3e698cea4459998312e655e05fa5e8b5119d8baac8cd,5822eb6dff0b9828843ace61d6419d49d2b120ab449ec8ef06566faf825404c0,5a:22:eb:6d:ff:08,5a:22:eb:6d:ff:08,5a:22:eb:6d:ff:09,5a:22:eb:6d:ff:0a

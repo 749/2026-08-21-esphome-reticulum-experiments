@@ -1,0 +1,793 @@
+{"at": 0.017994, "gateway_cold": true, "kind": "matrix_start", "modem_cold": false, "nodes_cold": true, "order": ["b", "a"], "stage": "hello", "stagger_ms": 0.0, "trials": 5}
+{"at": 0.118939, "kind": "node_reset", "node": "b"}
+{"at": 0.220786, "kind": "node_reset", "node": "a"}
+{"at": 0.511, "kind": "node_log", "line": "METRIC,mac_switch,0,576,1,1", "node": "b", "trial": 1}
+{"at": 0.511038, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "b", "trial": 1}
+{"at": 0.618142, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "a", "trial": 1}
+{"at": 0.618175, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "a", "trial": 1}
+{"at": 0.711097, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 1}
+{"at": 0.71113, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "b", "trial": 1}
+{"at": 0.711151, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (158 ms), max is 50 ms\u001b[0m", "node": "b", "trial": 1}
+{"at": 0.711171, "kind": "node_log", "line": "METRIC,tx_ack,0,1,12591", "node": "b", "trial": 1}
+{"at": 0.711184, "kind": "node_log", "line": "METRIC,mac_switch,0,27,1,1", "node": "b", "trial": 1}
+{"at": 0.711197, "kind": "node_log", "line": "METRIC,transport_send_us,28563", "node": "b", "trial": 1}
+{"at": 0.811235, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "b", "trial": 1}
+{"at": 0.818255, "kind": "node_log", "line": "METRIC,mac_switch,0,77,1,1", "node": "a", "trial": 1}
+{"at": 0.818289, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "a", "trial": 1}
+{"at": 0.818308, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (159 ms), max is 50 ms\u001b[0m", "node": "a", "trial": 1}
+{"at": 0.818328, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4544", "node": "a", "trial": 1}
+{"at": 0.81834, "kind": "node_log", "line": "METRIC,mac_switch,0,23,1,1", "node": "a", "trial": 1}
+{"at": 0.818352, "kind": "node_log", "line": "METRIC,transport_send_us,34177", "node": "a", "trial": 1}
+{"at": 0.818364, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "a", "trial": 1}
+{"at": 1.111352, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (256 ms), max is 160 ms\u001b[0m", "node": "b", "trial": 1}
+{"at": 1.118435, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (267 ms), max is 160 ms\u001b[0m", "node": "a", "trial": 1}
+{"at": 2.735787, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:listening on 127.0.0.1:6053", "trial": 1}
+{"at": 2.735937, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:listening on 127.0.0.1:6054", "trial": 1}
+{"at": 2.737507, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:accepted Native API client ('127.0.0.1', 49500)", "trial": 1}
+{"at": 2.73754, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=0.075 event=link_create_begin", "trial": 1}
+{"at": 2.7383, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:accepted Native API client ('127.0.0.1', 35652)", "trial": 1}
+{"at": 2.738333, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=0.104 event=link_create_begin", "trial": 1}
+{"at": 2.812166, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 1}
+{"at": 2.812201, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 1}
+{"at": 2.818849, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 1}
+{"at": 2.925155, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=187.672 event=link_request_created", "trial": 1}
+{"at": 3.01227, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 1}
+{"at": 3.12571, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=387.449 event=link_request_created", "trial": 1}
+{"at": 3.219205, "kind": "node_log", "line": "METRIC,mac_switch,0,84,1,1", "node": "a", "trial": 1}
+{"at": 3.219239, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "a", "trial": 1}
+{"at": 3.219258, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 1}
+{"at": 3.219272, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 1}
+{"at": 3.219285, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 1}
+{"at": 3.219297, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (331 ms), max is 270 ms\u001b[0m", "node": "a", "trial": 1}
+{"at": 3.21931, "kind": "node_log", "line": "METRIC,tx_ack,0,1,11503", "node": "a", "trial": 1}
+{"at": 3.219323, "kind": "node_log", "line": "METRIC,mac_switch,0,71,1,1", "node": "a", "trial": 1}
+{"at": 3.219336, "kind": "node_log", "line": "METRIC,transport_send_us,27891", "node": "a", "trial": 1}
+{"at": 3.219347, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 1}
+{"at": 3.219359, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=2867,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11472,largest=11352,fragmentation=2\u001b[0m", "node": "a", "trial": 1}
+{"at": 3.21937, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 1}
+{"at": 3.312362, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 1}
+{"at": 3.312397, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "b", "trial": 1}
+{"at": 3.312416, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 1}
+{"at": 3.31243, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "b", "trial": 1}
+{"at": 3.312442, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 1}
+{"at": 3.312454, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 1}
+{"at": 3.312468, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (329 ms), max is 260 ms\u001b[0m", "node": "b", "trial": 1}
+{"at": 3.312481, "kind": "node_log", "line": "METRIC,tx_ack,0,1,12472", "node": "b", "trial": 1}
+{"at": 3.312493, "kind": "node_log", "line": "METRIC,mac_switch,0,67,1,1", "node": "b", "trial": 1}
+{"at": 3.312505, "kind": "node_log", "line": "METRIC,transport_send_us,30490", "node": "b", "trial": 1}
+{"at": 3.31941, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "a", "trial": 1}
+{"at": 3.325694, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1122, \"rx_packets\": 1122, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 1956, \"tx_packets\": 978}", "trial": 1}
+{"at": 3.325831, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=588.348 event=link_active_buffer_open rtt_ms=387.609 channel_mdu=425 writer_mdu=417", "trial": 1}
+{"at": 3.326182, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=588.713 event=tcp_record_rx type=1 body=12", "trial": 1}
+{"at": 3.412537, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 3.412571, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 3.419473, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 3.519537, "kind": "node_log", "line": "METRIC,mac_switch,0,84,1,1", "node": "a", "trial": 1}
+{"at": 3.519575, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 1}
+{"at": 3.519604, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 3.525576, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=788.095 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 1}
+{"at": 3.612634, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 1}
+{"at": 3.612671, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=3368,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11280,largest=11208,fragmentation=1\u001b[0m", "node": "b", "trial": 1}
+{"at": 3.612691, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 1}
+{"at": 3.712736, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 3.719679, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3389,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "a", "trial": 1}
+{"at": 3.719713, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3391,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "a", "trial": 1}
+{"at": 3.719734, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3406,generation=1,event=api_record_tx,type=2,body=34,accepted=1\u001b[0m", "node": "a", "trial": 1}
+{"at": 3.719749, "kind": "node_log", "line": "METRIC,tx_ack,0,1,174913", "node": "a", "trial": 1}
+{"at": 3.719762, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "a", "trial": 1}
+{"at": 3.725965, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=987.722 event=link_active_buffer_open rtt_ms=587.728 channel_mdu=425 writer_mdu=417", "trial": 1}
+{"at": 3.726319, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=988.075 event=tcp_record_rx type=1 body=12", "trial": 1}
+{"at": 3.812797, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 3.81283, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 3.812849, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 3.819796, "kind": "node_log", "line": "METRIC,transport_send_us,207657", "node": "a", "trial": 1}
+{"at": 3.819829, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 1}
+{"at": 3.819848, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 1}
+{"at": 3.819862, "kind": "node_log", "line": "METRIC,mac_switch,0,59,1,1", "node": "a", "trial": 1}
+{"at": 3.819874, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 1}
+{"at": 3.819886, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3441,generation=1,event=buffer_write,accepted=38,pending_before=38,channel_pending=1,window=2\u001b[0m", "node": "a", "trial": 1}
+{"at": 3.819899, "kind": "node_log", "line": "METRIC,tx_ack,0,1,10635", "node": "a", "trial": 1}
+{"at": 3.819911, "kind": "node_log", "line": "METRIC,mac_switch,0,50,1,1", "node": "a", "trial": 1}
+{"at": 3.819924, "kind": "node_log", "line": "METRIC,transport_send_us,27417", "node": "a", "trial": 1}
+{"at": 3.819935, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 1}
+{"at": 3.926189, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.706 event=buffer_read bytes=38 channel_pending=0 channel_window=3", "trial": 1}
+{"at": 3.926226, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.763 event=buffer_record_rx type=2 body=34", "trial": 1}
+{"at": 3.926419, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.905 event=tcp_frame_tx bytes=37", "trial": 1}
+{"at": 3.926465, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.971 event=session_close", "trial": 1}
+{"at": 4.012914, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 4.120386, "kind": "node_log", "line": "METRIC,mac_switch,0,72,1,1", "node": "a", "trial": 1}
+{"at": 4.120421, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 1}
+{"at": 4.12044, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 1}
+{"at": 4.120454, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 4.120466, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 4.120477, "kind": "node_log", "line": "METRIC,tx_ack,0,1,5821", "node": "a", "trial": 1}
+{"at": 4.120489, "kind": "node_log", "line": "METRIC,mac_switch,0,50,1,1", "node": "a", "trial": 1}
+{"at": 4.1205, "kind": "node_log", "line": "METRIC,transport_send_us,21218", "node": "a", "trial": 1}
+{"at": 4.12608, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1387.838 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 1}
+{"at": 4.213362, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 1}
+{"at": 4.213396, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 1}
+{"at": 4.213415, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 4.220537, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 4.22057, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "a", "trial": 1}
+{"at": 4.220595, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-a (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "a", "trial": 1}
+{"at": 4.220611, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 4.313461, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 4.313496, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 4.313516, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 4.313531, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=4093,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.313544, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=4098,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.313557, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=4113,generation=1,event=api_record_tx,type=2,body=36,accepted=1\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.313569, "kind": "node_log", "line": "METRIC,tx_ack,0,1,173802", "node": "b", "trial": 1}
+{"at": 4.320656, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 1}
+{"at": 4.413608, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "b", "trial": 1}
+{"at": 4.413643, "kind": "node_log", "line": "METRIC,transport_send_us,213894", "node": "b", "trial": 1}
+{"at": 4.413662, "kind": "node_log", "line": "METRIC,mac_switch,0,36,1,1", "node": "b", "trial": 1}
+{"at": 4.413677, "kind": "node_log", "line": "METRIC,tx_frame,0,131,1", "node": "b", "trial": 1}
+{"at": 4.413689, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=4145,generation=1,event=buffer_write,accepted=40,pending_before=40,channel_pending=1,window=2\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.413702, "kind": "node_log", "line": "METRIC,tx_ack,0,1,8335", "node": "b", "trial": 1}
+{"at": 4.413714, "kind": "node_log", "line": "METRIC,mac_switch,0,63,1,1", "node": "b", "trial": 1}
+{"at": 4.413725, "kind": "node_log", "line": "METRIC,transport_send_us,25093", "node": "b", "trial": 1}
+{"at": 4.413741, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 4.420715, "kind": "node_log", "line": "METRIC,rx_complete_bytes,131", "node": "a", "trial": 1}
+{"at": 4.420748, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 1}
+{"at": 4.420768, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 1}
+{"at": 4.526607, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1788.348 event=buffer_read bytes=40 channel_pending=0 channel_window=3", "trial": 1}
+{"at": 4.526644, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1788.417 event=buffer_record_rx type=2 body=36", "trial": 1}
+{"at": 4.52675, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1788.517 event=tcp_frame_tx bytes=39", "trial": 1}
+{"at": 4.526822, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1788.578 event=session_close", "trial": 1}
+{"at": 4.620837, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 4.620874, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 1}
+{"at": 4.713833, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4414,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11264,min=9456,largest=8632,fragmentation=23,max_component_loop_us=329911,max_rns_loop_us=770\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.713872, "kind": "node_log", "line": "METRIC,mac_switch,0,75,1,1", "node": "b", "trial": 1}
+{"at": 4.713892, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 1}
+{"at": 4.713906, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 1}
+{"at": 4.713918, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 4.71393, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.713942, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 1}
+{"at": 4.713954, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-b (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "b", "trial": 1}
+{"at": 4.713966, "kind": "node_log", "line": "METRIC,tx_ack,0,1,17286", "node": "b", "trial": 1}
+{"at": 4.713977, "kind": "node_log", "line": "METRIC,mac_switch,0,71,1,1", "node": "b", "trial": 1}
+{"at": 4.713988, "kind": "node_log", "line": "METRIC,transport_send_us,33323", "node": "b", "trial": 1}
+{"at": 4.926675, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1129, \"rx_packets\": 1129, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 1970, \"tx_packets\": 985}", "trial": 1}
+{"at": 5.026879, "clients": [{"elapsed_ms": 1790.573, "node": "b", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 1.166}, {"event": "hello_sent", "ms": 1.195}, {"body": 36, "event": "tcp_rx", "ms": 1790.502, "type": 2}, {"event": "hello_complete", "ms": 1790.505}]}, {"elapsed_ms": 1190.112, "node": "a", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 1.12}, {"event": "hello_sent", "ms": 1.141}, {"body": 34, "event": "tcp_rx", "ms": 1190.069, "type": 2}, {"event": "hello_complete", "ms": 1190.073}]}], "gateway_ready": true, "kind": "trial_result", "trial": 1}
+{"at": 6.346881, "kind": "gateway_log", "line": "[2026-08-15 19:26:59] [Notice]   Loading external interface \"EspNowInterface.py\" from \"/tmp/esphome-reticulum-gateway-state/interfaces\"", "trial": 1}
+{"at": 6.346935, "kind": "gateway_log", "line": "[2026-08-15 19:27:00] [Notice]   ESP-NOW Serial Interface[ESP-NOW Shared Medium//dev/serial/by-id/usb-Silicon_Labs_CP2104_USB_to_UART_Bridge_Controller_01B96197-if00-port0] configured as one shared ESP-NOW medium", "trial": 1}
+{"at": 6.490955, "kind": "node_reset", "node": "b"}
+{"at": 6.592786, "kind": "node_reset", "node": "a"}
+{"at": 6.914576, "kind": "node_log", "line": "METRIC,mac_switch,0,590,1,1", "node": "b", "trial": 2}
+{"at": 6.914615, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "b", "trial": 2}
+{"at": 7.021515, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "a", "trial": 2}
+{"at": 7.021549, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "a", "trial": 2}
+{"at": 7.114682, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 2}
+{"at": 7.114716, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "b", "trial": 2}
+{"at": 7.114736, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (159 ms), max is 50 ms\u001b[0m", "node": "b", "trial": 2}
+{"at": 7.114755, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4574", "node": "b", "trial": 2}
+{"at": 7.114768, "kind": "node_log", "line": "METRIC,mac_switch,0,23,1,1", "node": "b", "trial": 2}
+{"at": 7.11478, "kind": "node_log", "line": "METRIC,transport_send_us,33687", "node": "b", "trial": 2}
+{"at": 7.214826, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "b", "trial": 2}
+{"at": 7.221625, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "a", "trial": 2}
+{"at": 7.221659, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "a", "trial": 2}
+{"at": 7.22168, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (158 ms), max is 50 ms\u001b[0m", "node": "a", "trial": 2}
+{"at": 7.221701, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4539", "node": "a", "trial": 2}
+{"at": 7.221714, "kind": "node_log", "line": "METRIC,mac_switch,0,24,1,1", "node": "a", "trial": 2}
+{"at": 7.221726, "kind": "node_log", "line": "METRIC,transport_send_us,34163", "node": "a", "trial": 2}
+{"at": 7.221738, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "a", "trial": 2}
+{"at": 7.41492, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (259 ms), max is 160 ms\u001b[0m", "node": "b", "trial": 2}
+{"at": 7.522046, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (262 ms), max is 160 ms\u001b[0m", "node": "a", "trial": 2}
+{"at": 9.108146, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:listening on 127.0.0.1:6053", "trial": 2}
+{"at": 9.108281, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:listening on 127.0.0.1:6054", "trial": 2}
+{"at": 9.108788, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:accepted Native API client ('127.0.0.1', 35658)", "trial": 2}
+{"at": 9.108818, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=0.137 event=link_create_begin", "trial": 2}
+{"at": 9.109661, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:accepted Native API client ('127.0.0.1', 49504)", "trial": 2}
+{"at": 9.109685, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=0.063 event=link_create_begin", "trial": 2}
+{"at": 9.122668, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 2}
+{"at": 9.215427, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 2}
+{"at": 9.222732, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 2}
+{"at": 9.297008, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=188.293 event=link_request_created", "trial": 2}
+{"at": 9.422818, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 2}
+{"at": 9.497182, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=387.522 event=link_request_created", "trial": 2}
+{"at": 9.515535, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 2}
+{"at": 9.515569, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "b", "trial": 2}
+{"at": 9.515594, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 2}
+{"at": 9.515609, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 2}
+{"at": 9.515621, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 2}
+{"at": 9.515633, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (331 ms), max is 260 ms\u001b[0m", "node": "b", "trial": 2}
+{"at": 9.515649, "kind": "node_log", "line": "METRIC,tx_ack,0,1,11509", "node": "b", "trial": 2}
+{"at": 9.515662, "kind": "node_log", "line": "METRIC,mac_switch,0,72,1,1", "node": "b", "trial": 2}
+{"at": 9.515673, "kind": "node_log", "line": "METRIC,transport_send_us,27862", "node": "b", "trial": 2}
+{"at": 9.615715, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 2}
+{"at": 9.615769, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=2978,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11472,largest=11352,fragmentation=2\u001b[0m", "node": "b", "trial": 2}
+{"at": 9.61579, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 2}
+{"at": 9.69764, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1132, \"rx_packets\": 1132, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 1976, \"tx_packets\": 988}", "trial": 2}
+{"at": 9.697772, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=589.076 event=link_active_buffer_open rtt_ms=388.227 channel_mdu=425 writer_mdu=417", "trial": 2}
+{"at": 9.698409, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=589.705 event=tcp_record_rx type=1 body=12", "trial": 2}
+{"at": 9.715838, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "b", "trial": 2}
+{"at": 9.722908, "kind": "node_log", "line": "METRIC,mac_switch,0,84,1,1", "node": "a", "trial": 2}
+{"at": 9.722942, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "a", "trial": 2}
+{"at": 9.722962, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 2}
+{"at": 9.722976, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "a", "trial": 2}
+{"at": 9.722989, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 2}
+{"at": 9.723001, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 2}
+{"at": 9.723014, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (329 ms), max is 270 ms\u001b[0m", "node": "a", "trial": 2}
+{"at": 9.723029, "kind": "node_log", "line": "METRIC,tx_ack,0,1,12429", "node": "a", "trial": 2}
+{"at": 9.723041, "kind": "node_log", "line": "METRIC,mac_switch,0,67,1,1", "node": "a", "trial": 2}
+{"at": 9.723053, "kind": "node_log", "line": "METRIC,transport_send_us,29899", "node": "a", "trial": 2}
+{"at": 9.723065, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 2}
+{"at": 9.815913, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 2}
+{"at": 9.815953, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 2}
+{"at": 9.823113, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=3077,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11376,largest=11272,fragmentation=1\u001b[0m", "node": "a", "trial": 2}
+{"at": 9.823146, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 2}
+{"at": 9.89769, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=788.042 event=link_active_buffer_open rtt_ms=588.240 channel_mdu=425 writer_mdu=417", "trial": 2}
+{"at": 9.897886, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=788.251 event=tcp_record_rx type=1 body=12", "trial": 2}
+{"at": 10.016032, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 10.023224, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 10.023258, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 10.097538, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=988.827 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 2}
+{"at": 10.116096, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 2}
+{"at": 10.11613, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 2}
+{"at": 10.116149, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 10.223539, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 10.29784, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.178 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 2}
+{"at": 10.316224, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3696,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.316258, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3698,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.316279, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3713,generation=1,event=api_record_tx,type=2,body=36,accepted=1\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.316294, "kind": "node_log", "line": "METRIC,tx_ack,0,1,174926", "node": "b", "trial": 2}
+{"at": 10.316307, "kind": "node_log", "line": "METRIC,mac_switch,0,81,1,1", "node": "b", "trial": 2}
+{"at": 10.323609, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "a", "trial": 2}
+{"at": 10.323645, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 2}
+{"at": 10.323664, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 10.416353, "kind": "node_log", "line": "METRIC,transport_send_us,207727", "node": "b", "trial": 2}
+{"at": 10.416389, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 10.416409, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 10.416424, "kind": "node_log", "line": "METRIC,mac_switch,0,50,1,1", "node": "b", "trial": 2}
+{"at": 10.416437, "kind": "node_log", "line": "METRIC,tx_frame,0,131,1", "node": "b", "trial": 2}
+{"at": 10.41645, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3749,generation=1,event=buffer_write,accepted=40,pending_before=40,channel_pending=1,window=2\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.416463, "kind": "node_log", "line": "METRIC,tx_ack,0,1,10402", "node": "b", "trial": 2}
+{"at": 10.416476, "kind": "node_log", "line": "METRIC,mac_switch,0,58,1,1", "node": "b", "trial": 2}
+{"at": 10.416495, "kind": "node_log", "line": "METRIC,transport_send_us,27210", "node": "b", "trial": 2}
+{"at": 10.416515, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.498251, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.526 event=buffer_read bytes=40 channel_pending=0 channel_window=3", "trial": 2}
+{"at": 10.498295, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.586 event=buffer_record_rx type=2 body=36", "trial": 2}
+{"at": 10.49845, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.729 event=tcp_frame_tx bytes=39", "trial": 2}
+{"at": 10.498501, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.792 event=session_close", "trial": 2}
+{"at": 10.523738, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 2}
+{"at": 10.523771, "kind": "node_log", "line": "METRIC,rx_complete_bytes,131", "node": "a", "trial": 2}
+{"at": 10.523791, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 2}
+{"at": 10.523805, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 2}
+{"at": 10.523818, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3800,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "a", "trial": 2}
+{"at": 10.523832, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (332 ms), max is 330 ms\u001b[0m", "node": "a", "trial": 2}
+{"at": 10.523846, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3814,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "a", "trial": 2}
+{"at": 10.623891, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3829,generation=1,event=api_record_tx,type=2,body=34,accepted=1\u001b[0m", "node": "a", "trial": 2}
+{"at": 10.623924, "kind": "node_log", "line": "METRIC,tx_ack,0,1,173632", "node": "a", "trial": 2}
+{"at": 10.623944, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "a", "trial": 2}
+{"at": 10.623959, "kind": "node_log", "line": "METRIC,transport_send_us,225721", "node": "a", "trial": 2}
+{"at": 10.623971, "kind": "node_log", "line": "METRIC,mac_switch,0,41,1,1", "node": "a", "trial": 2}
+{"at": 10.623984, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 2}
+{"at": 10.623996, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3862,generation=1,event=buffer_write,accepted=38,pending_before=38,channel_pending=1,window=2\u001b[0m", "node": "a", "trial": 2}
+{"at": 10.624009, "kind": "node_log", "line": "METRIC,tx_ack,0,1,8312", "node": "a", "trial": 2}
+{"at": 10.62402, "kind": "node_log", "line": "METRIC,mac_switch,0,58,1,1", "node": "a", "trial": 2}
+{"at": 10.624032, "kind": "node_log", "line": "METRIC,transport_send_us,25064", "node": "a", "trial": 2}
+{"at": 10.624043, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 10.624056, "kind": "node_log", "line": "METRIC,mac_switch,0,41,1,1", "node": "a", "trial": 2}
+{"at": 10.624068, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 2}
+{"at": 10.624082, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 10.624093, "kind": "node_log", "line": "METRIC,tx_ack,0,1,3357", "node": "a", "trial": 2}
+{"at": 10.624105, "kind": "node_log", "line": "METRIC,mac_switch,0,45,1,1", "node": "a", "trial": 2}
+{"at": 10.624117, "kind": "node_log", "line": "METRIC,transport_send_us,18576", "node": "a", "trial": 2}
+{"at": 10.624132, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 2}
+{"at": 10.71681, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4028,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11648,min=9840,largest=8992,fragmentation=23,max_component_loop_us=323569,max_rns_loop_us=862\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.716849, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 2}
+{"at": 10.716874, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 2}
+{"at": 10.716888, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.716901, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.716912, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 10.716923, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.716935, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.716946, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 10.716957, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.716968, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-b (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "b", "trial": 2}
+{"at": 10.71698, "kind": "node_log", "line": "METRIC,tx_ack,0,1,19925", "node": "b", "trial": 2}
+{"at": 10.716991, "kind": "node_log", "line": "METRIC,mac_switch,0,72,1,1", "node": "b", "trial": 2}
+{"at": 10.717002, "kind": "node_log", "line": "METRIC,transport_send_us,41551", "node": "b", "trial": 2}
+{"at": 10.724163, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 2}
+{"at": 10.817043, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.817077, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 2}
+{"at": 10.898587, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1788.932 event=buffer_read bytes=38 channel_pending=0 channel_window=3", "trial": 2}
+{"at": 10.898628, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1788.989 event=buffer_record_rx type=2 body=34", "trial": 2}
+{"at": 10.898746, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1789.089 event=tcp_frame_tx bytes=37", "trial": 2}
+{"at": 10.898793, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1789.142 event=session_close", "trial": 2}
+{"at": 11.017133, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 11.017166, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 2}
+{"at": 11.024472, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4316,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11264,min=9504,largest=8688,fragmentation=23,max_component_loop_us=332349,max_rns_loop_us=795\u001b[0m", "node": "a", "trial": 2}
+{"at": 11.024499, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 2}
+{"at": 11.024515, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 11.024528, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "a", "trial": 2}
+{"at": 11.02454, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 2}
+{"at": 11.024552, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-a (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "a", "trial": 2}
+{"at": 11.298585, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1139, \"rx_packets\": 1139, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 1990, \"tx_packets\": 995}", "trial": 2}
+{"at": 11.398805, "clients": [{"elapsed_ms": 1389.9, "node": "b", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.1}, {"event": "hello_sent", "ms": 0.126}, {"body": 36, "event": "tcp_rx", "ms": 1389.869, "type": 2}, {"event": "hello_complete", "ms": 1389.873}]}, {"elapsed_ms": 1790.231, "node": "a", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.116}, {"event": "hello_sent", "ms": 0.138}, {"body": 34, "event": "tcp_rx", "ms": 1790.202, "type": 2}, {"event": "hello_complete", "ms": 1790.205}]}], "gateway_ready": true, "kind": "trial_result", "trial": 2}
+{"at": 12.31667, "kind": "gateway_log", "line": "[2026-08-15 19:27:06] [Notice]   Loading external interface \"EspNowInterface.py\" from \"/tmp/esphome-reticulum-gateway-state/interfaces\"", "trial": 2}
+{"at": 12.31672, "kind": "gateway_log", "line": "[2026-08-15 19:27:06] [Notice]   ESP-NOW Serial Interface[ESP-NOW Shared Medium//dev/serial/by-id/usb-Silicon_Labs_CP2104_USB_to_UART_Bridge_Controller_01B96197-if00-port0] configured as one shared ESP-NOW medium", "trial": 2}
+{"at": 12.464161, "kind": "node_reset", "node": "b"}
+{"at": 12.565873, "kind": "node_reset", "node": "a"}
+{"at": 12.917711, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "b", "trial": 3}
+{"at": 12.917749, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "b", "trial": 3}
+{"at": 12.925228, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "a", "trial": 3}
+{"at": 12.925264, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "a", "trial": 3}
+{"at": 13.017801, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 3}
+{"at": 13.017834, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "b", "trial": 3}
+{"at": 13.017854, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (158 ms), max is 50 ms\u001b[0m", "node": "b", "trial": 3}
+{"at": 13.017875, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4554", "node": "b", "trial": 3}
+{"at": 13.017888, "kind": "node_log", "line": "METRIC,mac_switch,0,24,1,1", "node": "b", "trial": 3}
+{"at": 13.017901, "kind": "node_log", "line": "METRIC,transport_send_us,33672", "node": "b", "trial": 3}
+{"at": 13.118209, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "b", "trial": 3}
+{"at": 13.125345, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "a", "trial": 3}
+{"at": 13.125379, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "a", "trial": 3}
+{"at": 13.125399, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (159 ms), max is 50 ms\u001b[0m", "node": "a", "trial": 3}
+{"at": 13.125419, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4546", "node": "a", "trial": 3}
+{"at": 13.125432, "kind": "node_log", "line": "METRIC,mac_switch,0,23,1,1", "node": "a", "trial": 3}
+{"at": 13.125444, "kind": "node_log", "line": "METRIC,transport_send_us,34163", "node": "a", "trial": 3}
+{"at": 13.125455, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "a", "trial": 3}
+{"at": 13.418348, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (260 ms), max is 160 ms\u001b[0m", "node": "b", "trial": 3}
+{"at": 13.425541, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (260 ms), max is 160 ms\u001b[0m", "node": "a", "trial": 3}
+{"at": 15.082917, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:listening on 127.0.0.1:6053", "trial": 3}
+{"at": 15.083104, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:listening on 127.0.0.1:6054", "trial": 3}
+{"at": 15.083666, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:accepted Native API client ('127.0.0.1', 60544)", "trial": 3}
+{"at": 15.083723, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=0.153 event=link_create_begin", "trial": 3}
+{"at": 15.084526, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:accepted Native API client ('127.0.0.1', 56030)", "trial": 3}
+{"at": 15.084575, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=0.100 event=link_create_begin", "trial": 3}
+{"at": 15.119099, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 3}
+{"at": 15.12599, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 3}
+{"at": 15.22605, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 3}
+{"at": 15.271208, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=187.541 event=link_request_created", "trial": 3}
+{"at": 15.326143, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 3}
+{"at": 15.471445, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=386.863 event=link_request_created", "trial": 3}
+{"at": 15.519539, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 3}
+{"at": 15.519596, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "b", "trial": 3}
+{"at": 15.519616, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 3}
+{"at": 15.51963, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 3}
+{"at": 15.519642, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 3}
+{"at": 15.519654, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (331 ms), max is 270 ms\u001b[0m", "node": "b", "trial": 3}
+{"at": 15.519667, "kind": "node_log", "line": "METRIC,tx_ack,0,1,11506", "node": "b", "trial": 3}
+{"at": 15.51968, "kind": "node_log", "line": "METRIC,mac_switch,0,72,1,1", "node": "b", "trial": 3}
+{"at": 15.519692, "kind": "node_log", "line": "METRIC,transport_send_us,27872", "node": "b", "trial": 3}
+{"at": 15.519709, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 3}
+{"at": 15.61977, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=2982,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11472,largest=11352,fragmentation=2\u001b[0m", "node": "b", "trial": 3}
+{"at": 15.619833, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 3}
+{"at": 15.671841, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1142, \"rx_packets\": 1142, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 1996, \"tx_packets\": 998}", "trial": 3}
+{"at": 15.672001, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=588.450 event=link_active_buffer_open rtt_ms=387.590 channel_mdu=425 writer_mdu=417", "trial": 3}
+{"at": 15.672477, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=588.932 event=tcp_record_rx type=1 body=12", "trial": 3}
+{"at": 15.719886, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "b", "trial": 3}
+{"at": 15.719923, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 3}
+{"at": 15.726301, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "a", "trial": 3}
+{"at": 15.72634, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "a", "trial": 3}
+{"at": 15.726366, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 3}
+{"at": 15.726381, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "a", "trial": 3}
+{"at": 15.726394, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 3}
+{"at": 15.726407, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 3}
+{"at": 15.726419, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (329 ms), max is 270 ms\u001b[0m", "node": "a", "trial": 3}
+{"at": 15.726432, "kind": "node_log", "line": "METRIC,tx_ack,0,1,12434", "node": "a", "trial": 3}
+{"at": 15.726445, "kind": "node_log", "line": "METRIC,mac_switch,0,67,1,1", "node": "a", "trial": 3}
+{"at": 15.726457, "kind": "node_log", "line": "METRIC,transport_send_us,30951", "node": "a", "trial": 3}
+{"at": 15.819964, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 3}
+{"at": 15.8265, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 3}
+{"at": 15.826533, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=3074,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11376,largest=11272,fragmentation=1\u001b[0m", "node": "a", "trial": 3}
+{"at": 15.826554, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 3}
+{"at": 15.872059, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=787.544 event=link_active_buffer_open rtt_ms=587.687 channel_mdu=425 writer_mdu=417", "trial": 3}
+{"at": 15.872275, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=787.768 event=tcp_record_rx type=1 body=12", "trial": 3}
+{"at": 15.920028, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 15.926583, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 15.926622, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 16.071739, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=988.189 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 3}
+{"at": 16.120121, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 3}
+{"at": 16.120167, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 3}
+{"at": 16.120186, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.126699, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 16.272063, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1187.539 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 3}
+{"at": 16.320265, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3700,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.320313, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3702,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.320335, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3717,generation=1,event=api_record_tx,type=2,body=36,accepted=1\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.32035, "kind": "node_log", "line": "METRIC,tx_ack,0,1,174913", "node": "b", "trial": 3}
+{"at": 16.320364, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "b", "trial": 3}
+{"at": 16.320377, "kind": "node_log", "line": "METRIC,transport_send_us,206881", "node": "b", "trial": 3}
+{"at": 16.320389, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.320406, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.320425, "kind": "node_log", "line": "METRIC,mac_switch,0,49,1,1", "node": "b", "trial": 3}
+{"at": 16.32044, "kind": "node_log", "line": "METRIC,tx_frame,0,131,1", "node": "b", "trial": 3}
+{"at": 16.320452, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3752,generation=1,event=buffer_write,accepted=40,pending_before=40,channel_pending=1,window=2\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.320465, "kind": "node_log", "line": "METRIC,tx_ack,0,1,10349", "node": "b", "trial": 3}
+{"at": 16.320477, "kind": "node_log", "line": "METRIC,mac_switch,0,59,1,1", "node": "b", "trial": 3}
+{"at": 16.32049, "kind": "node_log", "line": "METRIC,transport_send_us,27170", "node": "b", "trial": 3}
+{"at": 16.320502, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 3}
+{"at": 16.326782, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "a", "trial": 3}
+{"at": 16.326815, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 3}
+{"at": 16.326835, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 16.472686, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.120 event=buffer_read bytes=40 channel_pending=0 channel_window=3", "trial": 3}
+{"at": 16.472728, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.193 event=buffer_record_rx type=2 body=36", "trial": 3}
+{"at": 16.473058, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.506 event=tcp_frame_tx bytes=39", "trial": 3}
+{"at": 16.473129, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.595 event=session_close", "trial": 3}
+{"at": 16.526912, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 3}
+{"at": 16.526958, "kind": "node_log", "line": "METRIC,rx_complete_bytes,131", "node": "a", "trial": 3}
+{"at": 16.526977, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 3}
+{"at": 16.526991, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3797,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.527006, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3800,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.527021, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3815,generation=1,event=api_record_tx,type=2,body=34,accepted=1\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.527033, "kind": "node_log", "line": "METRIC,tx_ack,0,1,173594", "node": "a", "trial": 3}
+{"at": 16.527046, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "a", "trial": 3}
+{"at": 16.527059, "kind": "node_log", "line": "METRIC,transport_send_us,213871", "node": "a", "trial": 3}
+{"at": 16.527071, "kind": "node_log", "line": "METRIC,mac_switch,0,41,1,1", "node": "a", "trial": 3}
+{"at": 16.527084, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 3}
+{"at": 16.527095, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3847,generation=1,event=buffer_write,accepted=38,pending_before=38,channel_pending=1,window=2\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.527108, "kind": "node_log", "line": "METRIC,tx_ack,0,1,8298", "node": "a", "trial": 3}
+{"at": 16.52712, "kind": "node_log", "line": "METRIC,mac_switch,0,58,1,1", "node": "a", "trial": 3}
+{"at": 16.527131, "kind": "node_log", "line": "METRIC,transport_send_us,25059", "node": "a", "trial": 3}
+{"at": 16.527143, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 3}
+{"at": 16.620599, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4024,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11648,min=9840,largest=8992,fragmentation=23,max_component_loop_us=323572,max_rns_loop_us=861\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.620684, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 3}
+{"at": 16.62072, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 3}
+{"at": 16.620739, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 3}
+{"at": 16.620753, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 3}
+{"at": 16.620766, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 3}
+{"at": 16.620778, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 3}
+{"at": 16.620795, "kind": "node_log", "line": "METRIC,tx_ack,0,1,7508", "node": "b", "trial": 3}
+{"at": 16.620808, "kind": "node_log", "line": "METRIC,mac_switch,0,49,1,1", "node": "b", "trial": 3}
+{"at": 16.62082, "kind": "node_log", "line": "METRIC,transport_send_us,22645", "node": "b", "trial": 3}
+{"at": 16.672928, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1588.392 event=buffer_read bytes=38 channel_pending=0 channel_window=3", "trial": 3}
+{"at": 16.672987, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1588.453 event=buffer_record_rx type=2 body=34", "trial": 3}
+{"at": 16.673046, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1588.548 event=tcp_frame_tx bytes=37", "trial": 3}
+{"at": 16.67313, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1588.624 event=session_close", "trial": 3}
+{"at": 16.720862, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.82092, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.820959, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-b (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "b", "trial": 3}
+{"at": 16.820979, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.820994, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 3}
+{"at": 16.827232, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4119,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11360,min=9600,largest=8784,fragmentation=23,max_component_loop_us=329772,max_rns_loop_us=780\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.827268, "kind": "node_log", "line": "METRIC,mac_switch,0,63,1,1", "node": "a", "trial": 3}
+{"at": 16.827288, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 3}
+{"at": 16.827304, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 3}
+{"at": 16.827317, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 3}
+{"at": 16.82733, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 16.827343, "kind": "node_log", "line": "METRIC,tx_ack,0,1,5536", "node": "a", "trial": 3}
+{"at": 16.827355, "kind": "node_log", "line": "METRIC,mac_switch,0,59,1,1", "node": "a", "trial": 3}
+{"at": 16.827367, "kind": "node_log", "line": "METRIC,transport_send_us,20723", "node": "a", "trial": 3}
+{"at": 16.921021, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.921054, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 3}
+{"at": 16.927411, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 16.927444, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.927464, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-a (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "a", "trial": 3}
+{"at": 16.927482, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 3}
+{"at": 17.173129, "clients": [{"elapsed_ms": 1389.609, "node": "b", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.137}, {"event": "hello_sent", "ms": 0.163}, {"body": 36, "event": "tcp_rx", "ms": 1389.571, "type": 2}, {"event": "hello_complete", "ms": 1389.578}]}, {"elapsed_ms": 1589.723, "node": "a", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.091}, {"event": "hello_sent", "ms": 0.113}, {"body": 34, "event": "tcp_rx", "ms": 1589.671, "type": 2}, {"event": "hello_complete", "ms": 1589.675}]}], "gateway_ready": true, "kind": "trial_result", "trial": 3}
+{"at": 17.874532, "kind": "gateway_log", "line": "Traceback (most recent call last):", "trial": 3}
+{"at": 17.874988, "kind": "gateway_log", "line": "  File \"<frozen runpy>\", line 203, in _run_module_as_main", "trial": 3}
+{"at": 17.875021, "kind": "gateway_log", "line": "  File \"<frozen runpy>\", line 88, in _run_code", "trial": 3}
+{"at": 17.87504, "kind": "gateway_log", "line": "  File \"../../gateway/esphome_reticulum_gateway/main.py\", line 81, in <module>", "trial": 3}
+{"at": 17.875054, "kind": "gateway_log", "line": "    if __name__ == \"__main__\": main()", "trial": 3}
+{"at": 17.875067, "kind": "gateway_log", "line": "                               ~~~~^^", "trial": 3}
+{"at": 17.875079, "kind": "gateway_log", "line": "  File \"../../gateway/esphome_reticulum_gateway/main.py\", line 74, in main", "trial": 3}
+{"at": 17.87509, "kind": "gateway_log", "line": "    logging.info(\"modem_metrics=%s\", json.dumps(attached_modem_snapshot(), sort_keys=True))", "trial": 3}
+{"at": 17.875102, "kind": "gateway_log", "line": "                                                ~~~~~~~~~~~~~~~~~~~~~~~^^", "trial": 3}
+{"at": 17.875114, "kind": "gateway_log", "line": "  File \"../../gateway/esphome_reticulum_gateway/lifecycle.py\", line 31, in attached_modem_snapshot", "trial": 3}
+{"at": 17.875127, "kind": "gateway_log", "line": "    payload = modem.request(MessageType.STATUS).payload", "trial": 3}
+{"at": 17.875139, "kind": "gateway_log", "line": "              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^", "trial": 3}
+{"at": 17.875155, "kind": "gateway_log", "line": "  File \"../../gateway/esphome_reticulum_gateway/modem.py\", line 61, in request", "trial": 3}
+{"at": 17.875168, "kind": "gateway_log", "line": "    self._write(Frame(kind, sequence, payload)); result = response.get(timeout=timeout)", "trial": 3}
+{"at": 17.87518, "kind": "gateway_log", "line": "    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^", "trial": 3}
+{"at": 17.875192, "kind": "gateway_log", "line": "  File \"../../gateway/esphome_reticulum_gateway/modem.py\", line 86, in _write", "trial": 3}
+{"at": 17.875204, "kind": "gateway_log", "line": "    written = self._serial.write(wire); self._serial.flush()", "trial": 3}
+{"at": 17.875215, "kind": "gateway_log", "line": "                                        ~~~~~~~~~~~~~~~~~~^^", "trial": 3}
+{"at": 17.875227, "kind": "gateway_log", "line": "  File \"../../gateway/.venv/lib/python3.14/site-packages/serial/serialposix.py\", line 673, in flush", "trial": 3}
+{"at": 17.875239, "kind": "gateway_log", "line": "    termios.tcdrain(self.fd)", "trial": 3}
+{"at": 17.87525, "kind": "gateway_log", "line": "    ~~~~~~~~~~~~~~~^^^^^^^^^", "trial": 3}
+{"at": 17.875266, "kind": "gateway_log", "line": "termios.error: (4, 'Interrupted system call')", "trial": 3}
+{"at": 17.893539, "kind": "gateway_log", "line": "[2026-08-15 19:27:12] [Notice]   Loading external interface \"EspNowInterface.py\" from \"/tmp/esphome-reticulum-gateway-state/interfaces\"", "trial": 3}
+{"at": 17.893573, "kind": "gateway_log", "line": "[2026-08-15 19:27:12] [Notice]   ESP-NOW Serial Interface[ESP-NOW Shared Medium//dev/serial/by-id/usb-Silicon_Labs_CP2104_USB_to_UART_Bridge_Controller_01B96197-if00-port0] configured as one shared ESP-NOW medium", "trial": 3}
+{"at": 18.037013, "kind": "node_reset", "node": "b"}
+{"at": 18.137912, "kind": "node_reset", "node": "a"}
+{"at": 18.421472, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "b", "trial": 4}
+{"at": 18.421508, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "b", "trial": 4}
+{"at": 18.527882, "kind": "node_log", "line": "METRIC,mac_switch,0,576,1,1", "node": "a", "trial": 4}
+{"at": 18.527916, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "a", "trial": 4}
+{"at": 18.621785, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 4}
+{"at": 18.621819, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "b", "trial": 4}
+{"at": 18.621838, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (158 ms), max is 50 ms\u001b[0m", "node": "b", "trial": 4}
+{"at": 18.621859, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4547", "node": "b", "trial": 4}
+{"at": 18.621873, "kind": "node_log", "line": "METRIC,mac_switch,0,23,1,1", "node": "b", "trial": 4}
+{"at": 18.621886, "kind": "node_log", "line": "METRIC,transport_send_us,33682", "node": "b", "trial": 4}
+{"at": 18.72215, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "b", "trial": 4}
+{"at": 18.727986, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "a", "trial": 4}
+{"at": 18.72802, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "a", "trial": 4}
+{"at": 18.72804, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (158 ms), max is 50 ms\u001b[0m", "node": "a", "trial": 4}
+{"at": 18.728059, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4562", "node": "a", "trial": 4}
+{"at": 18.728073, "kind": "node_log", "line": "METRIC,mac_switch,0,23,1,1", "node": "a", "trial": 4}
+{"at": 18.728084, "kind": "node_log", "line": "METRIC,transport_send_us,34163", "node": "a", "trial": 4}
+{"at": 18.728096, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "a", "trial": 4}
+{"at": 19.022264, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (255 ms), max is 160 ms\u001b[0m", "node": "b", "trial": 4}
+{"at": 19.028189, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (270 ms), max is 160 ms\u001b[0m", "node": "a", "trial": 4}
+{"at": 20.653636, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:listening on 127.0.0.1:6053", "trial": 4}
+{"at": 20.653869, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:listening on 127.0.0.1:6054", "trial": 4}
+{"at": 20.654352, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:accepted Native API client ('127.0.0.1', 60012)", "trial": 4}
+{"at": 20.654375, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=0.066 event=link_create_begin", "trial": 4}
+{"at": 20.654983, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:accepted Native API client ('127.0.0.1', 37518)", "trial": 4}
+{"at": 20.655009, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=0.051 event=link_create_begin", "trial": 4}
+{"at": 20.722705, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 4}
+{"at": 20.728859, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 4}
+{"at": 20.728888, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 4}
+{"at": 20.842254, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=187.895 event=link_request_created", "trial": 4}
+{"at": 20.928929, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 4}
+{"at": 21.042463, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=387.465 event=link_request_created", "trial": 4}
+{"at": 21.122826, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 4}
+{"at": 21.12286, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "b", "trial": 4}
+{"at": 21.122881, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 4}
+{"at": 21.122895, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 4}
+{"at": 21.122907, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 4}
+{"at": 21.12292, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (331 ms), max is 260 ms\u001b[0m", "node": "b", "trial": 4}
+{"at": 21.122933, "kind": "node_log", "line": "METRIC,tx_ack,0,1,11498", "node": "b", "trial": 4}
+{"at": 21.122945, "kind": "node_log", "line": "METRIC,mac_switch,0,72,1,1", "node": "b", "trial": 4}
+{"at": 21.122957, "kind": "node_log", "line": "METRIC,transport_send_us,28276", "node": "b", "trial": 4}
+{"at": 21.122969, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 4}
+{"at": 21.122983, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=2978,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11472,largest=11352,fragmentation=2\u001b[0m", "node": "b", "trial": 4}
+{"at": 21.122996, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 4}
+{"at": 21.223024, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "b", "trial": 4}
+{"at": 21.229005, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "a", "trial": 4}
+{"at": 21.229028, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "a", "trial": 4}
+{"at": 21.229043, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 4}
+{"at": 21.229056, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "a", "trial": 4}
+{"at": 21.229067, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 4}
+{"at": 21.229079, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 4}
+{"at": 21.229091, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (329 ms), max is 280 ms\u001b[0m", "node": "a", "trial": 4}
+{"at": 21.229103, "kind": "node_log", "line": "METRIC,tx_ack,0,1,12429", "node": "a", "trial": 4}
+{"at": 21.229115, "kind": "node_log", "line": "METRIC,mac_switch,0,67,1,1", "node": "a", "trial": 4}
+{"at": 21.229127, "kind": "node_log", "line": "METRIC,transport_send_us,30892", "node": "a", "trial": 4}
+{"at": 21.242768, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1152, \"rx_packets\": 1152, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 2016, \"tx_packets\": 1008}", "trial": 4}
+{"at": 21.243014, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=588.688 event=link_active_buffer_open rtt_ms=388.096 channel_mdu=425 writer_mdu=417", "trial": 4}
+{"at": 21.243543, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=589.217 event=tcp_record_rx type=1 body=12", "trial": 4}
+{"at": 21.323075, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 4}
+{"at": 21.323113, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 4}
+{"at": 21.329169, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 4}
+{"at": 21.329202, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=3069,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11376,largest=11272,fragmentation=1\u001b[0m", "node": "a", "trial": 4}
+{"at": 21.329222, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 4}
+{"at": 21.443019, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=788.021 event=link_active_buffer_open rtt_ms=588.145 channel_mdu=425 writer_mdu=417", "trial": 4}
+{"at": 21.443216, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=788.250 event=tcp_record_rx type=1 body=12", "trial": 4}
+{"at": 21.523176, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 21.529286, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 21.52932, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 21.642857, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=988.520 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 4}
+{"at": 21.723271, "kind": "node_log", "line": "METRIC,mac_switch,0,84,1,1", "node": "b", "trial": 4}
+{"at": 21.723305, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 4}
+{"at": 21.723324, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 21.729398, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 21.843319, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.336 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 4}
+{"at": 21.923398, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3696,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "b", "trial": 4}
+{"at": 21.923432, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3698,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "b", "trial": 4}
+{"at": 21.923453, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3713,generation=1,event=api_record_tx,type=2,body=36,accepted=1\u001b[0m", "node": "b", "trial": 4}
+{"at": 21.923467, "kind": "node_log", "line": "METRIC,tx_ack,0,1,174956", "node": "b", "trial": 4}
+{"at": 21.923481, "kind": "node_log", "line": "METRIC,mac_switch,0,81,1,1", "node": "b", "trial": 4}
+{"at": 21.923493, "kind": "node_log", "line": "METRIC,transport_send_us,207748", "node": "b", "trial": 4}
+{"at": 21.923505, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 21.923517, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 21.923528, "kind": "node_log", "line": "METRIC,mac_switch,0,50,1,1", "node": "b", "trial": 4}
+{"at": 21.92354, "kind": "node_log", "line": "METRIC,tx_frame,0,131,1", "node": "b", "trial": 4}
+{"at": 21.923553, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3748,generation=1,event=buffer_write,accepted=40,pending_before=40,channel_pending=1,window=2\u001b[0m", "node": "b", "trial": 4}
+{"at": 21.923566, "kind": "node_log", "line": "METRIC,tx_ack,0,1,10338", "node": "b", "trial": 4}
+{"at": 21.923578, "kind": "node_log", "line": "METRIC,mac_switch,0,59,1,1", "node": "b", "trial": 4}
+{"at": 21.923597, "kind": "node_log", "line": "METRIC,transport_send_us,27144", "node": "b", "trial": 4}
+{"at": 21.923614, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 21.92949, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "a", "trial": 4}
+{"at": 21.929523, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 4}
+{"at": 21.929542, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3658,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "a", "trial": 4}
+{"at": 21.929557, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3659,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "a", "trial": 4}
+{"at": 21.929571, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3674,generation=1,event=api_record_tx,type=2,body=34,accepted=1\u001b[0m", "node": "a", "trial": 4}
+{"at": 21.929583, "kind": "node_log", "line": "METRIC,tx_ack,0,1,20663", "node": "a", "trial": 4}
+{"at": 22.029836, "kind": "node_log", "line": "METRIC,mac_switch,0,72,1,1", "node": "a", "trial": 4}
+{"at": 22.029871, "kind": "node_log", "line": "METRIC,transport_send_us,47327", "node": "a", "trial": 4}
+{"at": 22.029891, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 4}
+{"at": 22.029905, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 4}
+{"at": 22.029917, "kind": "node_log", "line": "METRIC,mac_switch,0,58,1,1", "node": "a", "trial": 4}
+{"at": 22.029929, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 4}
+{"at": 22.029941, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3709,generation=1,event=buffer_write,accepted=38,pending_before=38,channel_pending=1,window=2\u001b[0m", "node": "a", "trial": 4}
+{"at": 22.029953, "kind": "node_log", "line": "METRIC,tx_ack,0,1,10500", "node": "a", "trial": 4}
+{"at": 22.029965, "kind": "node_log", "line": "METRIC,mac_switch,0,50,1,1", "node": "a", "trial": 4}
+{"at": 22.029979, "kind": "node_log", "line": "METRIC,transport_send_us,27292", "node": "a", "trial": 4}
+{"at": 22.043522, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.182 event=buffer_read bytes=40 channel_pending=0 channel_window=3", "trial": 4}
+{"at": 22.043562, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.235 event=buffer_record_rx type=2 body=36", "trial": 4}
+{"at": 22.043803, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.435 event=tcp_frame_tx bytes=39", "trial": 4}
+{"at": 22.043861, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1389.531 event=session_close", "trial": 4}
+{"at": 22.130025, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 22.130067, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 22.223907, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 22.223943, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 22.223963, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 22.223977, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 22.223989, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "b", "trial": 4}
+{"at": 22.224002, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 22.224015, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-b (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "b", "trial": 4}
+{"at": 22.224027, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 4}
+{"at": 22.224039, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 4}
+{"at": 22.224055, "kind": "node_log", "line": "METRIC,tx_ack,0,1,2301", "node": "b", "trial": 4}
+{"at": 22.224072, "kind": "node_log", "line": "METRIC,mac_switch,0,6,1,1", "node": "b", "trial": 4}
+{"at": 22.224085, "kind": "node_log", "line": "METRIC,transport_send_us,17297", "node": "b", "trial": 4}
+{"at": 22.230118, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 4}
+{"at": 22.330172, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4079,generation=1,event=startup_resource,active_links=1,channel_window=2,channel_pending=1,tx_pending=0,rx_pending=0,free=9864,min=9792,largest=8864,fragmentation=11,max_component_loop_us=163198,max_rns_loop_us=861\u001b[0m", "node": "a", "trial": 4}
+{"at": 23.230452, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:336]: METRIC,rns_buffer,rx=16,tx=38,tx_pending=0,rx_pending=0,channel_pending=1,free=9864,min=9792,largest=8864,fragmentation=11\u001b[0m", "node": "a", "trial": 4}
+{"at": 23.330533, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=5093,generation=1,event=startup_resource,active_links=1,channel_window=2,channel_pending=1,tx_pending=0,rx_pending=0,free=9864,min=9792,largest=8864,fragmentation=11,max_component_loop_us=163198,max_rns_loop_us=861\u001b[0m", "node": "a", "trial": 4}
+{"at": 24.430902, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=6120,generation=1,event=startup_resource,active_links=1,channel_window=2,channel_pending=1,tx_pending=0,rx_pending=0,free=9864,min=9792,largest=8864,fragmentation=11,max_component_loop_us=163198,max_rns_loop_us=861\u001b[0m", "node": "a", "trial": 4}
+{"at": 25.431251, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=7146,generation=1,event=startup_resource,active_links=1,channel_window=2,channel_pending=1,tx_pending=0,rx_pending=0,free=9864,min=9792,largest=8864,fragmentation=11,max_component_loop_us=163198,max_rns_loop_us=861\u001b[0m", "node": "a", "trial": 4}
+{"at": 26.025188, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 26.031487, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "a", "trial": 4}
+{"at": 26.031522, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 4}
+{"at": 26.031542, "kind": "node_log", "line": "METRIC,tx_ack,0,1,3899", "node": "a", "trial": 4}
+{"at": 26.031555, "kind": "node_log", "line": "METRIC,mac_switch,0,49,1,1", "node": "a", "trial": 4}
+{"at": 26.031567, "kind": "node_log", "line": "METRIC,transport_send_us,19293", "node": "a", "trial": 4}
+{"at": 26.125252, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 26.125285, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 4}
+{"at": 26.131611, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 4}
+{"at": 26.244617, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=5589.592 event=buffer_read bytes=38 channel_pending=0 channel_window=3", "trial": 4}
+{"at": 26.244659, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=5589.678 event=buffer_record_rx type=2 body=34", "trial": 4}
+{"at": 26.244777, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=5589.797 event=tcp_frame_tx bytes=37", "trial": 4}
+{"at": 26.24487, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=5589.885 event=session_close", "trial": 4}
+{"at": 26.32534, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 26.325374, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 4}
+{"at": 26.431699, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 4}
+{"at": 26.431738, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 26.431757, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "a", "trial": 4}
+{"at": 26.431776, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 4}
+{"at": 26.431797, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-a (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "a", "trial": 4}
+{"at": 26.744912, "clients": [{"elapsed_ms": 1389.656, "node": "b", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.158}, {"event": "hello_sent", "ms": 0.182}, {"body": 36, "event": "tcp_rx", "ms": 1389.611, "type": 2}, {"event": "hello_complete", "ms": 1389.615}]}, {"elapsed_ms": 5590.655, "node": "a", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.1}, {"event": "hello_sent", "ms": 0.136}, {"body": 34, "event": "tcp_rx", "ms": 5590.602, "type": 2}, {"event": "hello_complete", "ms": 5590.607}]}], "gateway_ready": true, "kind": "trial_result", "trial": 4}
+{"at": 26.844445, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1158, \"rx_packets\": 1158, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 2030, \"tx_packets\": 1015}", "trial": 4}
+{"at": 27.265533, "kind": "gateway_log", "line": "[2026-08-15 19:27:17] [Notice]   Loading external interface \"EspNowInterface.py\" from \"/tmp/esphome-reticulum-gateway-state/interfaces\"", "trial": 4}
+{"at": 27.265584, "kind": "gateway_log", "line": "[2026-08-15 19:27:18] [Notice]   ESP-NOW Serial Interface[ESP-NOW Shared Medium//dev/serial/by-id/usb-Silicon_Labs_CP2104_USB_to_UART_Bridge_Controller_01B96197-if00-port0] configured as one shared ESP-NOW medium", "trial": 4}
+{"at": 27.409895, "kind": "node_reset", "node": "b"}
+{"at": 27.511907, "kind": "node_reset", "node": "a"}
+{"at": 27.82593, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "b", "trial": 5}
+{"at": 27.825965, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "b", "trial": 5}
+{"at": 27.932157, "kind": "node_log", "line": "METRIC,mac_switch,0,577,1,1", "node": "a", "trial": 5}
+{"at": 27.93219, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:151]: METRIC,rns_buffer_setup_success,1\u001b[0m", "node": "a", "trial": 5}
+{"at": 28.026045, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "b", "trial": 5}
+{"at": 28.026079, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "b", "trial": 5}
+{"at": 28.026099, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (159 ms), max is 50 ms\u001b[0m", "node": "b", "trial": 5}
+{"at": 28.02612, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4559", "node": "b", "trial": 5}
+{"at": 28.026133, "kind": "node_log", "line": "METRIC,mac_switch,0,23,1,1", "node": "b", "trial": 5}
+{"at": 28.026146, "kind": "node_log", "line": "METRIC,transport_send_us,33687", "node": "b", "trial": 5}
+{"at": 28.126198, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "b", "trial": 5}
+{"at": 28.13226, "kind": "node_log", "line": "METRIC,mac_switch,0,76,1,1", "node": "a", "trial": 5}
+{"at": 28.132298, "kind": "node_log", "line": "METRIC,tx_frame,0,173,1", "node": "a", "trial": 5}
+{"at": 28.132317, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (159 ms), max is 50 ms\u001b[0m", "node": "a", "trial": 5}
+{"at": 28.132338, "kind": "node_log", "line": "METRIC,tx_ack,0,1,4535", "node": "a", "trial": 5}
+{"at": 28.132352, "kind": "node_log", "line": "METRIC,mac_switch,0,24,1,1", "node": "a", "trial": 5}
+{"at": 28.132368, "kind": "node_log", "line": "METRIC,transport_send_us,34178", "node": "a", "trial": 5}
+{"at": 28.132388, "kind": "node_log", "line": "METRIC,rx_complete_bytes,173", "node": "a", "trial": 5}
+{"at": 28.326281, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (259 ms), max is 160 ms\u001b[0m", "node": "b", "trial": 5}
+{"at": 28.332445, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (266 ms), max is 160 ms\u001b[0m", "node": "a", "trial": 5}
+{"at": 30.025934, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:listening on 127.0.0.1:6053", "trial": 5}
+{"at": 30.026051, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:listening on 127.0.0.1:6054", "trial": 5}
+{"at": 30.026508, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:accepted Native API client ('127.0.0.1', 60018)", "trial": 5}
+{"at": 30.026547, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=0.072 event=link_create_begin", "trial": 5}
+{"at": 30.027251, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:accepted Native API client ('127.0.0.1', 37520)", "trial": 5}
+{"at": 30.027288, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=0.051 event=link_create_begin", "trial": 5}
+{"at": 30.12704, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 5}
+{"at": 30.13292, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 5}
+{"at": 30.132953, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 5}
+{"at": 30.215192, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=188.704 event=link_request_created", "trial": 5}
+{"at": 30.333024, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 5}
+{"at": 30.41577, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=388.539 event=link_request_created", "trial": 5}
+{"at": 30.427154, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 5}
+{"at": 30.427177, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "b", "trial": 5}
+{"at": 30.427193, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 5}
+{"at": 30.427206, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 5}
+{"at": 30.427218, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "b", "trial": 5}
+{"at": 30.42723, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (331 ms), max is 260 ms\u001b[0m", "node": "b", "trial": 5}
+{"at": 30.427243, "kind": "node_log", "line": "METRIC,tx_ack,0,1,11833", "node": "b", "trial": 5}
+{"at": 30.427256, "kind": "node_log", "line": "METRIC,mac_switch,0,71,1,1", "node": "b", "trial": 5}
+{"at": 30.427268, "kind": "node_log", "line": "METRIC,transport_send_us,27886", "node": "b", "trial": 5}
+{"at": 30.527298, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 5}
+{"at": 30.527332, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=2979,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11472,largest=11352,fragmentation=2\u001b[0m", "node": "b", "trial": 5}
+{"at": 30.527352, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 5}
+{"at": 30.615671, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1161, \"rx_packets\": 1161, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 2036, \"tx_packets\": 1018}", "trial": 5}
+{"at": 30.615914, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=589.451 event=link_active_buffer_open rtt_ms=388.717 channel_mdu=425 writer_mdu=417", "trial": 5}
+{"at": 30.616284, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=589.824 event=tcp_record_rx type=1 body=12", "trial": 5}
+{"at": 30.627386, "kind": "node_log", "line": "METRIC,rx_complete_bytes,118", "node": "b", "trial": 5}
+{"at": 30.633117, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "a", "trial": 5}
+{"at": 30.633149, "kind": "node_log", "line": "METRIC,tx_frame,0,118,1", "node": "a", "trial": 5}
+{"at": 30.633167, "kind": "node_log", "line": "METRIC,rx_complete_bytes,86", "node": "a", "trial": 5}
+{"at": 30.633181, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 5}
+{"at": 30.633193, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 5}
+{"at": 30.633205, "kind": "node_log", "line": "\u001b[0;33m[W][component:473]: rns_api_transport took a long time for an operation (328 ms), max is 270 ms\u001b[0m", "node": "a", "trial": 5}
+{"at": 30.633219, "kind": "node_log", "line": "METRIC,tx_ack,0,1,11483", "node": "a", "trial": 5}
+{"at": 30.633231, "kind": "node_log", "line": "METRIC,mac_switch,0,67,1,1", "node": "a", "trial": 5}
+{"at": 30.633244, "kind": "node_log", "line": "METRIC,transport_send_us,28107", "node": "a", "trial": 5}
+{"at": 30.727439, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 30.733275, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 30.733309, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 30.815682, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=789.213 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 5}
+{"at": 30.827487, "kind": "node_log", "line": "METRIC,mac_switch,0,85,1,1", "node": "b", "trial": 5}
+{"at": 30.827521, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 5}
+{"at": 30.827539, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 30.933362, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 5}
+{"at": 30.933395, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:210]: TRACE,t=3275,generation=1,event=link_active_buffer_open,count=1,mdu=423,window=2,heap=11280,largest=11208,fragmentation=1\u001b[0m", "node": "a", "trial": 5}
+{"at": 30.933415, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "a", "trial": 5}
+{"at": 31.015982, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=988.742 event=link_active_buffer_open rtt_ms=589.090 channel_mdu=425 writer_mdu=417", "trial": 5}
+{"at": 31.016279, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=989.043 event=tcp_record_rx type=1 body=12", "trial": 5}
+{"at": 31.027604, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3502,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.027632, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3504,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.02765, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3519,generation=1,event=api_record_tx,type=2,body=36,accepted=1\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.027663, "kind": "node_log", "line": "METRIC,tx_ack,0,1,174910", "node": "b", "trial": 5}
+{"at": 31.027676, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "b", "trial": 5}
+{"at": 31.033449, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 5}
+{"at": 31.127718, "kind": "node_log", "line": "METRIC,transport_send_us,207684", "node": "b", "trial": 5}
+{"at": 31.127756, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 5}
+{"at": 31.127781, "kind": "node_log", "line": "METRIC,rx_complete_bytes,83", "node": "b", "trial": 5}
+{"at": 31.127796, "kind": "node_log", "line": "METRIC,mac_switch,0,58,1,1", "node": "b", "trial": 5}
+{"at": 31.127809, "kind": "node_log", "line": "METRIC,tx_frame,0,131,1", "node": "b", "trial": 5}
+{"at": 31.127821, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3554,generation=1,event=buffer_write,accepted=40,pending_before=40,channel_pending=1,window=2\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.127833, "kind": "node_log", "line": "METRIC,tx_ack,0,1,10598", "node": "b", "trial": 5}
+{"at": 31.127845, "kind": "node_log", "line": "METRIC,mac_switch,0,50,1,1", "node": "b", "trial": 5}
+{"at": 31.127857, "kind": "node_log", "line": "METRIC,transport_send_us,27379", "node": "b", "trial": 5}
+{"at": 31.127868, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 31.127879, "kind": "node_log", "line": "METRIC,mac_switch,0,27,1,1", "node": "b", "trial": 5}
+{"at": 31.12789, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "b", "trial": 5}
+{"at": 31.127902, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 31.127913, "kind": "node_log", "line": "METRIC,tx_ack,0,1,3768", "node": "b", "trial": 5}
+{"at": 31.127924, "kind": "node_log", "line": "METRIC,mac_switch,0,41,1,1", "node": "b", "trial": 5}
+{"at": 31.127936, "kind": "node_log", "line": "METRIC,transport_send_us,19015", "node": "b", "trial": 5}
+{"at": 31.133501, "kind": "node_log", "line": "METRIC,rx_complete_bytes,131", "node": "a", "trial": 5}
+{"at": 31.133537, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 31.216138, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1188.908 event=buffer_write accepted=16 remaining=0 channel_pending=1 channel_window=2", "trial": 5}
+{"at": 31.233574, "kind": "node_log", "line": "METRIC,mac_switch,0,84,1,1", "node": "a", "trial": 5}
+{"at": 31.233615, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 5}
+{"at": 31.233635, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 31.327994, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.416556, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1390.080 event=buffer_read bytes=40 channel_pending=0 channel_window=3", "trial": 5}
+{"at": 31.416598, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1390.141 event=buffer_record_rx type=2 body=36", "trial": 5}
+{"at": 31.416762, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1390.306 event=tcp_frame_tx bytes=39", "trial": 5}
+{"at": 31.416825, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-b:TRACE session=1 elapsed_ms=1390.365 event=session_close", "trial": 5}
+{"at": 31.433688, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 5}
+{"at": 31.433719, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 5}
+{"at": 31.433735, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 5}
+{"at": 31.433747, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:295]: TRACE,t=3804,generation=1,event=buffer_read,bytes=16,rx_pending=16,channel_pending=0,window=2\u001b[0m", "node": "a", "trial": 5}
+{"at": 31.433759, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:074]: TRACE,t=3808,generation=1,event=api_record_rx,type=1,body=12\u001b[0m", "node": "a", "trial": 5}
+{"at": 31.433771, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:086]: TRACE,t=3823,generation=1,event=api_record_tx,type=2,body=34,accepted=1\u001b[0m", "node": "a", "trial": 5}
+{"at": 31.533804, "kind": "node_log", "line": "METRIC,tx_ack,0,1,173597", "node": "a", "trial": 5}
+{"at": 31.533844, "kind": "node_log", "line": "METRIC,mac_switch,0,80,1,1", "node": "a", "trial": 5}
+{"at": 31.533863, "kind": "node_log", "line": "METRIC,transport_send_us,213915", "node": "a", "trial": 5}
+{"at": 31.533878, "kind": "node_log", "line": "METRIC,mac_switch,0,41,1,1", "node": "a", "trial": 5}
+{"at": 31.533892, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 5}
+{"at": 31.533904, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:317]: TRACE,t=3855,generation=1,event=buffer_write,accepted=38,pending_before=38,channel_pending=1,window=2\u001b[0m", "node": "a", "trial": 5}
+{"at": 31.533918, "kind": "node_log", "line": "METRIC,tx_ack,0,1,8404", "node": "a", "trial": 5}
+{"at": 31.533929, "kind": "node_log", "line": "METRIC,mac_switch,0,59,1,1", "node": "a", "trial": 5}
+{"at": 31.533941, "kind": "node_log", "line": "METRIC,transport_send_us,25160", "node": "a", "trial": 5}
+{"at": 31.533952, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 31.533964, "kind": "node_log", "line": "METRIC,mac_switch,0,28,1,1", "node": "a", "trial": 5}
+{"at": 31.533978, "kind": "node_log", "line": "METRIC,tx_frame,0,115,1", "node": "a", "trial": 5}
+{"at": 31.533989, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 31.534001, "kind": "node_log", "line": "METRIC,tx_ack,0,1,3317", "node": "a", "trial": 5}
+{"at": 31.534012, "kind": "node_log", "line": "METRIC,mac_switch,0,45,1,1", "node": "a", "trial": 5}
+{"at": 31.534024, "kind": "node_log", "line": "METRIC,transport_send_us,18525", "node": "a", "trial": 5}
+{"at": 31.62808, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4029,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11648,min=9856,largest=8976,fragmentation=23,max_component_loop_us=323646,max_rns_loop_us=865\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.628119, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.628136, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.628149, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.628159, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 31.628169, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.62818, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 31.62819, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.6282, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-b (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "b", "trial": 5}
+{"at": 31.72823, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.728265, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "b", "trial": 5}
+{"at": 31.734074, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 5}
+{"at": 31.816958, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1789.703 event=buffer_read bytes=38 channel_pending=0 channel_window=3", "trial": 5}
+{"at": 31.816996, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1789.772 event=buffer_record_rx type=2 body=34", "trial": 5}
+{"at": 31.817116, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1789.875 event=tcp_frame_tx bytes=37", "trial": 5}
+{"at": 31.817159, "kind": "gateway_log", "line": "INFO:gateway.node.api-node-a:TRACE session=1 elapsed_ms=1789.935 event=session_close", "trial": 5}
+{"at": 31.92832, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 31.928358, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "b", "trial": 5}
+{"at": 31.93414, "kind": "node_log", "line": "\u001b[0;32m[I][rns_api_transport:343]: TRACE,t=4320,generation=1,event=startup_resource,active_links=1,channel_window=3,channel_pending=0,tx_pending=0,rx_pending=0,free=11264,min=9504,largest=8680,fragmentation=23,max_component_loop_us=329645,max_rns_loop_us=819\u001b[0m", "node": "a", "trial": 5}
+{"at": 31.934175, "kind": "node_log", "line": "METRIC,rx_complete_bytes,115", "node": "a", "trial": 5}
+{"at": 31.934194, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 31.934208, "kind": "node_log", "line": "\u001b[0;33m[W][rns_api_transport:228]: EVENT,rns_buffer_link_closed,count=1\u001b[0m", "node": "a", "trial": 5}
+{"at": 31.934221, "kind": "node_log", "line": "METRIC,rx_complete_bytes,99", "node": "a", "trial": 5}
+{"at": 32.034254, "kind": "node_log", "line": "\u001b[0;33m[W][api.connection:2539]: cold-a (reticulum-buffe): Socket operation failed CONNECTION_CLOSED errno=0\u001b[0m", "node": "a", "trial": 5}
+{"at": 32.216777, "kind": "gateway_log", "line": "INFO:root:modem_metrics={\"free_heap\": 254888, \"host\": {\"busy_retries\": 0, \"inbound_drops\": 0, \"protocol_errors\": 0, \"reconfigurations\": 0, \"reconnects\": 1, \"unsolicited_responses\": 0}, \"minimum_free_heap\": 252604, \"orphan_continuations\": 0, \"reassembly_aborts\": 0, \"reassembly_oversized\": 0, \"reassembly_reserved\": 0, \"reassembly_timeouts\": 0, \"rx_fragments\": 0, \"rx_frames\": 1168, \"rx_packets\": 1168, \"rx_queue_drops\": 0, \"tx_callback_failures\": 0, \"tx_frames\": 2050, \"tx_packets\": 1025}", "trial": 5}
+{"at": 32.317214, "clients": [{"elapsed_ms": 1390.486, "node": "b", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.1}, {"event": "hello_sent", "ms": 0.121}, {"body": 36, "event": "tcp_rx", "ms": 1390.447, "type": 2}, {"event": "hello_complete", "ms": 1390.451}]}, {"elapsed_ms": 1790.81, "node": "a", "phase": "complete", "success": true, "timeline": [{"event": "tcp_connected", "ms": 0.132}, {"event": "hello_sent", "ms": 0.157}, {"body": 34, "event": "tcp_rx", "ms": 1790.782, "type": 2}, {"event": "hello_complete", "ms": 1790.785}]}], "gateway_ready": true, "kind": "trial_result", "trial": 5}
+{"at": 33.235105, "kind": "gateway_log", "line": "[2026-08-15 19:27:27] [Notice]   Loading external interface \"EspNowInterface.py\" from \"/tmp/esphome-reticulum-gateway-state/interfaces\"", "trial": 5}
+{"at": 33.235154, "kind": "gateway_log", "line": "[2026-08-15 19:27:27] [Notice]   ESP-NOW Serial Interface[ESP-NOW Shared Medium//dev/serial/by-id/usb-Silicon_Labs_CP2104_USB_to_UART_Bridge_Controller_01B96197-if00-port0] configured as one shared ESP-NOW medium", "trial": 5}
+{"at": 33.28099, "kind": "matrix_complete"}

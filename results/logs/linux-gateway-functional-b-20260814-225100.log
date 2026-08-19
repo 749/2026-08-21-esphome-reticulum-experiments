@@ -1,0 +1,7 @@
+EVENT,linux_tx,target=B,sequence=1,plaintext=8,raw=115,raw_hash=755ae0f4804e2134
+METRIC,linux_to_b_8,1,attempts=1,raw=115
+EVENT,linux_tx,target=B,sequence=2,plaintext=383,raw=483,raw_hash=4e446e65ba1fb9db
+EVENT,linux_rx,length=383,raw_hash=a846b6cf2ce79ac1
+METRIC,linux_to_b_383,1,attempts=1,raw=483
+EVENT,linux_rx,length=8,raw_hash=59538a10332e192c
+METRIC,b_to_linux_received,2

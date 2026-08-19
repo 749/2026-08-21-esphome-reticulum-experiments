@@ -1,0 +1,31 @@
+esphome:
+  name: api-native-probe
+
+esp8266:
+  board: d1_mini
+  framework:
+    version: recommended
+
+logger:
+
+network:
+
+mdns:
+  disabled: true
+
+api:
+  reboot_timeout: 0s
+
+sensor:
+  - platform: uptime
+    name: Uptime
+
+binary_sensor:
+  - platform: gpio
+    pin: D1
+    name: Test Input
+
+switch:
+  - platform: gpio
+    pin: D2
+    name: Test Switch

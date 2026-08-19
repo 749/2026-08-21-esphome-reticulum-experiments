@@ -1,0 +1,65 @@
+Processing esp8266_transport (platform: espressif8266@4.2.1; framework: arduino; board: d1_mini)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/d1_mini.html
+PLATFORM: Espressif 8266 (4.2.1) > WeMos D1 R2 and mini
+HARDWARE: ESP8266 160MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 1.413.0 (4.13) 
+ - tool-esptoolpy @ 1.30000.201119 (3.0.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ deep+, Compatibility ~ soft
+Found 47 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- microReticulum @ 0.5.0
+|-- microStore @ 0.1.7
+|-- Crypto @ 0.4.0
+|-- EEPROM @ 1.0
+|-- ArduinoJson @ 7.4.3
+|-- ESP8266WiFi @ 1.0
+Building in release mode
+Retrieving maximum program size .pio/build/esp8266_transport/firmware.elf
+Checking size .pio/build/esp8266_transport/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=====     ]  52.8% (used 43220 bytes from 81920 bytes)
+Flash: [=====     ]  54.1% (used 564701 bytes from 1044464 bytes)
+========================= [SUCCESS] Took 1.43 seconds =========================
+
+Processing esp8266_leaf (platform: espressif8266@4.2.1; framework: arduino; board: d1_mini)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/d1_mini.html
+PLATFORM: Espressif 8266 (4.2.1) > WeMos D1 R2 and mini
+HARDWARE: ESP8266 160MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 1.413.0 (4.13) 
+ - tool-esptoolpy @ 1.30000.201119 (3.0.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ deep+, Compatibility ~ soft
+Found 47 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- microReticulum @ 0.5.0
+|-- microStore @ 0.1.7
+|-- Crypto @ 0.4.0
+|-- EEPROM @ 1.0
+|-- ArduinoJson @ 7.4.3
+|-- ESP8266WiFi @ 1.0
+Building in release mode
+Retrieving maximum program size .pio/build/esp8266_leaf/firmware.elf
+Checking size .pio/build/esp8266_leaf/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=====     ]  52.9% (used 43372 bytes from 81920 bytes)
+Flash: [=====     ]  54.1% (used 565105 bytes from 1044464 bytes)
+========================= [SUCCESS] Took 1.43 seconds =========================
+
+Environment        Status    Duration
+-----------------  --------  ------------
+esp8266_transport  SUCCESS   00:00:01.426
+esp8266_leaf       SUCCESS   00:00:01.426
+========================= 2 succeeded in 00:00:02.852 =========================

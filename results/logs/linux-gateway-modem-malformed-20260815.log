@@ -1,0 +1,7 @@
+EVENT,malformed_serial,name=bad_crc,bytes=10
+EVENT,malformed_serial,name=truncated_cobs,bytes=4
+EVENT,malformed_serial,name=oversized_packet,bytes=10
+EVENT,malformed_serial,name=garbage_before_delimiter,bytes=8
+EVENT,malformed_serial,name=unsupported_version,bytes=10
+EVENT,malformed_serial,name=unknown_message,bytes=10
+METRIC,malformed_resync,1,cases=7,tx_frames_before=0,tx_frames_after=0,tx_packets_before=0,tx_packets_after=0,decoder_errors=217

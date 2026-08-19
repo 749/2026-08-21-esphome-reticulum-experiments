@@ -1,0 +1,78 @@
+diff --git a/src/microReticulum/Transport.cpp b/src/microReticulum/Transport.cpp
+index 25b9255..a5d298d 100644
+--- a/src/microReticulum/Transport.cpp
++++ b/src/microReticulum/Transport.cpp
+@@ -123,6 +123,9 @@ extern "C" volatile int rns_diag_inbound_value = 0;
+ /*static*/ uint32_t Transport::_duplicate_packet_seen = 0;
+ /*static*/ uint32_t Transport::_duplicate_packet_suppressed = 0;
+ /*static*/ uint32_t Transport::_duplicate_proof_replayed = 0;
++/*static*/ uint32_t Transport::_packets_considered = 0;
++/*static*/ uint32_t Transport::_packets_forwarded = 0;
++/*static*/ uint32_t Transport::_packets_locally_consumed = 0;
+ /*static*/ std::list<PacketReceipt> Transport::_receipts;
+ 
+ /*static*/ Transport::AnnounceTable Transport::_announce_table;
+@@ -1815,6 +1818,7 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 		WARNING("Transport::inbound: Packet unpack failed!");
+ 		return;
+ 	}
++	++_packets_considered;
+ #if defined(RNS_DIAG_INBOUND)
+ 	rns_diag_inbound_stage = 2;
+ #endif
+@@ -2158,6 +2162,7 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 							_reverse_table.insert({packet.getTruncatedHash(), reverse_entry});
+ 						}
+ 						TRACE("Transport::outbound: Sending packet to next hop...");
++						++_packets_forwarded;
+ 						transmit(outbound_interface, new_raw);
+ 						destination_entry._timestamp = OS::time();
+ 					}
+@@ -2227,6 +2232,7 @@ TRACEF("path_request_conditions=%u", path_request_conditions);
+ 						new_raw << packet.hops();
+ 						//new_raw += packet.raw[2:]
+ 						new_raw << packet.raw().mid(2);
++						++_packets_forwarded;
+ 						transmit(outbound_interface, new_raw);
+ 						link_entry._timestamp = OS::time();
+ 						// Deferred hashlist insertion for link transport packets
+@@ -2924,6 +2930,7 @@ TRACEF("path_announce_emitted=%lu", path_announce_emitted);
+ 						TRACEF("Transport::inbound: Packet destination type %d matched, processing", packet.destination_type());
+ 						packet.destination(destination);
+ 						const bool delivered = destination.receive(packet);
++						if (delivered) ++_packets_locally_consumed;
+ 						bool should_prove = false;
+ 
+ 						if (delivered && destination.proof_strategy() == Type::Destination::PROVE_ALL) {
+@@ -3072,6 +3079,7 @@ TRACEF("path_announce_emitted=%lu", path_announce_emitted);
+ 						new_raw << packet.hops();
+ 						//p new_raw += packet.raw[2:]
+ 						new_raw << packet.raw().mid(2);
++						++_packets_forwarded;
+ 						transmit(reverse_entry._receiving_interface, new_raw);
+ #if RNS_NEIGHBOR_PROBING
+ 						// DIVERGENCE: credit the forwarding neighbor with a
+diff --git a/src/microReticulum/Transport.h b/src/microReticulum/Transport.h
+index 9102c2e..1baa635 100644
+--- a/src/microReticulum/Transport.h
++++ b/src/microReticulum/Transport.h
+@@ -543,6 +543,9 @@ namespace RNS {
+ 		inline static uint32_t duplicate_packet_seen() { return _duplicate_packet_seen; }
+ 		inline static uint32_t duplicate_packet_suppressed() { return _duplicate_packet_suppressed; }
+ 		inline static uint32_t duplicate_proof_replayed() { return _duplicate_proof_replayed; }
++		inline static uint32_t packets_considered() { return _packets_considered; }
++		inline static uint32_t packets_forwarded() { return _packets_forwarded; }
++		inline static uint32_t packets_locally_consumed() { return _packets_locally_consumed; }
+ 		inline static const std::list<PacketReceipt>& receipts() { return _receipts; }
+ 		inline static const TunnelTable& tunnels() { return _tunnels; }
+ 
+@@ -582,6 +585,9 @@ namespace RNS {
+ 		static uint32_t _duplicate_packet_seen;
+ 		static uint32_t _duplicate_packet_suppressed;
+ 		static uint32_t _duplicate_proof_replayed;
++		static uint32_t _packets_considered;
++		static uint32_t _packets_forwarded;
++		static uint32_t _packets_locally_consumed;
+ 		static std::list<PacketReceipt> _receipts;	// Receipts of all outgoing packets for proof processing
+ 
+ 		static AnnounceTable _announce_table;	// A table for storing announces currently waiting to be retransmitted

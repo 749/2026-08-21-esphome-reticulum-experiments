@@ -1,0 +1,8 @@
+EVENT,node_a_announce,destination=5a8ab0ce5f827aa831e0050223033d21
+EVENT,node_b_announce,destination=1d8e0a561b11d077099643423f74cc73
+EVENT,node_a_link_established,rtt=0.599506,channel_mdu=425,buffer_mdu=417
+EVENT,node_b_link_established,rtt=0.799001,channel_mdu=425,buffer_mdu=417
+METRIC,two_node_setup,1,links=2,large_bodies=2
+METRIC,two_node_concurrent,ping_a=25,ping_b=25,switch_a=10,switch_b=10,ordered=1,cross_dispatch=0
+METRIC,modem,rx_frames=852,rx_packets=852,rx_fragments=0,rx_queue_drop=0,tx_frames=1304,tx_packets=636,tx_callback_fail=0
+RESULT,PASS

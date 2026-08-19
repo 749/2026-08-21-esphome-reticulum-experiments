@@ -1,0 +1,3 @@
+METRIC,retry_distribution,attempt1=19,attempt2=1,attempt3=0,attempt4=0,attempt5=0,attempt6=0,attempt7=0
+METRIC,linux_gateway_endurance,transactions=20,logical_deliveries=40,failures=0,responses=20,response_timeouts=0,invalid=0,duplicates=0,wrong_destination=0,replay_suppressed=1,serial_inbound_drops=0,modem_queue_drops=0,modem_tx_frames=58,modem_rx_frames=63,rss_start_kb=346796,rss_end_kb=346796,elapsed_s=22.606
+METRIC,linux_gateway_endurance_pass,1

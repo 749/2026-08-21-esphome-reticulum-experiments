@@ -1,0 +1,54 @@
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [api_transport_probe]
+
+esphome:
+  name: api-message-transport-proof
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          ESP_LOGI("metrics", "METRIC,api_probe_free_heap,%u", ESP.getFreeHeap());
+          ESP_LOGI("metrics", "METRIC,api_probe_largest_block,%u", ESP.getMaxFreeBlockSize());
+
+esp8266:
+  board: d1_mini
+  framework:
+    version: recommended
+
+logger:
+
+network:
+
+mdns:
+  disabled: true
+
+api:
+  id: proof_api
+  reboot_timeout: 0s
+  batch_delay: 25ms
+
+sensor:
+  - platform: template
+    id: proof_sensor
+    name: Proof Sensor
+    update_interval: never
+
+binary_sensor:
+  - platform: template
+    id: proof_binary_sensor
+    name: Proof Binary Sensor
+
+switch:
+  - platform: template
+    id: proof_switch
+    name: Proof Switch
+    optimistic: true
+
+api_transport_probe:
+  api_id: proof_api
+  sensor_id: proof_sensor
+  binary_sensor_id: proof_binary_sensor
+  switch_id: proof_switch

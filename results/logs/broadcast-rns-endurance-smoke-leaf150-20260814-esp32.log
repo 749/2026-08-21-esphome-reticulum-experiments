@@ -1,0 +1,102 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+DATA,factory_mac,a4:cf:12:24:94:00
+DATA,softap_mac,a4:cf:12:24:94:01
+DATA,espnow_logical_mac,e6:84:23:d9:9d:10
+DATA,espnow_complete_mac,e6:84:23:d9:9d:10
+DATA,espnow_start_mac,e6:84:23:d9:9d:11
+DATA,espnow_continuation_mac,e6:84:23:d9:9d:12
+METRIC,mac_switch,0,744,1,1
+00:00:00.173 [INF] Total SRAM: 325576 bytes
+00:00:00.177 [INF] Free SRAM: 249700 bytes
+00:00:00.181 [INF] Total PSRAM: 0 bytes
+00:00:00.184 [INF] Total flash: 0 bytes
+00:00:00.188 [INF] Free flash: 0 bytes
+00:00:00.193 [INF] Starting Transport...
+00:00:00.196 [INF] Transport starting...
+00:00:00.200 [VRB] No cache directory, creating...
+00:00:00.208 [INF] Transport mode is disabled
+METRIC,mixed_rns_ready,1
+METRIC,free_heap_setup,245652
+METRIC,rns_pack_us,69046,8,115
+METRIC,mac_switch,0,273,1,1
+METRIC,tx_frame,0,115,1
+ENDURANCE,controller_send,1,target=A,length=8,at=3074,prev_proof=0,leaf_response=0,last_radio_tx=0,queue=0,slots=0
+METRIC,tx_ack,0,1,3798
+METRIC,mac_switch,0,183,1,1
+METRIC,transport_send_us,15214
+METRIC,rns_proof_timeout,1
+ERROR,leaf_response_timeout,transaction=1,target=A,length=8,at=6225,next_at=6725
+METRIC,rns_pack_us,69351,383,483
+METRIC,mac_switch,1,821,1,1
+METRIC,tx_frame,0,250,1
+ENDURANCE,controller_send,2,target=B,length=383,at=6800,prev_proof=0,leaf_response=0,last_radio_tx=3086185,queue=0,slots=0
+METRIC,tx_ack,0,1,9039
+METRIC,mac_switch,2,719,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,4173
+METRIC,mac_switch,0,674,1,1
+METRIC,transport_send_us,23551
+METRIC,rns_proof_timeout,1
+ERROR,leaf_response_timeout,transaction=2,target=B,length=383,at=10331,next_at=10831
+METRIC,rns_pack_us,68723,8,115
+METRIC,mac_switch,0,247,1,1
+METRIC,tx_frame,0,115,1
+ENDURANCE,controller_send,3,target=A,length=8,at=10904,prev_proof=0,leaf_response=0,last_radio_tx=6819653,queue=0,slots=0
+METRIC,tx_ack,0,1,3122
+METRIC,mac_switch,0,191,1,1
+METRIC,transport_send_us,15697
+METRIC,rns_proof_timeout,1
+ERROR,leaf_response_timeout,transaction=3,target=A,length=8,at=14433,next_at=14933
+METRIC,rns_pack_us,69344,383,483
+METRIC,mac_switch,1,801,1,1
+METRIC,tx_frame,0,250,1
+ENDURANCE,controller_send,4,target=B,length=383,at=15008,prev_proof=0,leaf_response=0,last_radio_tx=10917189,queue=0,slots=0
+METRIC,tx_ack,0,1,4368
+METRIC,mac_switch,2,698,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,4187
+METRIC,mac_switch,0,689,1,1
+METRIC,transport_send_us,23543
+METRIC,rns_proof_timeout,1
+ERROR,leaf_response_timeout,transaction=4,target=B,length=383,at=18539,next_at=19039
+METRIC,rns_pack_us,68741,8,115
+METRIC,mac_switch,0,227,1,1
+METRIC,tx_frame,0,115,1
+ENDURANCE,controller_send,5,target=A,length=8,at=19112,prev_proof=0,leaf_response=0,last_radio_tx=15027662,queue=0,slots=0
+METRIC,tx_ack,0,1,2965
+METRIC,mac_switch,0,189,1,1
+METRIC,transport_send_us,15656
+METRIC,rns_proof_timeout,1
+ERROR,leaf_response_timeout,transaction=5,target=A,length=8,at=22641,next_at=23141
+METRIC,rns_pack_us,69342,383,483
+METRIC,mac_switch,1,718,1,1
+METRIC,tx_frame,0,250,1
+ENDURANCE,controller_send,6,target=B,length=383,at=23216,prev_proof=0,leaf_response=0,last_radio_tx=19125187,queue=0,slots=0
+METRIC,tx_ack,0,1,6507
+METRIC,mac_switch,2,696,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,4186
+METRIC,mac_switch,0,678,1,1
+METRIC,transport_send_us,23535
+METRIC,rns_proof_timeout,1
+ERROR,leaf_response_timeout,transaction=6,target=B,length=383,at=26747,next_at=27247
+METRIC,rns_pack_us,68724,8,115
+METRIC,mac_switch,0,244,1,1
+METRIC,tx_frame,0,115,1
+ENDURANCE,controller_send,7,target=A,length=8,at=27320,prev_proof=0,leaf_response=0,last_radio_tx=23235651,queue=0,slots=0
+METRIC,tx_ack,0,1,5395
+METRIC,mac_switch,0,189,1,1
+METRIC,transport_send_us,15685

@@ -1,0 +1,128 @@
+ESPHome without TCP/IP?
+Could that work? Why would you need it?
+This is a technical exploration
+-- NOT a finished product
+As it stands, ESPHomes' Native API is mostly designed to
+work over TCP/IP transmitted via WiFi.
+Connecting to WiFi and resolving an IP
+introduce multi second delays,
+usually that is irrelevant because the node stays online.
+Except...
+Battery powered sensors.
+when you are sending the readout of a temperature sensor at
+the edge of your garden, a couple of seconds connecting to the network,
+is a significant drain on your battery.
+So let's explore:
+Reticulum.
+It is a hardware agnostic networking stack.
+What makes it different from other mesh systems?
+The Reticulum protocol does not care how the data gets to the next node.
+Be it Ethernet, WiFi, LoRa, a Serial Cable or --
+in our case ESP-NOW.
+It is a ESP32 or ESP8266 vendor specific wireless protocol,
+that sends small packets without establishing a connection first.
+No WiFi Connection, no TCP or IP.
+The first problem?
+Reticulum packets can be up to 500 bytes long.
+So really, what IS the problem?
+ESP-NOW on an ESP8266 only supports:
+250 Bytes per packet.
+Now you are probably thinking, easy!
+Just send 2 packets and you're done.
+Close, but a wireless network has
+packet loss.
+For example, two devices sent data at the same time and the receiver gets noise
+So we need to be able to tell: is this packet I received
+the complete message,
+the start or the end of a 2 packet transmission
+Typically, this problem is solved by adding
+a header, a couple of bytes that let you determine
+the order and type of packet.
+The minimum we require would be 3 states so 2 bits for each packet we send.
+However, even adding a single bit causes us to need
+3 Packets. Why 3?
+The payloads of the ESP-NOW packets are already fully utilized by the Reticulum data.
+So even adding 1 bit of in-band metadata would overflow that reticulum data
+into a 3rd packet.
+My german sense of efficiency could not let this stand.
+Out of Band Information.
+ESP-NOW has a header itself, surely we can smuggle 2 bits of information in there somewhere.
+The real challenge?
+A clean interface with the ESP-NOW framework we can use without going into
+the depths of how it works.
+Eventually I found:
+MAC Addresses; they are supposed to be
+a hardware identifier used by
+the WiFi radio to determine whether the packet it got,
+should be sent up the stack to the application.
+But on an ESP we can change that address easily and the framework tells us which
+address sent a packet.
+The first problem of packet sizing, now has a clean solution:
+The reticulum identity is used to generate the first part of our mac address,
+The last 2 bits determine the packet type.
+Now Reticulum works over ESP-NOW, even on an ESP8266!
+How do we get ESPHome to talk to Reticulum?
+Should be straight forward, but...
+the second difficulty arises.
+I have to admit, I omitted some information on the previous slides.
+I am not using the Python reference implementation,
+but the c++ port, called micro Reticulum.
+The python variant is simply to large to fit into an ESP32, let alone an ESP8266.
+Why is that an issue?
+The c++ port is not at feature parity with the python original.
+Key feature we need are not implemented yet.
+Specifically,
+Buffer and Channel.
+A Reticulum Buffer is the replacement for a TCP stream,
+it works a bit like a pipe, push data in one side, it comes out the other.
+First we establish a link, this sends 3 Packets over the network
+to prime the connection between 2 nodes
+Next a Buffer is created, which internally uses a Channel.
+The Buffer itself only breaks the incomming datastream into correctly sized parts
+The Channel then handles retransmission and keeping the order in tact.
+The documentation on the link creation is, in my opinion, not clear enough.
+Creating a link object, will only try to establish ONCE!
+If it fails the application needs to create a new link.
+A couple of hours later and I finally had the finished and tested
+Buffer and Channel functionality.
+The third and final Question:
+How do we integrate the reticulum stack, without rewriting half of
+the esphome components?
+Where is the correct layer?
+In esphome there is currently 1 major questions when it comes to connectivity.
+Use the Native API, where Home Assistant speaks directly to the device
+or use an MQTT Broker, that both Home Assistant and the device connect to
+and leave messages for each other.
+Either one would theoretically work,
+but the native API is considered the default
+and does not need another service running. So I chose it over MQTT.
+The native api uses an encrypted protobuf based framing to communicate over TCP/IP,
+the encryption framing is internally called "Noise"
+There is a neat central point, between the native api protobuf semantics and Noise...
+API Connection.
+Unfortunately it was marked final and tightly coupled to Noise.
+What are we left with?
+I patched API Connection in esphome to be able to hook in the already created
+Buffer from micro reticulum forck.
+So the esphome reticulum stack now looks like this:
+Clean, no unecessary copy and modify of existing native api functionality.
+The project is available on my github, links in the description,
+feel free to try or poke at it,
+I will not be maintaining or using it in production as this was supposed
+to be an experiment to learn.
+#
+I designed and managed this experiment and wrote this videos' script.
+However most of the coding and hardware testing was delegated to Open AI Codex.
+Does it actually work?
+YES
+Reticulum over ESP-NOW survived a 10,000 operation endurance test without
+lost logical messages, duplicates, ordering errors or disconnects.
+the complete ESPHome API gateway path passed another 1,000 operations
+Almost 1KB large API messages tested
+The hardware tests were done with the ESPHome API gateway running on my computer connected to an ESP32 as modem
+talking to 2 independend ESP8266 nodes simultaneously.
+There are 2 further tests that remain:
+Testing a live Home Assistant instance against the gateway.
+and checking if multi hop reticulum communication actually works.
+Thank you for watching
+Signing off, G749

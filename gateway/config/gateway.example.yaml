@@ -1,0 +1,23 @@
+serial:
+  device: /dev/serial/by-id/replace-with-your-cp210x
+  baud: 921600
+espnow:
+  channel: 1
+reticulum:
+  identity_file: /var/lib/esphome-reticulum/identity
+  state_dir: /var/lib/esphome-reticulum
+  enable_transport: true
+  loglevel: 4
+logging:
+  level: info
+  metrics_interval: 60
+nodes:
+  - name: api-node-a
+    # Qualification public identity only; replace with the provisioned node identity.
+    public_key: fd48f23ef47e1f185f29f0d186c2d89702dc4dc60f967551393de7cf85560739066e89d8bdd6c0db8d82e0b204e6d9db2671f080d710fa96c30cb4cb0936b33d
+    listen_host: 0.0.0.0
+    listen_port: 6053
+  - name: api-node-b
+    public_key: 816491a044f014012f17c0bb59323f4676024ea21e0d2bb000c43a6f4fedd41c1bf2e6d4cbf91c7d7918b3c1522859fb683d299006d8c95915b905c22e495f08
+    listen_host: 0.0.0.0
+    listen_port: 6054

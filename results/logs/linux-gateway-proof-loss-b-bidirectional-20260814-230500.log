@@ -1,0 +1,12 @@
+EVENT,linux_tx,target=B,sequence=1,plaintext=8,raw=115,raw_hash=cec350204007b896
+EVENT,linux_rx,length=383,raw_hash=261abbbe79f1db4e
+EVENT,injected_linux_proof_drop,1
+EVENT,linux_retry,sequence=1,attempt=2,raw_hash=cec350204007b896
+METRIC,linux_to_b_8,1,attempts=2,raw=115
+EVENT,linux_tx,target=B,sequence=2,plaintext=383,raw=483,raw_hash=bfedd43ad9f55414
+METRIC,linux_to_b_383,1,attempts=1,raw=483
+EVENT,linux_rx,length=8,raw_hash=5d3196e9c6876583
+METRIC,b_to_linux_received,2
+METRIC,modem_radio,rx_frames=34,rx_packets=27,rx_fragments=7,rx_queue_drop=0,tx_frames=38,tx_packets=31,tx_callback_fail=0
+METRIC,linux_interface,rx_bytes=1247,tx_bytes=879,inbound_drops=0
+METRIC,linux_duplicate_replay,seen=1,suppressed=1,proofs=1,application_dispatch=2,injected_proof_drops=1

@@ -1,0 +1,6 @@
+substitutions:
+  node_name: api-reticulum-node-b
+  node_variant: "2"
+
+packages:
+  base: !include api-reticulum-node.yaml

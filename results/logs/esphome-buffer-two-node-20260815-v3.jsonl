@@ -1,0 +1,5 @@
+EVENT,node_b_announce,destination=1d8e0a561b11d077099643423f74cc73
+EVENT,node_b_link_established,rtt=0.399437,channel_mdu=425,buffer_mdu=417
+EVENT,node_a_announce,destination=5a8ab0ce5f827aa831e0050223033d21
+EVENT,node_a_link_established,rtt=0.399421,channel_mdu=425,buffer_mdu=417
+METRIC,two_node_setup,1,links=2,large_bodies=2

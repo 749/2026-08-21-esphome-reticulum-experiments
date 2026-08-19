@@ -1,0 +1,378 @@
+diff --git a/esphome/components/api/api_connection.cpp b/esphome/components/api/api_connection.cpp
+index 880b7cc40..7bcb43a94 100644
+--- a/esphome/components/api/api_connection.cpp
++++ b/esphome/components/api/api_connection.cpp
+@@ -159,6 +159,9 @@ APIConnection::APIConnection(std::unique_ptr<socket::Socket> sock, APIServer *pa
+ #endif
+ }
+
++APIConnection::APIConnection(std::unique_ptr<APIFrameHelper> helper, APIServer *parent)
++    : helper_(std::move(helper)), parent_(parent) {}
++
+ void APIConnection::start() {
+   this->last_traffic_ = App.get_loop_component_start_time();
+
+@@ -268,7 +271,7 @@ void APIConnection::loop() {
+   // messages share a TCP segment, the last message's data stays in LWIP's
+   // lastdata cache after rcvevent hits 0, making is_socket_ready() return false
+   // even though data remains.
+-  if (this->helper_->is_socket_ready() || this->flags_.may_have_remaining_data) {
++  if (this->helper_->is_ready() || this->flags_.may_have_remaining_data) {
+     this->flags_.may_have_remaining_data = false;
+     // Read up to MAX_MESSAGES_PER_LOOP messages per loop to improve throughput
+     uint8_t message_count = 0;
+@@ -1136,7 +1139,7 @@ void APIConnection::try_send_camera_image_() {
+     if (!this->helper_->can_write_without_blocking())
+       return;
+
+-    uint32_t to_send = std::min((size_t) MAX_BATCH_PACKET_SIZE, this->image_reader_->available());
++    uint32_t to_send = std::min(this->helper_->max_batch_payload_size(), this->image_reader_->available());
+     bool done = this->image_reader_->available() == to_send;
+
+     CameraImageResponse msg;
+@@ -2119,6 +2122,8 @@ bool APIConnection::try_to_clear_buffer_slow_(bool log_out_of_space) {
+ }
+ bool APIConnection::send_message_(uint32_t payload_size, uint8_t message_type, MessageEncodeFn encode_fn,
+                                   const void *msg) {
++  if (payload_size > this->helper_->max_message_payload_size())
++    return false;
+ #ifdef HAS_PROTO_MESSAGE_DUMP
+   // Skip dump for log messages (recursive logging risk) and camera frames (high-frequency noise)
+   if (message_type != SubscribeLogsResponse::MESSAGE_TYPE
+@@ -2187,7 +2192,7 @@ bool APIConnection::send_message_smart_(EntityBase *entity, uint8_t message_type
+     auto &shared_buf = this->parent_->get_shared_buffer_ref();
+     this->prepare_first_message_buffer(shared_buf, estimated_size);
+     DeferredBatch::BatchItem item{entity, message_type, estimated_size, aux_data_index};
+-    if (this->dispatch_message_(item, MAX_BATCH_PACKET_SIZE, true) &&
++    if (this->dispatch_message_(item, this->helper_->max_batch_payload_size(), true) &&
+         this->send_buffer(ProtoWriteBuffer{&shared_buf}, message_type)) {
+ #ifdef HAS_PROTO_MESSAGE_DUMP
+       this->log_batch_item_(item);
+@@ -2238,9 +2243,9 @@ void APIConnection::process_batch_() {
+   for (size_t i = 0; i < num_items; i++) {
+     total_estimated_size += this->deferred_batch_[i].estimated_size;
+   }
+-  // Clamp to MAX_BATCH_PACKET_SIZE — we won't send more than that per batch
+-  if (total_estimated_size > MAX_BATCH_PACKET_SIZE) {
+-    total_estimated_size = MAX_BATCH_PACKET_SIZE;
++  const size_t max_batch_payload_size = this->helper_->max_batch_payload_size();
++  if (total_estimated_size > max_batch_payload_size) {
++    total_estimated_size = max_batch_payload_size;
+   }
+
+   this->prepare_first_message_buffer(shared_buf, header_padding, total_estimated_size);
+@@ -2251,7 +2256,8 @@ void APIConnection::process_batch_() {
+     // Let dispatch_message_ calculate size and encode if it fits
+     uint16_t payload_size = this->dispatch_message_(item, std::numeric_limits<uint16_t>::max(), true);
+
+-    if (payload_size > 0 && this->send_buffer(ProtoWriteBuffer{&shared_buf}, item.message_type)) {
++    if ((payload_size > 0 || item.estimated_size == 0) &&
++        this->send_buffer(ProtoWriteBuffer{&shared_buf}, item.message_type)) {
+ #ifdef HAS_PROTO_MESSAGE_DUMP
+       // Log message after send attempt for VV debugging
+       this->log_batch_item_(item);
+@@ -2296,23 +2302,24 @@ void APIConnection::process_batch_multi_(APIBuffer &shared_buf, size_t num_items
+     // The dispatch function calculates overhead to determine if the message fits
+     uint16_t payload_size = this->dispatch_message_(item, remaining_size, i == 0);
+
+-    if (payload_size == 0) {
++    const bool empty_message = payload_size == 0 && item.estimated_size == 0;
++    if (payload_size == 0 && !empty_message) {
+       // Message won't fit, stop processing
+       break;
+     }
+
+     // Message was encoded successfully
+     // payload_size = header_size + proto_payload_size + footer_size
+-    uint16_t proto_payload_size = payload_size - this->batch_header_size_ - footer_size;
++    uint16_t proto_payload_size = empty_message ? 0 : payload_size - this->batch_header_size_ - footer_size;
+     // Use placement new to construct MessageInfo in pre-allocated stack array
+     // This avoids default-constructing all MAX_MESSAGES_PER_BATCH elements
+     // Explicit destruction is not needed because MessageInfo is trivially destructible,
+     // as ensured by the static_assert in its definition.
+     new (&message_info[items_processed++])
+         MessageInfo(item.message_type, current_offset, proto_payload_size, this->batch_header_size_);
+-    // After first message, set remaining size to MAX_BATCH_PACKET_SIZE to avoid fragmentation
++    // After the first message, use the carrier-provided capacity for this batch.
+     if (items_processed == 1) {
+-      remaining_size = MAX_BATCH_PACKET_SIZE;
++      remaining_size = this->helper_->max_batch_payload_size();
+     }
+     remaining_size -= payload_size;
+     // Calculate where the next message's header padding will start
+diff --git a/esphome/components/api/api_connection.h b/esphome/components/api/api_connection.h
+index 7df7ea142..b1deae718 100644
+--- a/esphome/components/api/api_connection.h
++++ b/esphome/components/api/api_connection.h
+@@ -65,6 +65,7 @@ class APIConnection final : public APIServerConnectionBase {
+   friend void bench_process_batch(APIConnection *conn);
+ #endif
+   APIConnection(std::unique_ptr<socket::Socket> socket, APIServer *parent);
++  APIConnection(std::unique_ptr<APIFrameHelper> helper, APIServer *parent);
+   ~APIConnection();
+
+   void start();
+@@ -604,13 +605,7 @@ class APIConnection final : public APIServerConnectionBase {
+   // === Optimal member ordering for 32-bit systems ===
+
+   // Group 1: Pointers (4 bytes each on 32-bit)
+-#if defined(USE_API_NOISE) && defined(USE_API_PLAINTEXT)
+   std::unique_ptr<APIFrameHelper> helper_;
+-#elif defined(USE_API_NOISE)
+-  std::unique_ptr<APINoiseFrameHelper> helper_;
+-#elif defined(USE_API_PLAINTEXT)
+-  std::unique_ptr<APIPlaintextFrameHelper> helper_;
+-#endif
+   APIServer *parent_;
+
+   // Group 2: Iterator union (saves ~16 bytes vs separate iterators)
+@@ -763,19 +758,6 @@ class APIConnection final : public APIServerConnectionBase {
+
+   // Defined in api_connection_buffer.h (needs APIServer complete).
+   uint32_t get_batch_delay_ms_() const;
+-  // Message will use 8 more bytes than the minimum size, and typical
+-  // MTU is 1500. Sometimes users will see as low as 1460 MTU.
+-  // If its IPv6 the header is 40 bytes, and if its IPv4
+-  // the header is 20 bytes. So we have 1460 - 40 = 1420 bytes
+-  // available for the payload. But we also need to add the size of
+-  // the protobuf overhead, which is 8 bytes.
+-  //
+-  // To be safe we pick 1390 bytes as the maximum size
+-  // to send in one go. This is the maximum size of a single packet
+-  // that can be sent over the network.
+-  // This is to avoid fragmentation of the packet.
+-  static constexpr size_t MAX_BATCH_PACKET_SIZE = 1390;  // MTU
+-
+   bool schedule_batch_();
+   void process_batch_();
+   void process_batch_multi_(APIBuffer &shared_buf, size_t num_items, uint8_t header_padding, uint8_t footer_size)
+@@ -792,7 +774,7 @@ class APIConnection final : public APIServerConnectionBase {
+ #ifdef HAS_PROTO_MESSAGE_DUMP
+   void log_batch_item_(const DeferredBatch::BatchItem &item) {
+     this->flags_.log_only_mode = true;
+-    this->dispatch_message_(item, MAX_BATCH_PACKET_SIZE, true);
++    this->dispatch_message_(item, this->helper_->max_batch_payload_size(), true);
+     this->flags_.log_only_mode = false;
+   }
+ #endif
+diff --git a/esphome/components/api/api_frame_helper.h b/esphome/components/api/api_frame_helper.h
+index 9cae6ba92..20bf45c6c 100644
+--- a/esphome/components/api/api_frame_helper.h
++++ b/esphome/components/api/api_frame_helper.h
+@@ -106,7 +106,7 @@ class APIFrameHelper {
+   const char *get_client_name() const { return this->client_name_; }
+   // Get client peername/IP into caller-provided buffer (fetches on-demand from socket)
+   // Returns pointer to buf for convenience in printf-style calls
+-  const char *get_peername_to(std::span<char, socket::SOCKADDR_STR_LEN> buf) const;
++  virtual const char *get_peername_to(std::span<char, socket::SOCKADDR_STR_LEN> buf) const;
+   // Set client name from buffer with length (truncates if needed)
+   void set_client_name(const char *name, size_t len) {
+     size_t copy_len = std::min(len, sizeof(this->client_name_) - 1);
+@@ -117,18 +117,24 @@ class APIFrameHelper {
+   virtual APIError init() = 0;
+   virtual APIError loop() = 0;
+   virtual APIError read_packet(ReadPacketBuffer *buffer) = 0;
+-  bool can_write_without_blocking() { return this->state_ == State::DATA && this->overflow_buf_.empty(); }
++  virtual bool can_write_without_blocking() { return this->state_ == State::DATA && this->overflow_buf_.empty(); }
+   int getpeername(struct sockaddr *addr, socklen_t *addrlen) { return socket_->getpeername(addr, addrlen); }
+-  APIError close() {
++  virtual APIError close() {
+     if (state_ == State::CLOSED)
+       return APIError::OK;  // Already closed
+     state_ = State::CLOSED;
++    if (this->socket_ == nullptr)
++      return APIError::OK;
+     int err = this->socket_->close();
+     if (err == -1)
+       return APIError::CLOSE_FAILED;
+     return APIError::OK;
+   }
+-  APIError shutdown(int how) {
++  virtual APIError shutdown(int how) {
++    if (this->socket_ == nullptr) {
++      state_ = State::CLOSED;
++      return APIError::OK;
++    }
+     int err = this->socket_->shutdown(how);
+     if (err == -1)
+       return APIError::SHUTDOWN_FAILED;
+@@ -155,7 +161,7 @@ class APIFrameHelper {
+   // Flow (ESP32/RP2040/LT): Log 1 (Nagle on) -> Log 2 -> Log 3 -> Log 4 (NODELAY, flush)
+   // Flow (ESP8266):         Log 1 (Nagle on) -> Log 2 -> Log 3 (NODELAY, flush all)
+   //
+-  void set_nodelay_for_message(bool is_log_message) {
++  virtual void set_nodelay_for_message(bool is_log_message) {
+     if (!is_log_message) {
+       if (this->nodelay_counter_) {
+         this->set_nodelay_raw_(true);
+@@ -187,7 +193,7 @@ class APIFrameHelper {
+   // Distinguishes protocols via frame_footer_size_ (noise always has a non-zero MAC
+   // footer, plaintext has footer=0). If a protocol with a plaintext footer is ever
+   // added, this should become a virtual method.
+-  uint8_t frame_header_size(uint16_t payload_size, uint8_t message_type) const {
++  virtual uint8_t frame_header_size(uint16_t payload_size, uint8_t message_type) const {
+ #if defined(USE_API_NOISE) && defined(USE_API_PLAINTEXT)
+     return this->frame_footer_size_
+                ? this->frame_header_padding_
+@@ -204,7 +210,10 @@ class APIFrameHelper {
+   // Contract: callers must read until it would block (EAGAIN/EWOULDBLOCK)
+   // or track that they stopped early and retry without this check.
+   // See Socket::ready() for details.
+-  bool is_socket_ready() const { return socket_ != nullptr && socket_->ready(); }
++  virtual bool is_ready() const { return socket_ != nullptr && socket_->ready(); }
++  virtual bool requires_network() const { return true; }
++  virtual size_t max_message_payload_size() const { return MAX_MESSAGE_SIZE; }
++  virtual size_t max_batch_payload_size() const { return 1390; }
+ #if defined(USE_API_NOISE) && defined(USE_API_PLAINTEXT)
+   // Move the socket out of this helper so a replacement helper can take it
+   // over (plaintext to Noise handoff on unprovisioned devices). The drained
+diff --git a/esphome/components/api/api_server.cpp b/esphome/components/api/api_server.cpp
+index 6e3448121..5fa4ff04b 100644
+--- a/esphome/components/api/api_server.cpp
++++ b/esphome/components/api/api_server.cpp
+@@ -53,41 +53,39 @@ void APIServer::setup() {
+ #endif
+ #endif
+
+-  this->socket_ = socket::socket_ip_loop_monitored(SOCK_STREAM, 0).release();  // monitored for incoming connections
+-  if (this->socket_ == nullptr) {
+-    this->socket_failed_(LOG_STR("creation"));
+-    return;
+-  }
+-  int enable = 1;
+-  int err = this->socket_->setsockopt(SOL_SOCKET, SO_REUSEADDR, &enable, sizeof(int));
+-  if (err != 0) {
+-    ESP_LOGW(TAG, "Socket reuseaddr: errno %d", errno);
+-    // we can still continue
+-  }
+-  err = this->socket_->setblocking(false);
+-  if (err != 0) {
+-    this->socket_failed_(LOG_STR("nonblocking"));
+-    return;
+-  }
+-
+-  struct sockaddr_storage server;
+-
+-  socklen_t sl = socket::set_sockaddr_any((struct sockaddr *) &server, sizeof(server), this->port_);
+-  if (sl == 0) {
+-    this->socket_failed_(LOG_STR("set sockaddr"));
+-    return;
+-  }
+-
+-  err = this->socket_->bind((struct sockaddr *) &server, sl);
+-  if (err != 0) {
+-    this->socket_failed_(LOG_STR("bind"));
+-    return;
+-  }
++  if (this->listener_enabled_) {
++    this->socket_ = socket::socket_ip_loop_monitored(SOCK_STREAM, 0).release();
++    if (this->socket_ == nullptr) {
++      this->socket_failed_(LOG_STR("creation"));
++      return;
++    }
++    int enable = 1;
++    int err = this->socket_->setsockopt(SOL_SOCKET, SO_REUSEADDR, &enable, sizeof(int));
++    if (err != 0) {
++      ESP_LOGW(TAG, "Socket reuseaddr: errno %d", errno);
++    }
++    err = this->socket_->setblocking(false);
++    if (err != 0) {
++      this->socket_failed_(LOG_STR("nonblocking"));
++      return;
++    }
+
+-  err = this->socket_->listen(this->listen_backlog_);
+-  if (err != 0) {
+-    this->socket_failed_(LOG_STR("listen"));
+-    return;
++    struct sockaddr_storage server;
++    socklen_t sl = socket::set_sockaddr_any((struct sockaddr *) &server, sizeof(server), this->port_);
++    if (sl == 0) {
++      this->socket_failed_(LOG_STR("set sockaddr"));
++      return;
++    }
++    err = this->socket_->bind((struct sockaddr *) &server, sl);
++    if (err != 0) {
++      this->socket_failed_(LOG_STR("bind"));
++      return;
++    }
++    err = this->socket_->listen(this->listen_backlog_);
++    if (err != 0) {
++      this->socket_failed_(LOG_STR("listen"));
++      return;
++    }
+   }
+
+ #ifdef USE_LOGGER
+@@ -157,20 +155,15 @@ void APIServer::loop() {
+   }
+
+   // Process clients and remove disconnected ones in a single pass
+-  // Check network connectivity once for all clients
+-  if (!network::is_connected()) {
+-    // Network is down - disconnect all clients
+-    for (auto &client : this->active_clients()) {
+-      client->on_fatal_error();
+-      client->log_client_(ESPHOME_LOG_LEVEL_WARN, LOG_STR("Network down; disconnect"));
+-    }
+-    // Continue to process and clean up the clients below
+-  }
+-
+   uint8_t client_index = 0;
+   while (client_index < this->api_connection_count_) {
+     auto &client = this->clients_[client_index];
+
++    if (!network::is_connected() && client->helper_->requires_network()) {
++      client->on_fatal_error();
++      client->log_client_(ESPHOME_LOG_LEVEL_WARN, LOG_STR("Network down; disconnect"));
++    }
++
+     // Common case: process active client
+     if (!client->flags_.remove) {
+       client->loop();
+@@ -186,6 +179,15 @@ void APIServer::loop() {
+   }
+ }
+
++bool APIServer::add_connection(std::unique_ptr<APIFrameHelper> helper) {
++  if (helper == nullptr || this->api_connection_count_ >= MAX_API_CONNECTIONS)
++    return false;
++  auto *conn = new APIConnection(std::move(helper), this);
++  this->clients_[this->api_connection_count_++].reset(conn);
++  conn->start();
++  return !conn->is_marked_for_removal();
++}
++
+ void APIServer::remove_client_(uint8_t client_index) {
+   auto &client = this->clients_[client_index];
+
+@@ -705,7 +707,7 @@ void APIServer::on_shutdown() {
+
+ bool APIServer::teardown() {
+   // If network is disconnected, no point trying to flush buffers
+-  if (!network::is_connected()) {
++  if (this->listener_enabled_ && !network::is_connected()) {
+     return true;
+   }
+   this->loop();
+diff --git a/esphome/components/api/api_server.h b/esphome/components/api/api_server.h
+index 248b83a0f..25f2a1c68 100644
+--- a/esphome/components/api/api_server.h
++++ b/esphome/components/api/api_server.h
+@@ -68,6 +68,8 @@ class APIServer final : public Component,
+   void set_batch_delay(uint16_t batch_delay);
+   uint16_t get_batch_delay() const { return batch_delay_; }
+   void set_listen_backlog(uint8_t listen_backlog) { this->listen_backlog_ = listen_backlog; }
++  void set_listener_enabled(bool enabled) { this->listener_enabled_ = enabled; }
++  bool add_connection(std::unique_ptr<APIFrameHelper> helper);
+
+   // Get reference to shared buffer for API connections
+   APIBuffer &get_shared_buffer_ref() { return shared_write_buffer_; }
+@@ -347,6 +349,7 @@ class APIServer final : public Component,
+   // from cv.SplitDefault in __init__.py which sets platform-specific defaults.
+   uint8_t listen_backlog_{4};
+   bool shutting_down_ = false;
++  bool listener_enabled_{true};
+   uint8_t api_connection_count_{0};
+ #if defined(USE_PROVISIONING) && defined(USE_API_NOISE)
+   // Index assigned by the provisioning manager for reporting this transport's state.

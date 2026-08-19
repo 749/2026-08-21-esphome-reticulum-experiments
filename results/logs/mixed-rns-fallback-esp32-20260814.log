@@ -1,0 +1,43 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (412) esp_core_dump_flash: Incorrect fKïÅof core dump image: -4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,FALLBACK_HEADER
+METRIC,cpu_freq_mhz,240
+MIXED_RAW,esp32_init,0,0
+MIXED_RAW,esp32_add_peer,0
+METRIC,mixed_rns_ready,1
+METRIC,free_heap_setup,249280
+METRIC,rns_pack_us,68895,8,115
+MIXED_RAW,tx_frame,0,117,1
+MIXED_RNS,send,8,1
+MIXED_RAW,tx_callback,0,1,4147
+MIXED_RAW,tx_complete,1,4371
+METRIC,rns_proof_us,343677
+METRIC,rns_pack_us,69113,383,483
+MIXED_RAW,tx_frame,0,250,1
+MIXED_RNS,send,383,1
+MIXED_RAW,tx_callback,0,1,3979
+MIXED_RAW,tx_frame,1,237,1
+MIXED_RAW,tx_callback,1,1,3423
+MIXED_RAW,tx_complete,2,8284
+METRIC,rns_proof_us,352587
+MIXED_RNS,rx,8,1
+MIXED_RAW,tx_frame,0,85,1
+MIXED_RAW,tx_callback,0,1,2961
+MIXED_RAW,tx_complete,1,3962
+MIXED_RNS,rx,383,1
+MIXED_RAW,tx_frame,0,85,1
+MIXED_RAW,tx_callback,0,1,2673
+MIXED_RAW,tx_complete,1,3153
+MIXED_RNS,summary,2,2,2,2,0,0
+METRIC,free_heap_final,247972

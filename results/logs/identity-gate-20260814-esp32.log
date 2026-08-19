@@ -1,0 +1,105 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+MIXED_RNS,platform,ESP32
+MIXED_RNS,framing,MAC_ROLE
+METRIC,cpu_freq_mhz,240
+DATA,factory_mac,a4:cf:12:24:94:00
+DATA,softap_mac,a4:cf:12:24:94:01
+DATA,espnow_logical_mac,e6:84:23:d9:9d:10
+DATA,espnow_complete_mac,e6:84:23:d9:9d:10
+DATA,espnow_start_mac,e6:84:23:d9:9d:11
+DATA,espnow_continuation_mac,e6:84:23:d9:9d:12
+METRIC,mac_switch,0,690,1,1
+00:00:00.174 [INF] Total SRAM: 322240 bytes
+00:00:00.178 [INF] Free SRAM: 246356 bytes
+00:00:00.182 [INF] Total PSRAM: 0 bytes
+00:00:00.185 [INF] Total flash: 0 bytes
+00:00:00.189 [INF] Free flash: 0 bytes
+00:00:00.194 [INF] Starting Transport...
+00:00:00.197 [INF] Transport starting...
+00:00:00.201 [VRB] No cache directory, creating...
+00:00:00.209 [INF] Transport mode is disabled
+IDENTITY_GATE,node=A,public=fd48f23ef47e1f185f29f0d186c2d89702dc4dc60f967551393de7cf85560739066e89d8bdd6c0db8d82e0b204e6d9db2671f080d710fa96c30cb4cb0936b33d,destination=885c5e8046967bd1b7ec4284536acf7e,complete_mac=96:6b:ec:65:f3:2c
+IDENTITY_GATE,node=B,public=816491a044f014012f17c0bb59323f4676024ea21e0d2bb000c43a6f4fedd41c1bf2e6d4cbf91c7d7918b3c1522859fb683d299006d8c95915b905c22e495f08,destination=c1f9a9751517544ba902b9c9c1be6d51,complete_mac=0a:62:f2:56:fd:c8
+IDENTITY_GATE,node=CONTROLLER,public=bf9a83a93e8b7d557155485876799c3021ef9675c769fa89f2c79ef1ec213531e1fc434bfb894883377d08a7c0e14d6482805d3ded8cc250e9375c3fc4a5bc02,destination=cc2ff96ae486eeda8b6e6d5e0b20dd17,complete_mac=e6:84:23:d9:9d:10
+IDENTITY_GATE,assert,identity_A_ne_B=1,destination_A_ne_B=1,complete_mac_A_ne_B=1,all_unique=1
+IDENTITY_GATE,local,public=bf9a83a93e8b7d557155485876799c3021ef9675c769fa89f2c79ef1ec213531e1fc434bfb894883377d08a7c0e14d6482805d3ded8cc250e9375c3fc4a5bc02,destination=cc2ff96ae486eeda8b6e6d5e0b20dd17
+METRIC,mixed_rns_ready,1
+METRIC,free_heap_setup,242336
+METRIC,rns_pack_us,68994,8,115
+METRIC,rns_send,transaction=1,packet_hash=9a061539d4780eda182d51fcec89878d9e10189dcd1f83045beba50bdfe5559f,raw_length=115,raw_sha256=3fada0fa4a31a0e6,attempt=1,identical=1
+METRIC,mac_switch,0,291,1,1
+METRIC,tx_frame,0,115,1
+ENDURANCE,controller_send,1,target=A,length=8,at=3084,prev_proof=0,leaf_response=0,last_radio_tx=0,queue=0,slots=0
+METRIC,tx_ack,0,1,3709
+METRIC,mac_switch,0,189,1,1
+METRIC,transport_send_us,15595
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,352589,transaction=1,attempt=1,target=A,origin=c0,sequence=0,length=8
+METRIC,rx_complete_bytes,483
+MIXED_RNS,rx,origin=a1,sequence=0,length=383,exact=1,duplicate_application=0
+EVENT,controller_leaf_response,3565,origin=a1,sequence=0,next_at=3685
+METRIC,mac_switch,0,211,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,2297
+METRIC,mac_switch,0,123,1,1
+METRIC,transport_send_us,3885
+METRIC,rns_pack_us,69555,383,483
+METRIC,rns_send,transaction=2,packet_hash=e90762906738b9e6db4eb4a7982e125d23f52b83dd89293e79813b51806e0078,raw_length=483,raw_sha256=adf7ff0e971bd9c9,attempt=1,identical=1
+METRIC,mac_switch,1,932,1,1
+METRIC,tx_frame,0,250,1
+ENDURANCE,controller_send,2,target=B,length=383,at=3772,prev_proof=3433,leaf_response=3565,last_radio_tx=3643218,queue=0,slots=0
+METRIC,tx_ack,0,1,4254
+METRIC,mac_switch,2,723,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,3983
+METRIC,mac_switch,0,652,1,1
+METRIC,transport_send_us,23249
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,371498,transaction=2,attempt=1,target=B,origin=c0,sequence=1,length=383
+METRIC,rx_complete_bytes,115
+MIXED_RNS,rx,origin=b1,sequence=0,length=8,exact=1,duplicate_application=0
+EVENT,controller_leaf_response,4256,origin=b1,sequence=0,next_at=4376
+METRIC,mac_switch,0,268,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,2897
+METRIC,mac_switch,0,134,1,1
+METRIC,transport_send_us,4243
+METRIC,rns_pack_us,68934,8,115
+METRIC,rns_send,transaction=3,packet_hash=2b708c575c561e469d3e109cb101b733a35bae157ca87a444c8ba19a2f46f8b6,raw_length=115,raw_sha256=aa636ffa61c5cf58,attempt=1,identical=1
+METRIC,mac_switch,0,222,1,1
+METRIC,tx_frame,0,115,1
+ENDURANCE,controller_send,3,target=A,length=8,at=4460,prev_proof=4138,leaf_response=4256,last_radio_tx=4334423,queue=0,slots=0
+METRIC,tx_ack,0,1,2132
+METRIC,mac_switch,0,174,1,1
+METRIC,transport_send_us,15576
+METRIC,rx_complete_bytes,83
+METRIC,rns_proof_us,351772,transaction=3,attempt=1,target=A,origin=c0,sequence=2,length=8
+METRIC,rx_complete_bytes,483
+MIXED_RNS,rx,origin=a1,sequence=1,length=383,exact=1,duplicate_application=0
+EVENT,controller_leaf_response,4938,origin=a1,sequence=1,next_at=5058
+METRIC,mac_switch,0,213,1,1
+METRIC,tx_frame,0,83,1
+METRIC,tx_ack,0,1,2338
+METRIC,mac_switch,0,128,1,1
+METRIC,transport_send_us,3936
+METRIC,rns_pack_us,69493,383,483
+METRIC,rns_send,transaction=4,packet_hash=386dbf558ee22411a2ea1bd8db370b888bc8e4cd6a3d43ac640315c97aa16431,raw_length=483,raw_sha256=a22082cb748b638d,attempt=1,identical=1
+METRIC,mac_switch,1,938,1,1
+METRIC,tx_frame,0,250,1
+ENDURANCE,controller_send,4,target=B,length=383,at=5145,prev_proof=4808,leaf_response=4938,last_radio_tx=5016214,queue=0,slots=0
+METRIC,tx_ack,0,1,4497
+METRIC,mac_switch,2,720,1,1
+METRIC,tx_frame,1,233,1
+METRIC,tx_ack,1,1,4033
+METRIC,mac_switch,0,665,1,1
+METRIC,transport_send_us,23291

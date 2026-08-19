@@ -1,0 +1,21 @@
+{"application": "raw_buffer_echo", "at": 0.440743, "gateway_cold": false, "kind": "matrix_start", "nodes_cold": true, "trials": 10}
+{"at": 0.541052, "kind": "node_reset", "node": "a", "trial": 1}
+{"at": 0.641376, "kind": "node_reset", "node": "b", "trial": 1}
+{"at": 1.01226, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 1}
+{"at": 1.012316, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 1}
+{"at": 1.120247, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 1}
+{"at": 1.120302, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 1}
+{"at": 15.645288, "elapsed_ms": 15003.833, "kind": "trial_result", "nodes": {"a": {"exact": false, "linked": false, "received": 0, "sent": 0}, "b": {"exact": false, "linked": false, "received": 0, "sent": 0}}, "success": false, "trial": 1}
+{"at": 17.245639, "kind": "node_reset", "node": "a", "trial": 2}
+{"at": 17.345986, "kind": "node_reset", "node": "b", "trial": 2}
+{"at": 17.718123, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 2}
+{"at": 17.71817, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 2}
+{"at": 17.72688, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 2}
+{"at": 17.826948, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 2}
+{"at": 32.353128, "elapsed_ms": 15007.082, "kind": "trial_result", "nodes": {"a": {"exact": false, "linked": false, "received": 0, "sent": 0}, "b": {"exact": false, "linked": false, "received": 0, "sent": 0}}, "success": false, "trial": 2}
+{"at": 33.953511, "kind": "node_reset", "node": "a", "trial": 3}
+{"at": 34.053844, "kind": "node_reset", "node": "b", "trial": 3}
+{"at": 34.423087, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "a", "trial": 3}
+{"at": 34.423134, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "a", "trial": 3}
+{"at": 34.432684, "kind": "node_log", "line": "METRIC,buffer_boot,1", "node": "b", "trial": 3}
+{"at": 34.532804, "kind": "node_log", "line": "METRIC,buffer_heap,phase=boot,free=27040,min=27040,largest=26904,fragmentation=1", "node": "b", "trial": 3}

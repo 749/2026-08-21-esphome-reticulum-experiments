@@ -1,0 +1,10 @@
+EVENT,announce,destination=3d63973d1c90c582592fbeadf4a83c7f
+EVENT,link_established,rtt=0.399383,channel_mdu=425,buffer_mdu=417
+EVENT,injected_channel_data_drop,count=1
+METRIC,buffer_payload,index=1,length=20,sent=20,received_total=20,exact=1,sha256=057982582bb7d050d75d12532aa27b04d63c40c9fde90f517553b60eb02403bb
+METRIC,buffer_payload,index=2,length=1024,sent=1024,received_total=1044,exact=1,sha256=5a9c49688ed0b5b9cd5fb19a6b1113e9bd93662109f14a9a661048f9dd9fc48d
+METRIC,buffer_payload,index=3,length=4096,sent=4096,received_total=5140,exact=1,sha256=2acf68d9521fb62a5db2b37958968c42e0c1ce5814dbe4b7d48b3efdd48e942d
+METRIC,buffer_total,bytes=5140,exact=1,loss_injected=1,elapsed=35.450
+METRIC,modem,rx_frames=697,rx_packets=593,rx_fragments=96,rx_queue_drop=0,tx_frames=762,tx_packets=270,tx_callback_fail=0
+METRIC,interface,rx_bytes=14044,tx_bytes=11047,inbound_drops=0
+RESULT,PASS

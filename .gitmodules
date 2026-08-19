@@ -1,0 +1,13 @@
+[submodule "upstream/microReticulum"]
+	path = upstream/microReticulum
+	url = git@github.com:749/forks-microReticulum.git
+	branch = feature/channel
+[submodule "upstream/microStore"]
+	path = upstream/microStore
+	url = https://github.com/attermann/microStore.git
+[submodule "upstream/Crypto"]
+	path = upstream/Crypto
+	url = https://github.com/attermann/Crypto.git
+[submodule "upstream/esphome"]
+	path = upstream/esphome
+	url = https://github.com/esphome/esphome.git
