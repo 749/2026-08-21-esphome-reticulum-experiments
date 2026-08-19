@@ -23,23 +23,23 @@ wireguard:
 binary_sensor:
   - platform: wireguard
     status:
-      name: 'WireGuard Status'
+      name: "WireGuard Status"
     enabled:
-      name: 'WireGuard Enabled'
+      name: "WireGuard Enabled"
 
 sensor:
   - platform: wireguard
     latest_handshake:
-      name: 'WireGuard Latest Handshake'
+      name: "WireGuard Latest Handshake"
 
 text_sensor:
   - platform: wireguard
     address:
-      name: 'WireGuard Address'
+      name: "WireGuard Address"
 
 button:
   - platform: template
-    name: 'Toggle WireGuard'
+    name: "Toggle WireGuard"
     entity_category: config
     on_press:
       - if:
@@ -50,12 +50,12 @@ button:
             - wireguard.enable:
 
   - platform: template
-    name: 'Log WireGuard status'
+    name: "Log WireGuard status"
     entity_category: config
     on_press:
       - if:
           condition: wireguard.peer_online
           then:
-            - logger.log: 'wireguard remote peer is online'
+            - logger.log: "wireguard remote peer is online"
           else:
-            - logger.log: 'wireguard remote peer is offline'
+            - logger.log: "wireguard remote peer is offline"

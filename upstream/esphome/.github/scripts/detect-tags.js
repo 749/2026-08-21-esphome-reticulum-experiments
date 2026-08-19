@@ -28,9 +28,10 @@ function detectComponents(changedFiles) {
  * @returns {boolean}
  */
 function hasCoreChanges(changedFiles) {
-  return changedFiles.some(file =>
-    file.startsWith('esphome/core/') ||
-    (file.startsWith('esphome/') && file.split('/').length === 2)
+  return changedFiles.some(
+    (file) =>
+      file.startsWith("esphome/core/") ||
+      (file.startsWith("esphome/") && file.split("/").length === 2),
   );
 }
 
@@ -40,8 +41,8 @@ function hasCoreChanges(changedFiles) {
  * @returns {boolean}
  */
 function hasDashboardChanges(changedFiles) {
-  return changedFiles.some(file =>
-    file.startsWith('esphome/components/dashboard_import/')
+  return changedFiles.some((file) =>
+    file.startsWith("esphome/components/dashboard_import/"),
   );
 }
 
@@ -51,9 +52,7 @@ function hasDashboardChanges(changedFiles) {
  * @returns {boolean}
  */
 function hasGitHubActionsChanges(changedFiles) {
-  return changedFiles.some(file =>
-    file.startsWith('.github/workflows/')
-  );
+  return changedFiles.some((file) => file.startsWith(".github/workflows/"));
 }
 
 module.exports = {

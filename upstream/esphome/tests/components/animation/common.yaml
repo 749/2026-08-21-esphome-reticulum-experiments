@@ -18,9 +18,9 @@ image:
 
 display:
   lambda: |-
-      id(rgb565_animation).next_frame();
-      id(rgb_animation).next_frame();
-      id(grayscale_animation).next_frame();
-      it.image(0, 0, rgb565_animation);
-      it.image(120, 0, rgb_animation);
-      it.image(240, 0, grayscale_animation);
+    id(rgb565_animation).next_frame();
+    id(rgb_animation).next_frame();
+    id(grayscale_animation).next_frame();
+    it.image(0, 0, rgb565_animation);
+    it.image(120, 0, rgb_animation);
+    it.image(240, 0, grayscale_animation);

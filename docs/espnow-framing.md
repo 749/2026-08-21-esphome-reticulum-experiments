@@ -86,11 +86,11 @@ not cryptographic proof of the original Reticulum sender.
 
 ### V1 test vectors
 
-| Name | Canonical public identity (hex) | SHA-256 digest | COMPLETE/logical | START | CONTINUATION |
-|---|---|---|---|---|---|
+| Name                       | Canonical public identity (hex)                                                                                                    | SHA-256 digest                                                     | COMPLETE/logical    | START               | CONTINUATION        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------- | ------------------- | ------------------- |
 | existing hardware identity | `fd48f23ef47e1f185f29f0d186c2d89702dc4dc60f967551393de7cf85560739066e89d8bdd6c0db8d82e0b204e6d9db2671f080d710fa96c30cb4cb0936b33d` | `956bec65f32d74233bf811fb4d2d331484e5817ad6d0375b0262c0d70497b795` | `96:6b:ec:65:f3:2c` | `96:6b:ec:65:f3:2d` | `96:6b:ec:65:f3:2e` |
-| sender transport identity | `07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7ce7f162a10bec559afea195e4dce84b69568d5d2cb0963eb446c0685e2b17f2f0` | `a15fb39cbea79dd8cd7dcc5e779e06eb2881fda9db6816678803238baf09e6b9` | `a2:5f:b3:9c:be:a4` | `a2:5f:b3:9c:be:a5` | `a2:5f:b3:9c:be:a6` |
-| independent identity | `64b101b1d0be5a8704bd078f9895001fc03e8e9f9522f188dd128d9846d48466882d0ea3b2864e7a587f3e698cea4459998312e655e05fa5e8b5119d8baac8cd` | `5822eb6dff0b9828843ace61d6419d49d2b120ab449ec8ef06566faf825404c0` | `5a:22:eb:6d:ff:08` | `5a:22:eb:6d:ff:09` | `5a:22:eb:6d:ff:0a` |
+| sender transport identity  | `07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7ce7f162a10bec559afea195e4dce84b69568d5d2cb0963eb446c0685e2b17f2f0` | `a15fb39cbea79dd8cd7dcc5e779e06eb2881fda9db6816678803238baf09e6b9` | `a2:5f:b3:9c:be:a4` | `a2:5f:b3:9c:be:a5` | `a2:5f:b3:9c:be:a6` |
+| independent identity       | `64b101b1d0be5a8704bd078f9895001fc03e8e9f9522f188dd128d9846d48466882d0ea3b2864e7a587f3e698cea4459998312e655e05fa5e8b5119d8baac8cd` | `5822eb6dff0b9828843ace61d6419d49d2b120ab449ec8ef06566faf825404c0` | `5a:22:eb:6d:ff:08` | `5a:22:eb:6d:ff:09` | `5a:22:eb:6d:ff:0a` |
 
 The machine-readable source is `test/vectors/espnow_mac_v1.csv`. The embedded
 C++ implementation and the independent Python `hashlib` reference in
@@ -216,7 +216,7 @@ If START is lost, the continuation has no way to identify itself. Sender
 serialization and a guard interval reduce collisions but do not restore frame
 boundaries after loss or reset. This violates the fail-closed error requirements.
 
-The continuation receive length *would* determine final length cleanly
+The continuation receive length _would_ determine final length cleanly
 (`250 + continuation_length`) once the role was known. The unsolved issue is
 role, not length.
 
@@ -279,23 +279,23 @@ The portable implementation and host tests are in
 ## Boundary results
 
 | Raw RNS | Strategy C frame sizes | C overhead | Strategy D frame sizes | D overhead |
-|---:|---|---:|---|---:|
-| 1 | 1 | 0 | 3 | 2 |
-| 50 | 50 | 0 | 52 | 2 |
-| 100 | 100 | 0 | 102 | 2 |
-| 200 | 200 | 0 | 202 | 2 |
-| 240 | 240 | 0 | 242 | 2 |
-| 248 | 248 | 0 | 250 | 2 |
-| 249 | 249 | 0 | 250 + 3 | 4 |
-| 250 | 250 + 2 | 2 | 250 + 4 | 4 |
-| 251 | 250 + 3 | 2 | 250 + 5 | 4 |
-| 252 | 250 + 4 | 2 | 250 + 6 | 4 |
-| 300 | 250 + 52 | 2 | 250 + 54 | 4 |
-| 400 | 250 + 152 | 2 | 250 + 154 | 4 |
-| 497 | 250 + 249 | 2 | 250 + 250 + 3 | 6 |
-| 498 | 250 + 250 | 2 | 250 + 250 + 4 | 6 |
-| 499 | 250 + 250 + 1 | 2 | 250 + 250 + 5 | 6 |
-| 500 | 250 + 250 + 2 | 2 | 250 + 250 + 6 | 6 |
+| ------: | ---------------------- | ---------: | ---------------------- | ---------: |
+|       1 | 1                      |          0 | 3                      |          2 |
+|      50 | 50                     |          0 | 52                     |          2 |
+|     100 | 100                    |          0 | 102                    |          2 |
+|     200 | 200                    |          0 | 202                    |          2 |
+|     240 | 240                    |          0 | 242                    |          2 |
+|     248 | 248                    |          0 | 250                    |          2 |
+|     249 | 249                    |          0 | 250 + 3                |          4 |
+|     250 | 250 + 2                |          2 | 250 + 4                |          4 |
+|     251 | 250 + 3                |          2 | 250 + 5                |          4 |
+|     252 | 250 + 4                |          2 | 250 + 6                |          4 |
+|     300 | 250 + 52               |          2 | 250 + 54               |          4 |
+|     400 | 250 + 152              |          2 | 250 + 154              |          4 |
+|     497 | 250 + 249              |          2 | 250 + 250 + 3          |          6 |
+|     498 | 250 + 250              |          2 | 250 + 250 + 4          |          6 |
+|     499 | 250 + 250 + 1          |          2 | 250 + 250 + 5          |          6 |
+|     500 | 250 + 250 + 2          |          2 | 250 + 250 + 6          |          6 |
 
 Host tests cover all rows plus missing START, unexpected/duplicate
 continuations, duplicate/new START, timeout, malformed continuation length,
@@ -320,10 +320,10 @@ included in the bytes adapted by a future IFAC-capable interface.
 For a stream divided into full 500-byte RNS packets (decimal firmware sizes):
 
 | Firmware | RNS packets | ideal zero-overhead frames/ACKs | strategy D frames/ACKs | ideal ESP-NOW body bytes | D body bytes |
-|---:|---:|---:|---:|---:|---:|
-| 500 KB | 1,000 | 2,000 | 3,000 | 500,000 | 506,000 |
-| 600 KB | 1,200 | 2,400 | 3,600 | 600,000 | 607,200 |
-| 700 KB | 1,400 | 2,800 | 4,200 | 700,000 | 708,400 |
+| -------: | ----------: | ------------------------------: | ---------------------: | -----------------------: | -----------: |
+|   500 KB |       1,000 |                           2,000 |                  3,000 |                  500,000 |      506,000 |
+|   600 KB |       1,200 |                           2,400 |                  3,600 |                  600,000 |      607,200 |
+|   700 KB |       1,400 |                           2,800 |                  4,200 |                  700,000 |      708,400 |
 
 Thus ideal framing would eliminate one action frame and MAC callback per full
 packet (33.3% fewer than strategy D). Strategy D adds 1.2% ESP-NOW application

@@ -12,12 +12,12 @@
  */
 function globToRegex(pattern) {
   let regexStr = pattern
-    .replace(/([.+^=!:${}()|[\]\\])/g, '\\$1')
-    .replace(/\*\*/g, '\x00GLOBSTAR\x00')  // protect ** from next replace
-    .replace(/\*/g, '[^/]*')               // single star
-    .replace(/\x00GLOBSTAR\x00/g, '.*')    // restore globstar
-    .replace(/\?/g, '.');
-  return new RegExp('^' + regexStr + '$');
+    .replace(/([.+^=!:${}()|[\]\\])/g, "\\$1")
+    .replace(/\*\*/g, "\x00GLOBSTAR\x00") // protect ** from next replace
+    .replace(/\*/g, "[^/]*") // single star
+    .replace(/\x00GLOBSTAR\x00/g, ".*") // restore globstar
+    .replace(/\?/g, ".");
+  return new RegExp("^" + regexStr + "$");
 }
 
 /**
@@ -29,9 +29,9 @@ function globToRegex(pattern) {
  */
 function parseCodeowners(content) {
   const lines = content
-    .split('\n')
-    .map(line => line.trim())
-    .filter(line => line && !line.startsWith('#'));
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
 
   const patterns = [];
   for (const line of lines) {
@@ -56,11 +56,11 @@ function parseCodeowners(content) {
  * @returns {Array<{pattern: string, regex: RegExp, owners: string[]}>}
  */
 async function fetchCodeowners(github, owner, repo, ref) {
-  const params = { owner, repo, path: 'CODEOWNERS' };
+  const params = { owner, repo, path: "CODEOWNERS" };
   if (ref) params.ref = ref;
 
   const { data: file } = await github.rest.repos.getContent(params);
-  const content = Buffer.from(file.content, 'base64').toString('utf8');
+  const content = Buffer.from(file.content, "base64").toString("utf8");
   return parseCodeowners(content);
 }
 
@@ -76,9 +76,9 @@ function classifyOwners(rawOwners) {
   const users = [];
   const teams = [];
   for (const o of rawOwners) {
-    const clean = o.startsWith('@') ? o.slice(1) : o;
-    if (clean.includes('/')) {
-      teams.push(clean.split('/')[1]);
+    const clean = o.startsWith("@") ? o.slice(1) : o;
+    if (clean.includes("/")) {
+      teams.push(clean.split("/")[1]);
     } else {
       users.push(clean);
     }
@@ -126,18 +126,18 @@ function getEffectiveOwners(files, codeownersPatterns) {
  * @param {string} [repoRoot='.'] - path to the repo root
  * @returns {Array<{pattern: string, regex: RegExp, owners: string[]}>}
  */
-function loadCodeowners(repoRoot = '.') {
-  const fs = require('fs');
-  const path = require('path');
-  const content = fs.readFileSync(path.join(repoRoot, 'CODEOWNERS'), 'utf8');
+function loadCodeowners(repoRoot = ".") {
+  const fs = require("fs");
+  const path = require("path");
+  const content = fs.readFileSync(path.join(repoRoot, "CODEOWNERS"), "utf8");
   return parseCodeowners(content);
 }
 
 /** Possible label actions returned by determineLabelAction. */
 const LabelAction = Object.freeze({
-  ADD: 'add',
-  REMOVE: 'remove',
-  NONE: 'none',
+  ADD: "add",
+  REMOVE: "remove",
+  NONE: "none",
 });
 
 /**
@@ -154,18 +154,26 @@ const LabelAction = Object.freeze({
  * @param {string} labelName           - label to manage
  * @returns {Promise<LabelAction>}
  */
-async function determineLabelAction(github, owner, repo, pr_number, codeownersPatterns, labelName) {
+async function determineLabelAction(
+  github,
+  owner,
+  repo,
+  pr_number,
+  codeownersPatterns,
+  labelName,
+) {
   // Get the list of changed files in this PR
-  const prFiles = await github.paginate(
-    github.rest.pulls.listFiles,
-    { owner, repo, pull_number: pr_number }
-  );
+  const prFiles = await github.paginate(github.rest.pulls.listFiles, {
+    owner,
+    repo,
+    pull_number: pr_number,
+  });
 
-  const changedFiles = prFiles.map(file => file.filename);
+  const changedFiles = prFiles.map((file) => file.filename);
   console.log(`Found ${changedFiles.length} changed files`);
 
   if (changedFiles.length === 0) {
-    console.log('No changed files found');
+    console.log("No changed files found");
     return LabelAction.NONE;
   }
 
@@ -173,35 +181,45 @@ async function determineLabelAction(github, owner, repo, pr_number, codeownersPa
   const effective = getEffectiveOwners(changedFiles, codeownersPatterns);
   const componentCodeowners = effective.users;
 
-  console.log(`Component-specific codeowners: ${Array.from(componentCodeowners).join(', ') || '(none)'}`);
+  console.log(
+    `Component-specific codeowners: ${Array.from(componentCodeowners).join(", ") || "(none)"}`,
+  );
 
   // Get current labels
   const { data: currentLabels } = await github.rest.issues.listLabelsOnIssue({
-    owner, repo, issue_number: pr_number
+    owner,
+    repo,
+    issue_number: pr_number,
   });
-  const hasLabel = currentLabels.some(label => label.name === labelName);
+  const hasLabel = currentLabels.some((label) => label.name === labelName);
 
   if (componentCodeowners.size === 0) {
-    console.log('No component-specific codeowners found');
+    console.log("No component-specific codeowners found");
     return hasLabel ? LabelAction.REMOVE : LabelAction.NONE;
   }
 
   // Get all reviews and find latest per user
-  const reviews = await github.paginate(
-    github.rest.pulls.listReviews,
-    { owner, repo, pull_number: pr_number }
-  );
+  const reviews = await github.paginate(github.rest.pulls.listReviews, {
+    owner,
+    repo,
+    pull_number: pr_number,
+  });
 
   const latestReviewByUser = new Map();
   for (const review of reviews) {
-    if (!review.user || review.user.type === 'Bot' || review.state === 'COMMENTED') continue;
+    if (
+      !review.user ||
+      review.user.type === "Bot" ||
+      review.state === "COMMENTED"
+    )
+      continue;
     latestReviewByUser.set(review.user.login, review);
   }
 
   // Check if any component-specific codeowner has an active approval
   let hasCodeownerApproval = false;
   for (const [login, review] of latestReviewByUser) {
-    if (review.state === 'APPROVED' && componentCodeowners.has(login)) {
+    if (review.state === "APPROVED" && componentCodeowners.has(login)) {
       console.log(`Codeowner '${login}' has approved`);
       hasCodeownerApproval = true;
       break;
@@ -211,7 +229,9 @@ async function determineLabelAction(github, owner, repo, pr_number, codeownersPa
   if (hasCodeownerApproval && !hasLabel) return LabelAction.ADD;
   if (!hasCodeownerApproval && hasLabel) return LabelAction.REMOVE;
 
-  console.log(`Label already ${hasLabel ? 'present' : 'absent'}, no change needed`);
+  console.log(
+    `Label already ${hasLabel ? "present" : "absent"}, no change needed`,
+  );
   return LabelAction.NONE;
 }
 
@@ -223,5 +243,5 @@ module.exports = {
   classifyOwners,
   getEffectiveOwners,
   LabelAction,
-  determineLabelAction
+  determineLabelAction,
 };

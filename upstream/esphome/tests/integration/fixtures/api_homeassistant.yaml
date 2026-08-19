@@ -37,7 +37,7 @@ time:
 globals:
   - id: test_brightness
     type: int
-    initial_value: '75'
+    initial_value: "75"
   - id: test_string
     type: std::string
     initial_value: '"test_value"'
@@ -59,7 +59,7 @@ sensor:
       then:
         - logger.log:
             format: "HA Temperature state updated: %.1f"
-            args: ['x']
+            args: ["x"]
 
   # Test multiple HA state sensors
   - platform: homeassistant
@@ -70,7 +70,7 @@ sensor:
       then:
         - logger.log:
             format: "HA Humidity state updated: %.1f"
-            args: ['x']
+            args: ["x"]
 
 # Binary sensor from Home Assistant
 binary_sensor:
@@ -95,7 +95,7 @@ text_sensor:
       then:
         - logger.log:
             format: "HA Weather condition updated: %s"
-            args: ['x.c_str()']
+            args: ["x.c_str()"]
 
   # Test empty state handling
   - platform: homeassistant
@@ -106,7 +106,7 @@ text_sensor:
       then:
         - logger.log:
             format: "HA Empty state updated: %s"
-            args: ['x.c_str()']
+            args: ["x.c_str()"]
 
   # Test long attribute handling (>255 characters)
   # HA states are limited to 255 chars, but attributes are not
@@ -119,7 +119,7 @@ text_sensor:
       then:
         - logger.log:
             format: "HA Long attribute received, length: %d"
-            args: ['x.size()']
+            args: ["x.size()"]
         # Log the first 50 and last 50 chars to verify no truncation
         - lambda: |-
             if (x.size() >= 100) {
@@ -139,12 +139,12 @@ number:
     set_action:
       - logger.log:
           format: "Setting HA number to: %.1f"
-          args: ['x']
+          args: ["x"]
       - homeassistant.action:
           action: input_number.set_value
           data:
             entity_id: input_number.test_number
-            value: !lambda 'return to_string(x);'
+            value: !lambda "return to_string(x);"
 
 # Switch component for testing HA switch control
 switch:
@@ -194,9 +194,9 @@ button:
           data:
             entity_id: light.test_light
             # This creates a temporary string - the main test case
-            brightness: !lambda 'return to_string(id(test_brightness) * 255 / 100);'
+            brightness: !lambda "return to_string(id(test_brightness) * 255 / 100);"
           data_template:
-            color_name: !lambda 'return id(test_string);'
+            color_name: !lambda "return id(test_string);"
           variables:
             transition: !lambda 'return "2.5";'
 
@@ -347,6 +347,6 @@ button:
                 ESP_LOGI("test", "Action error received: %s", error.c_str());
             - logger.log:
                 format: "Action failed with error message length: %d"
-                args: ['error.size()']
+                args: ["error.size()"]
           on_success:
             - logger.log: "Action succeeded unexpectedly"

@@ -35,18 +35,18 @@ first-attempt trigger.
 The primary matrix contains 191 completed trials. Experimental and interrupted
 runs are retained separately and are not included in that total.
 
-| Configuration | Trials | A success | B success | Both success | Interpretation |
-|---|---:|---:|---:|---:|---|
-| A only; gateway cold, modem warm, A freshly rebooted | 10 | 8/10 | — | 8/10 | Directional failure exists without concurrency |
-| B only; gateway cold, modem warm, B freshly rebooted | 10 | — | 10/10 | Node asymmetry |
-| A+B full API; gateway cold, modem warm, nodes freshly rebooted | 10 | 9/10 | 10/10 | The only failure stopped at Hello/Link setup |
-| A+B Hello, zero separation; nodes freshly rebooted | 50 | 48/50 | 50/50 | 48/50 both; both failures were pre-ACTIVE A Links |
-| A+B bare Link/Channel/Buffer open; nodes freshly rebooted | 10 | 10/10 | 10/10 | No API bytes sent |
-| A+B raw Buffer echo, no ESPHome; nodes freshly rebooted | 10 | 10/10 | 10/10 | Exact bidirectional payloads |
-| Gateway cold, modem cold, nodes freshly rebooted | 10 | 10/10 | 10/10 | Modem reset is not intrinsically harmful |
-| Gateway cold, modem warm, nodes warm | 20 | 9/20 | 1/20 | Persistent Link state exhausts heap |
-| Gateway cold, modem cold, nodes warm | 10 | 3/10 | 5/10 | Same node-warm degradation; modem reset does not cure it |
-| Non-zero stagger, both orders, freshly rebooted nodes | 50 | 50/50 | 50/50 | Diagnostic improvement, but only two zero-delay failures |
+| Configuration                                                  | Trials | A success | B success |                                             Both success | Interpretation                                 |
+| -------------------------------------------------------------- | -----: | --------: | --------: | -------------------------------------------------------: | ---------------------------------------------- |
+| A only; gateway cold, modem warm, A freshly rebooted           |     10 |      8/10 |         — |                                                     8/10 | Directional failure exists without concurrency |
+| B only; gateway cold, modem warm, B freshly rebooted           |     10 |         — |     10/10 |                                           Node asymmetry |
+| A+B full API; gateway cold, modem warm, nodes freshly rebooted |     10 |      9/10 |     10/10 |             The only failure stopped at Hello/Link setup |
+| A+B Hello, zero separation; nodes freshly rebooted             |     50 |     48/50 |     50/50 |        48/50 both; both failures were pre-ACTIVE A Links |
+| A+B bare Link/Channel/Buffer open; nodes freshly rebooted      |     10 |     10/10 |     10/10 |                                        No API bytes sent |
+| A+B raw Buffer echo, no ESPHome; nodes freshly rebooted        |     10 |     10/10 |     10/10 |                             Exact bidirectional payloads |
+| Gateway cold, modem cold, nodes freshly rebooted               |     10 |     10/10 |     10/10 |                 Modem reset is not intrinsically harmful |
+| Gateway cold, modem warm, nodes warm                           |     20 |      9/20 |      1/20 |                      Persistent Link state exhausts heap |
+| Gateway cold, modem cold, nodes warm                           |     10 |      3/10 |      5/10 | Same node-warm degradation; modem reset does not cure it |
+| Non-zero stagger, both orders, freshly rebooted nodes          |     50 |     50/50 |     50/50 | Diagnostic improvement, but only two zero-delay failures |
 
 The 50 non-zero-stagger passes versus 48/50 zero-delay passes are not evidence
 of a sharp concurrency threshold. With only two failures, the chance that both
@@ -64,10 +64,10 @@ baseline rates, but they reject gateway process startup as the retaining owner.
 Successful fresh simultaneous sessions had these elapsed distributions
 (`min / median / max`, milliseconds):
 
-| Event | Node A | Node B |
-|---|---:|---:|
-| Linux Link ACTIVE and Buffer open | 588.3 / 787.6 / 989.4 | 588.0 / 589.7 / 988.6 |
-| HelloResponse reaches TCP client | 1189.6 / 1789.7 / 6191.4 | 1189.9 / 1390.7 / 4591.3 |
+| Event                                       |                   Node A |                   Node B |
+| ------------------------------------------- | -----------------------: | -----------------------: |
+| Linux Link ACTIVE and Buffer open           |    588.3 / 787.6 / 989.4 |    588.0 / 589.7 / 988.6 |
+| HelloResponse reaches TCP client            | 1189.6 / 1789.7 / 6191.4 | 1189.9 / 1390.7 / 4591.3 |
 | Initial states complete (full-start trials) | 3031.2 / 3033.3 / 6634.0 | 3031.5 / 3432.4 / 6634.9 |
 
 All full-start failures occurred before Hello completed. Once Hello succeeded,
@@ -127,15 +127,15 @@ with no scheduling stall correlated to failure.
 
 ## Timeout audit
 
-| Timeout | Definition / start | Satisfied by | Finding |
-|---|---|---|---|
-| aioesphomeapi handshake | `HANDSHAKE_TIMEOUT = 30.0` in `aioesphomeapi.connection`; connection start | completed Native API handshake | Stock value; not causal |
-| Gateway Link | `GatewayNodeConfig.link_timeout`, default 45 s; after `RNS.Link` creation | established callback | Bounds a lost Link; increasing it cannot restore a lost handshake |
-| microReticulum initiator establishment | first-hop timeout plus 6 s/hop | valid LRPROOF | Initiator timeout exists |
-| microReticulum responder establishment | 6 s/hop + 360 s keepalive | valid LRRTT | Configured but never executed because watchdog is unported |
-| Gateway Buffer write stall | 30 s, reset after every accepted byte | complete record admission | No observed admission timeout |
-| Diagnostic phase wait | normally 12–15 s | requested phase response | Intentionally shorter evidence timer |
-| ESPHome embedded handshake | 30 s from APIConnection start | authenticated Hello | Failed nodes often never created APIConnection |
+| Timeout                                | Definition / start                                                         | Satisfied by                   | Finding                                                           |
+| -------------------------------------- | -------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------- |
+| aioesphomeapi handshake                | `HANDSHAKE_TIMEOUT = 30.0` in `aioesphomeapi.connection`; connection start | completed Native API handshake | Stock value; not causal                                           |
+| Gateway Link                           | `GatewayNodeConfig.link_timeout`, default 45 s; after `RNS.Link` creation  | established callback           | Bounds a lost Link; increasing it cannot restore a lost handshake |
+| microReticulum initiator establishment | first-hop timeout plus 6 s/hop                                             | valid LRPROOF                  | Initiator timeout exists                                          |
+| microReticulum responder establishment | 6 s/hop + 360 s keepalive                                                  | valid LRRTT                    | Configured but never executed because watchdog is unported        |
+| Gateway Buffer write stall             | 30 s, reset after every accepted byte                                      | complete record admission      | No observed admission timeout                                     |
+| Diagnostic phase wait                  | normally 12–15 s                                                           | requested phase response       | Intentionally shorter evidence timer                              |
+| ESPHome embedded handshake             | 30 s from APIConnection start                                              | authenticated Hello            | Failed nodes often never created APIConnection                    |
 
 ## Fix-layer decision
 

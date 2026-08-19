@@ -28,7 +28,7 @@ api:
 logger:
   level: INFO
   logs:
-    loop_test_component: WARN   # Silence per-loop log spam
+    loop_test_component: WARN # Silence per-loop log spam
 
 external_components:
   - source:

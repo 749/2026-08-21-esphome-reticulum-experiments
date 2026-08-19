@@ -1,7 +1,7 @@
 esphome:
   on_boot:
     then:
-      - uart.write: 'Hello World'
+      - uart.write: "Hello World"
       - uart.write: [0x00, 0x20, 0x42]
 
 uart:

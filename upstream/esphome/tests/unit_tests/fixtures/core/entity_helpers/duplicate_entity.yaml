@@ -9,5 +9,5 @@ sensor:
     name: "Temperature"
     lambda: return 21.0;
   - platform: template
-    name: "Temperature"  # Duplicate - should fail
+    name: "Temperature" # Duplicate - should fail
     lambda: return 22.0;

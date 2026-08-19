@@ -16,7 +16,7 @@ api:
         # Reset test state
         - globals.set:
             id: test_complete
-            value: 'false'
+            value: "false"
 
         # Trigger the slow script that will call wait_until mid-execution
         - script.execute: slow_script
@@ -42,22 +42,22 @@ globals:
   - id: test_complete
     type: bool
     restore_value: false
-    initial_value: 'false'
+    initial_value: "false"
 
   - id: test_condition
     type: bool
     restore_value: false
-    initial_value: 'false'
+    initial_value: "false"
 
   - id: timeout_start_time
     type: uint32_t
     restore_value: false
-    initial_value: '0'
+    initial_value: "0"
 
   - id: timeout_end_time
     type: uint32_t
     restore_value: false
-    initial_value: '0'
+    initial_value: "0"
 
 script:
   # This script simulates a component that takes time during its execution

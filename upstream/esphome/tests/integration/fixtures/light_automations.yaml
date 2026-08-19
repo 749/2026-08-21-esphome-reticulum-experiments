@@ -2,7 +2,7 @@ esphome:
   name: light-automations-test
 
 host:
-api:  # Port will be automatically injected
+api: # Port will be automatically injected
 logger:
   level: DEBUG
 

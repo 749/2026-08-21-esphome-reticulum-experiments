@@ -1,1 +1,26 @@
-{"cross_dispatch": 0, "nodes": [{"connection_attempts": 1, "connection_failures": [], "device_name": "api-reticulum-node", "elapsed_seconds": 19.508, "endpoint": "a", "entity_types": ["BinarySensorInfo", "SensorInfo", "SwitchInfo"], "initial_state_types": ["BinarySensorState", "SensorState", "SwitchState"], "live_binary_updates": [false], "live_sensor_updates": [22.5], "ordering_errors": 0, "reconnects": 0, "service_count": 0, "switch_commands": 10, "switch_responses": 10}], "result": "PASS"}
+{
+  "cross_dispatch": 0,
+  "nodes": [
+    {
+      "connection_attempts": 1,
+      "connection_failures": [],
+      "device_name": "api-reticulum-node",
+      "elapsed_seconds": 19.508,
+      "endpoint": "a",
+      "entity_types": ["BinarySensorInfo", "SensorInfo", "SwitchInfo"],
+      "initial_state_types": [
+        "BinarySensorState",
+        "SensorState",
+        "SwitchState"
+      ],
+      "live_binary_updates": [false],
+      "live_sensor_updates": [22.5],
+      "ordering_errors": 0,
+      "reconnects": 0,
+      "service_count": 0,
+      "switch_commands": 10,
+      "switch_responses": 10
+    }
+  ],
+  "result": "PASS"
+}

@@ -35,12 +35,13 @@
 
 ```yaml
 # Example config.yaml
-
 ```
 
 ## Checklist:
-  - [ ] The code change is tested and works locally.
-  - [ ] Tests have been added to verify that the new code works (under `tests/` folder).
+
+- [ ] The code change is tested and works locally.
+- [ ] Tests have been added to verify that the new code works (under `tests/` folder).
 
 If user exposed functionality or configuration variables are added/changed:
-  - [ ] Documentation added/updated in [esphome.io](https://github.com/esphome/esphome.io).
+
+- [ ] Documentation added/updated in [esphome.io](https://github.com/esphome/esphome.io).

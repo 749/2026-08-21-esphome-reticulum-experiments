@@ -61,7 +61,7 @@ sensor:
 motion:
   - platform: lsm6ds
     id: lsm6ds_motion
-  # Accelerometer full-scale range: 2G | 4G | 8G | 16G
+    # Accelerometer full-scale range: 2G | 4G | 8G | 16G
     accelerometer_range: 4G
 
     accelerometer_odr: 104HZ

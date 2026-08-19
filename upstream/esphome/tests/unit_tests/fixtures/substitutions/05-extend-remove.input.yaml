@@ -40,7 +40,7 @@ packages:
             - obj:
                 id: ["Invalid ID"]
             - obj:
-                id: {"invalid": "id"}
+                id: { "invalid": "id" }
 
 some_component:
   - id: !extend ${A}

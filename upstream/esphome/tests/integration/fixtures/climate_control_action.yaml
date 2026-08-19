@@ -14,7 +14,7 @@ sensor:
   - platform: template
     id: temp_sensor
     name: "Temp"
-    lambda: 'return 20.0;'
+    lambda: "return 20.0;"
     update_interval: 60s
 
 climate:

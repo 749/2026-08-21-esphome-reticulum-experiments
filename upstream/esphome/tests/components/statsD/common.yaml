@@ -19,11 +19,11 @@ sensor:
     id: s
     name: "42.1"
     lambda: |-
-        return 42.1f;
+      return 42.1f;
 
 binary_sensor:
   - platform: template
     id: bs
     name: "On"
     lambda: |-
-        return true;
+      return true;

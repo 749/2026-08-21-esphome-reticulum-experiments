@@ -1,7 +1,7 @@
 esphome:
   name: light-control-action-test
 host:
-api:  # Port will be automatically injected
+api: # Port will be automatically injected
 logger:
   level: DEBUG
 

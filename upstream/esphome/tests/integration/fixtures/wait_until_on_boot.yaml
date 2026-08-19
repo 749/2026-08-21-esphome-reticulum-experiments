@@ -10,7 +10,7 @@ esphome:
       - logger.log: "on_boot: Starting wait_until test"
       - globals.set:
           id: on_boot_started
-          value: 'true'
+          value: "true"
       - wait_until:
           condition:
             lambda: return id(test_flag);
@@ -25,10 +25,10 @@ logger:
 globals:
   - id: on_boot_started
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
   - id: test_flag
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 api:
   actions:
@@ -36,7 +36,7 @@ api:
       then:
         - globals.set:
             id: test_flag
-            value: 'true'
+            value: "true"
     - action: check_on_boot_started
       then:
         - lambda: |-

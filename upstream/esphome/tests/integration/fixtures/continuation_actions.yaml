@@ -13,18 +13,18 @@ api:
       then:
         - logger.log:
             format: "Test if: condition=%s, value=%d"
-            args: ['YESNO(condition)', 'value']
+            args: ["YESNO(condition)", "value"]
         - if:
             condition:
-              lambda: 'return condition;'
+              lambda: "return condition;"
             then:
               - logger.log:
                   format: "if-then executed: value=%d"
-                  args: ['value']
+                  args: ["value"]
             else:
               - logger.log:
                   format: "if-else executed: value=%d"
-                  args: ['value']
+                  args: ["value"]
         - logger.log: "if completed"
 
     # Test 2: Nested IfAction (multiple ContinuationAction instances)
@@ -35,14 +35,14 @@ api:
       then:
         - logger.log:
             format: "Test nested if: outer=%s, inner=%s"
-            args: ['YESNO(outer)', 'YESNO(inner)']
+            args: ["YESNO(outer)", "YESNO(inner)"]
         - if:
             condition:
-              lambda: 'return outer;'
+              lambda: "return outer;"
             then:
               - if:
                   condition:
-                    lambda: 'return inner;'
+                    lambda: "return inner;"
                   then:
                     - logger.log: "nested-both-true"
                   else:
@@ -58,20 +58,20 @@ api:
       then:
         - logger.log:
             format: "Test while: max_count=%d"
-            args: ['max_count']
+            args: ["max_count"]
         - globals.set:
             id: continuation_test_counter
-            value: !lambda 'return 0;'
+            value: !lambda "return 0;"
         - while:
             condition:
-              lambda: 'return id(continuation_test_counter) < max_count;'
+              lambda: "return id(continuation_test_counter) < max_count;"
             then:
               - logger.log:
                   format: "while-iteration-%d"
-                  args: ['id(continuation_test_counter)']
+                  args: ["id(continuation_test_counter)"]
               - globals.set:
                   id: continuation_test_counter
-                  value: !lambda 'return id(continuation_test_counter) + 1;'
+                  value: !lambda "return id(continuation_test_counter) + 1;"
         - logger.log: "while completed"
 
     # Test 4: RepeatAction with RepeatLoopContinuation
@@ -81,13 +81,13 @@ api:
       then:
         - logger.log:
             format: "Test repeat: count=%d"
-            args: ['count']
+            args: ["count"]
         - repeat:
-            count: !lambda 'return count;'
+            count: !lambda "return count;"
             then:
               - logger.log:
                   format: "repeat-iteration-%d"
-                  args: ['iteration']
+                  args: ["iteration"]
         - logger.log: "repeat completed"
 
     # Test 5: Combined continuations (if + while + repeat)
@@ -98,27 +98,28 @@ api:
       then:
         - logger.log:
             format: "Test combined: do_loop=%s, loop_count=%d"
-            args: ['YESNO(do_loop)', 'loop_count']
+            args: ["YESNO(do_loop)", "loop_count"]
         - if:
             condition:
-              lambda: 'return do_loop;'
+              lambda: "return do_loop;"
             then:
               - repeat:
-                  count: !lambda 'return loop_count;'
+                  count: !lambda "return loop_count;"
                   then:
                     - globals.set:
                         id: continuation_test_counter
-                        value: !lambda 'return iteration;'
+                        value: !lambda "return iteration;"
                     - while:
                         condition:
-                          lambda: 'return id(continuation_test_counter) > 0;'
+                          lambda: "return id(continuation_test_counter) > 0;"
                         then:
                           - logger.log:
                               format: "combined-repeat%d-while%d"
-                              args: ['iteration', 'id(continuation_test_counter)']
+                              args:
+                                ["iteration", "id(continuation_test_counter)"]
                           - globals.set:
                               id: continuation_test_counter
-                              value: !lambda 'return id(continuation_test_counter) - 1;'
+                              value: !lambda "return id(continuation_test_counter) - 1;"
             else:
               - logger.log: "combined-skipped"
         - logger.log: "combined completed"
@@ -151,7 +152,7 @@ globals:
   - id: continuation_test_counter
     type: int
     restore_value: false
-    initial_value: '0'
+    initial_value: "0"
 
 # Sensor to test rapid automation triggers with if/else (ContinuationAction)
 sensor:
@@ -160,15 +161,15 @@ sensor:
     on_value:
       - if:
           condition:
-            lambda: 'return x > 2;'
+            lambda: "return x > 2;"
           then:
             - logger.log:
                 format: "rapid-if-then: value=%d"
-                args: ['(int)x']
+                args: ["(int)x"]
           else:
             - logger.log:
                 format: "rapid-if-else: value=%d"
-                args: ['(int)x']
+                args: ["(int)x"]
       - logger.log:
           format: "rapid-if-completed: value=%d"
-          args: ['(int)x']
+          args: ["(int)x"]

@@ -12,7 +12,7 @@ display:
     enable_pin: GPIO22
 
 #light:
-  #- platform: mipi_dsi
-    #id: backlight_id
+#- platform: mipi_dsi
+#id: backlight_id
 
 psram:

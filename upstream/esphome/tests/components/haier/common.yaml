@@ -16,14 +16,14 @@ climate:
         target_temperature: 1
         current_temperature: 0.5
     supported_modes:
-      - 'OFF'
+      - "OFF"
       - HEAT_COOL
       - COOL
       - HEAT
       - DRY
       - FAN_ONLY
     supported_swing_modes:
-      - 'OFF'
+      - "OFF"
       - VERTICAL
       - HORIZONTAL
       - BOTH
@@ -35,13 +35,13 @@ climate:
       then:
         - logger.log:
             level: DEBUG
-            format: "Alarm activated. Code: %d. Message: \"%s\""
+            format: 'Alarm activated. Code: %d. Message: "%s"'
             args: [code, message]
     on_alarm_end:
       then:
         - logger.log:
             level: DEBUG
-            format: "Alarm deactivated. Code: %d. Message: \"%s\""
+            format: 'Alarm deactivated. Code: %d. Message: "%s"'
             args: [code, message]
 
 sensor:

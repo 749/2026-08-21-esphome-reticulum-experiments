@@ -12,7 +12,7 @@ api:
       then:
         - globals.set:
             id: gate_open
-            value: 'false'
+            value: "false"
         # num 0 is a blocker: its condition never becomes true, so it is still
         # waiting (already checked and set aside) when num 1 stops the script -
         # it must be cancelled, not restored, so its timeout must never fire
@@ -32,7 +32,7 @@ api:
         - delay: 100ms
         - globals.set:
             id: gate_open
-            value: 'true'
+            value: "true"
         - delay: 200ms
         - logger.log: "stop test complete"
 
@@ -42,10 +42,10 @@ logger:
 globals:
   - id: attempt
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: gate_open
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 script:
   # Self-restart retry pattern: when the wait_until times out, the rest of the
@@ -57,14 +57,14 @@ script:
     then:
       - wait_until:
           condition:
-            lambda: 'return false;'
+            lambda: "return false;"
           timeout: 20ms
       - lambda: |-
           id(attempt) += 1;
           ESP_LOGD("test", "attempt %d done", id(attempt));
       - if:
           condition:
-            lambda: 'return id(attempt) < 5;'
+            lambda: "return id(attempt) < 5;"
           then:
             - script.execute: retry_script
           else:
@@ -80,7 +80,7 @@ script:
     then:
       - wait_until:
           condition:
-            lambda: 'return num != 0 && id(gate_open);'
+            lambda: "return num != 0 && id(gate_open);"
           timeout: 1s
       - lambda: 'ESP_LOGD("test", "gate passed %d", num);'
       - script.stop: waiter

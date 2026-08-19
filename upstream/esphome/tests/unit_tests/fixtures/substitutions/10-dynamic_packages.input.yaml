@@ -14,10 +14,10 @@ substitutions:
       - b: ${ b }
       - c: ${ c }
 
-  package2: &p2 !include
-            file: package2.yaml
-            vars:
-              a: from package2 vars
+  package2: !include &p2
+    file: package2.yaml
+    vars:
+      a: from package2 vars
 
   package3: &p3
     substitutions:
@@ -46,7 +46,7 @@ substitutions:
     package2: *p2
     package3: *p3
 
-  selected_package_number: 2  # will be overridden by command line substitutions
+  selected_package_number: 2 # will be overridden by command line substitutions
   selected_package_name: package${ selected_package_number }
   selected_package: ${ package_map[selected_package_name] }
 

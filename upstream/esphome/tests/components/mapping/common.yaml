@@ -82,7 +82,7 @@ font:
 
 display:
   lambda: |-
-      std::string value = id(int_map)[2];
-      it.print(0, 0, id(font_id), TextAlign::TOP_LEFT, value.c_str());
-      it.image(0, 0, id(weather_map)["clear-night"]);
-      it.image(0, 100, id(weather_map)["sunny"]);
+    std::string value = id(int_map)[2];
+    it.print(0, 0, id(font_id), TextAlign::TOP_LEFT, value.c_str());
+    it.image(0, 0, id(weather_map)["clear-night"]);
+    it.image(0, 100, id(weather_map)["sunny"]);

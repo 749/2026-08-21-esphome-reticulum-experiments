@@ -4,7 +4,7 @@ esphome:
     priority: -100
     then:
       - logger.log: "Starting scheduler string tests"
-  debug_scheduler: true  # Enable scheduler debug logging
+  debug_scheduler: true # Enable scheduler debug logging
 
 host:
 api:
@@ -14,25 +14,25 @@ logger:
 globals:
   - id: timeout_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: interval_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: static_tests_done
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
   - id: dynamic_tests_done
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
   - id: results_reported
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
   - id: edge_tests_done
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
   - id: empty_cancel_failed
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 script:
   - id: test_static_strings
@@ -264,9 +264,9 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(static_tests_done) == false;'
+            lambda: "return id(static_tests_done) == false;"
           then:
-            - lambda: 'id(static_tests_done) = true;'
+            - lambda: "id(static_tests_done) = true;"
             - script.execute: test_static_strings
             - logger.log: "Started static string tests"
 
@@ -275,9 +275,9 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(static_tests_done) && !id(dynamic_tests_done);'
+            lambda: "return id(static_tests_done) && !id(dynamic_tests_done);"
           then:
-            - lambda: 'id(dynamic_tests_done) = true;'
+            - lambda: "id(dynamic_tests_done) = true;"
             - delay: 0.2s
             - script.execute: test_dynamic_strings
 
@@ -286,9 +286,9 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(dynamic_tests_done) && !id(edge_tests_done);'
+            lambda: "return id(dynamic_tests_done) && !id(edge_tests_done);"
           then:
-            - lambda: 'id(edge_tests_done) = true;'
+            - lambda: "id(edge_tests_done) = true;"
             - delay: 0.5s
             - script.execute: test_cancellation_edge_cases
 
@@ -297,8 +297,8 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(edge_tests_done) && !id(results_reported);'
+            lambda: "return id(edge_tests_done) && !id(results_reported);"
           then:
-            - lambda: 'id(results_reported) = true;'
+            - lambda: "id(results_reported) = true;"
             - delay: 1s
             - script.execute: report_results

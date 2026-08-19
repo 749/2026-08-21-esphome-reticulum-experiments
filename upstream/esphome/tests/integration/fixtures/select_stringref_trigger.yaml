@@ -24,7 +24,7 @@ select:
         # Test 1: Log the value directly (StringRef -> const char* via c_str())
         - logger.log:
             format: "Select value: %s"
-            args: ['x.c_str()']
+            args: ["x.c_str()"]
         # Test 2: String concatenation (StringRef + const char* -> std::string)
         - lambda: |-
             std::string with_suffix = x + " selected";
@@ -68,7 +68,7 @@ select:
         # Test: set_action trigger receives StringRef
         - logger.log:
             format: "set_action triggered: %s"
-            args: ['x.c_str()']
+            args: ["x.c_str()"]
 
   # Third select with numeric options to test ADL functions
   - platform: template

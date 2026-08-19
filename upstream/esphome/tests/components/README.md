@@ -64,10 +64,10 @@ override is present.
 
 Key methods:
 
-| Method | Effect |
-|---|---|
-| `manifest.enable_codegen()` | Remove the `to_code` suppression, re-enabling code generation |
-| `manifest.restore()` | Clear **all** overrides, reverting every attribute to the original |
+| Method                      | Effect                                                             |
+| --------------------------- | ------------------------------------------------------------------ |
+| `manifest.enable_codegen()` | Remove the `to_code` suppression, re-enabling code generation      |
+| `manifest.restore()`        | Clear **all** overrides, reverting every attribute to the original |
 
 The function is called after `to_code` has already been set to `None`, so calling
 `enable_codegen()` is a deliberate opt-in.

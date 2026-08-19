@@ -46,5 +46,5 @@ i2c:
   frequency: 400kHz
 
 #light:
-  #- platform: mipi_dsi
-    #id: backlight_id
+#- platform: mipi_dsi
+#id: backlight_id

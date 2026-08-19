@@ -1,1 +1,19 @@
-{"cross_dispatch": 0, "initial_connection_failures": ["TimeoutAPIError: Timeout waiting for HelloResponse after 30.0s", "TimeoutError: b: initial states timed out"], "node_a": "api-reticulum-node", "node_a_disconnect_observed": true, "node_a_initial_attempts": 1, "node_a_reconnect_attempts": 1, "node_a_reconnect_failures": [], "node_a_recovered_name": "api-reticulum-node", "node_b": "api-reticulum-node-b", "node_b_initial_attempts": 3, "node_b_switch_after_a_recovered": true, "node_b_switch_while_a_unavailable": true, "result": "PASS", "unavailable_seconds": 32.776}
+{
+  "cross_dispatch": 0,
+  "initial_connection_failures": [
+    "TimeoutAPIError: Timeout waiting for HelloResponse after 30.0s",
+    "TimeoutError: b: initial states timed out"
+  ],
+  "node_a": "api-reticulum-node",
+  "node_a_disconnect_observed": true,
+  "node_a_initial_attempts": 1,
+  "node_a_reconnect_attempts": 1,
+  "node_a_reconnect_failures": [],
+  "node_a_recovered_name": "api-reticulum-node",
+  "node_b": "api-reticulum-node-b",
+  "node_b_initial_attempts": 3,
+  "node_b_switch_after_a_recovered": true,
+  "node_b_switch_while_a_unavailable": true,
+  "result": "PASS",
+  "unavailable_seconds": 32.776
+}

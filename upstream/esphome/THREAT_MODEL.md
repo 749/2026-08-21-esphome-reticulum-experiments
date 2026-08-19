@@ -46,7 +46,7 @@ does, not a flaw. A config author can already, through fully supported features:
 Because of this, a malicious config author is equivalent to shell access on the
 host running the build.
 
-## What is *not* a security vulnerability
+## What is _not_ a security vulnerability
 
 If exploiting an issue requires the ability to supply or edit configuration, it
 is **not** a vulnerability in ESPHome, because that ability already grants host
@@ -69,7 +69,7 @@ security fix — not as a vulnerability remediation.
 
 ## What we do defend
 
-These *are* security bugs in this repo, and we want to hear about them privately:
+These _are_ security bugs in this repo, and we want to hear about them privately:
 
 - Memory-safety or protocol bugs in the generated **device firmware** that are
   remotely triggerable over the network (native API, web server, OTA, BLE,
@@ -115,7 +115,7 @@ The supported defenses are `web_server` `auth:`, protecting OTA (a web password 
 a native OTA password), and keeping devices on a trusted, segmented network. See
 the security best practices guide linked above.
 
-What remains in scope is bypassing `web_server` `auth:` when it *is* configured,
+What remains in scope is bypassing `web_server` `auth:` when it _is_ configured,
 and any memory-safety or protocol bug in the server reachable without credentials.
 
 This section documents the current design and scope; it is not a judgment that the

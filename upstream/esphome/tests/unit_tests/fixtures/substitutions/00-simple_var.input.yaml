@@ -36,12 +36,12 @@ test_list:
     key${var2}: 2
   - !literal Literal $values ${are not substituted}
   - !literal ["list $value", "${is not}", "${substituted}"]
-  - !literal {"$dictionary": "$value", "${is not}": "${substituted}"}
+  - !literal { "$dictionary": "$value", "${is not}": "${substituted}" }
   - |- # Test parsing things that look like a python set of sets when rendered:
     {{{ "x", "${ position.x }"}, { "y", "${ position.y }"}}}
   - ${ '{{{"AA"}}}' }
   - ${ '"HELLO"' }
-  - '{ ${position.x}, ${position.y} }'
+  - "{ ${position.x}, ${position.y} }"
   - a: ${a} should be 15, overridden from command line
     b: ${b} should stay as 20, not overridden
 
@@ -51,6 +51,6 @@ test_list:
     ${ "bb" }: [7, 8, 9]
 
   # Test merging dicts when substituted keys resolve to an existing key
-  - ${ "aa" }: {"x": 1, "y": 2}
-    ${ "a" + "a" }: {"y": 3, "z": 4}
-    ${ "bb" }: {"w": 5}
+  - ${ "aa" }: { "x": 1, "y": 2 }
+    ${ "a" + "a" }: { "y": 3, "z": 4 }
+    ${ "bb" }: { "w": 5 }

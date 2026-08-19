@@ -9,7 +9,7 @@ on:
 # Repo writes (branch push, PR open) happen via the App token minted below,
 # so the workflow's GITHUB_TOKEN does not need any write scopes.
 permissions:
-  contents: read  # actions/checkout for this repo and home-assistant/core
+  contents: read # actions/checkout for this repo and home-assistant/core
 
 jobs:
   sync:
@@ -24,8 +24,8 @@ jobs:
           client-id: ${{ vars.ESPHOME_GITHUB_APP_CLIENT_ID }}
           private-key: ${{ secrets.ESPHOME_GITHUB_APP_PRIVATE_KEY }}
           # Scope the minted App token to the minimum needed by peter-evans/create-pull-request.
-          permission-contents: write       # git.createCommit + refs.create/update to push the sync/device-classes branch
-          permission-pull-requests: write  # pulls.create / pulls.update to open or refresh the sync PR
+          permission-contents: write # git.createCommit + refs.create/update to push the sync/device-classes branch
+          permission-pull-requests: write # pulls.create / pulls.update to open or refresh the sync PR
 
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0

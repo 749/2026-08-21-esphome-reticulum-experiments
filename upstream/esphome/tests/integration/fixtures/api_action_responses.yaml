@@ -30,7 +30,7 @@ api:
       then:
         - if:
             condition:
-              lambda: 'return should_succeed;'
+              lambda: "return should_succeed;"
             then:
               - api.respond:
                   success: true

@@ -10,7 +10,7 @@ esphome:
       name: Controller 3
 
 host:
-api:  # Port will be automatically injected
+api: # Port will be automatically injected
 logger:
 
 # Test that duplicate entity names are allowed on different devices
@@ -61,7 +61,7 @@ binary_sensor:
 
   - platform: template
     name: Status
-    lambda: return true;  # Main device
+    lambda: return true; # Main device
 
   # Different platform can have same name as sensor
   - platform: template
@@ -131,7 +131,7 @@ button:
 
   - platform: template
     name: ""
-    on_press: []  # Main device
+    on_press: [] # Main device
 
 # Scenario 6: Special characters in names
 number:

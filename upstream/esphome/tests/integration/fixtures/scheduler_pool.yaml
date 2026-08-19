@@ -4,7 +4,7 @@ esphome:
     priority: -100
     then:
       - logger.log: "Starting scheduler pool tests"
-  debug_scheduler: true  # Enable scheduler debug logging
+  debug_scheduler: true # Enable scheduler debug logging
 
 host:
 api:
@@ -34,21 +34,21 @@ api:
       then:
         - script.execute: complete_test
 logger:
-  level: VERY_VERBOSE  # Need VERY_VERBOSE to see pool debug messages
+  level: VERY_VERBOSE # Need VERY_VERBOSE to see pool debug messages
 
 globals:
   - id: create_count
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: cancel_count
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: interval_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: pool_test_done
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 script:
   - id: test_pool_recycling

@@ -26,6 +26,7 @@ Before creating a PR, read `.github/PULL_REQUEST_TEMPLATE.md` to understand requ
 Use `gh pr create` with the **full template** filled in. Never skip or abbreviate sections.
 
 Required fields:
+
 - **What does this implement/fix?**: Brief description of changes
 - **Types of changes**: Check ONE appropriate box (Bugfix, New feature, Breaking change, etc.)
 - **Related issue**: Use `fixes <link>` syntax if applicable
@@ -36,7 +37,7 @@ Required fields:
 
 ## 4. Example PR Body
 
-```markdown
+````markdown
 # What does this implement/fix?
 
 <describe your changes here>
@@ -77,20 +78,24 @@ component_name:
   id: my_component
   option: value
 ```
+````
 
 ## Checklist:
-  - [x] The code change is tested and works locally.
-  - [x] Tests have been added to verify that the new code works (under `tests/` folder).
+
+- [x] The code change is tested and works locally.
+- [x] Tests have been added to verify that the new code works (under `tests/` folder).
 
 If user exposed functionality or configuration variables are added/changed:
-  - [ ] Documentation added/updated in [esphome.io](https://github.com/esphome/esphome.io).
-```
+
+- [ ] Documentation added/updated in [esphome.io](https://github.com/esphome/esphome.io).
+
+````
 
 ## 5. Push and Create PR
 
 ```bash
 git push -u origin <branch-name>
 gh pr create --repo esphome/esphome --base dev --title "[component] Brief description"
-```
+````
 
 Title should be prefixed with the component name in brackets, e.g. `[safe_mode] Add feature`.

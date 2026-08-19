@@ -1,5 +1,5 @@
 esphome:
-  debug_scheduler: true  # Enable scheduler leak detection
+  debug_scheduler: true # Enable scheduler leak detection
   name: scheduler-retry-test
   on_boot:
     priority: -100
@@ -16,34 +16,34 @@ logger:
 globals:
   - id: simple_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: backoff_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: backoff_last_attempt_time
     type: uint32_t
-    initial_value: '0'
+    initial_value: "0"
   - id: immediate_done_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: cancel_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: empty_name_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: script_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: multiple_same_name_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: const_char_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: static_char_retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
 
 # Using different component types for each test to ensure isolation
 sensor:

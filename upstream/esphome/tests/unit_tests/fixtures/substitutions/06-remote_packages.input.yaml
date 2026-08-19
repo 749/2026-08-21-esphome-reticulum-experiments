@@ -22,7 +22,7 @@ packages:
           package_name: package1
           x: 3
           y: 4
-  package2: !include  # a package that just includes the given remote package
+  package2: !include # a package that just includes the given remote package
     file: remote_package_proxy.yaml
     vars:
       url: https://github.com/esphome/repo1
@@ -34,8 +34,8 @@ packages:
             x: 6
             y: 7
             z: 8
-  package3: github://esphome/repo1/file1.yaml@main  # a package that uses the shorthand syntax
-  package4:  # include repo2, which itself includes repo1
+  package3: github://esphome/repo1/file1.yaml@main # a package that uses the shorthand syntax
+  package4: # include repo2, which itself includes repo1
     url: https://github.com/esphome/repo2
     files:
       - path: file2.yaml

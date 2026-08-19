@@ -1,6 +1,6 @@
 substitutions:
-  y: ${x}  # Circular reference, expect to pass unresolved.
-  x: ${y}  # Circular reference, expect to pass unresolved.
+  y: ${x} # Circular reference, expect to pass unresolved.
+  x: ${y} # Circular reference, expect to pass unresolved.
   double_height: ${height * 2}
   width: 7
   height: 8

@@ -7,22 +7,22 @@ replacing TCP/Noise with a packet-oriented carrier.
 
 ## Architecture map
 
-| Concern | ESPHome 2026.7.4 implementation | Coupling |
-|---|---|---|
-| Message definitions and codecs | `components/api/api_pb2.h/.cpp`, using `ProtoMessage`, `ProtoWriteBuffer`, and `APIBuffer` from `proto.h/.cpp` and `api_buffer.h/.cpp` | Transport-independent |
-| Incoming message-type dispatch | generated `APIConnection::read_message_()` in `api_pb2_service.cpp` | Statically bound to `APIConnection`; not a reusable service object |
-| API semantics | `APIConnection` in `api_connection.h/.cpp` | Entity semantics, session state, batching, and transport lifecycle are mixed in one final class |
-| Discovery | `ListEntitiesIterator` plus `APIConnection::try_send_*_info()` | Iterator explicitly stores `APIConnection *` |
-| Initial states | `InitialStateIterator` plus `APIConnection::send_*_state()` | Iterator explicitly stores `APIConnection *` |
-| Live state publication | `APIServer`, registered as an ESPHome `Controller`, broadcasts updates to subscribed `APIConnection`s | Requires the server's client collection |
-| Command dispatch | `APIConnection::on_*_command_request()` | Transport-independent entity lookup/call behavior inside `APIConnection` |
-| Entity keys | `EntityBase::get_object_id_hash()`, filled by `APIConnection::fill_and_encode_entity_*()` | Transport-independent |
-| Per-client subscriptions | flags and related state in `APIConnection`; Home Assistant state-subscription definitions are owned by `APIServer` | API semantic/session state |
-| Write batching | `APIConnection::DeferredBatch`, `process_batch_()`, `dispatch_message_()` | Semantics are reusable, but maximum batch is hard-coded to TCP's 1,390-byte target and output is delegated to the frame helper |
-| Plain framing | `APIPlaintextFrameHelper` | Compact message framing, but implemented as incremental socket-stream parsing |
-| Noise | `APINoiseFrameHelper`, `APINoiseContext`, noise-c | Socket stream and Noise handshake/cipher state |
-| TCP listen/client ownership | `APIServer::setup()`, `accept_new_connections_()`, and `remove_client_()` | Concrete `socket::ListenSocket` and `socket::Socket` |
-| Socket read/write | `APIFrameHelper` and its plaintext/Noise subclasses | Base class owns a concrete socket and implements nonvirtual socket operations |
+| Concern                        | ESPHome 2026.7.4 implementation                                                                                                        | Coupling                                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Message definitions and codecs | `components/api/api_pb2.h/.cpp`, using `ProtoMessage`, `ProtoWriteBuffer`, and `APIBuffer` from `proto.h/.cpp` and `api_buffer.h/.cpp` | Transport-independent                                                                                                          |
+| Incoming message-type dispatch | generated `APIConnection::read_message_()` in `api_pb2_service.cpp`                                                                    | Statically bound to `APIConnection`; not a reusable service object                                                             |
+| API semantics                  | `APIConnection` in `api_connection.h/.cpp`                                                                                             | Entity semantics, session state, batching, and transport lifecycle are mixed in one final class                                |
+| Discovery                      | `ListEntitiesIterator` plus `APIConnection::try_send_*_info()`                                                                         | Iterator explicitly stores `APIConnection *`                                                                                   |
+| Initial states                 | `InitialStateIterator` plus `APIConnection::send_*_state()`                                                                            | Iterator explicitly stores `APIConnection *`                                                                                   |
+| Live state publication         | `APIServer`, registered as an ESPHome `Controller`, broadcasts updates to subscribed `APIConnection`s                                  | Requires the server's client collection                                                                                        |
+| Command dispatch               | `APIConnection::on_*_command_request()`                                                                                                | Transport-independent entity lookup/call behavior inside `APIConnection`                                                       |
+| Entity keys                    | `EntityBase::get_object_id_hash()`, filled by `APIConnection::fill_and_encode_entity_*()`                                              | Transport-independent                                                                                                          |
+| Per-client subscriptions       | flags and related state in `APIConnection`; Home Assistant state-subscription definitions are owned by `APIServer`                     | API semantic/session state                                                                                                     |
+| Write batching                 | `APIConnection::DeferredBatch`, `process_batch_()`, `dispatch_message_()`                                                              | Semantics are reusable, but maximum batch is hard-coded to TCP's 1,390-byte target and output is delegated to the frame helper |
+| Plain framing                  | `APIPlaintextFrameHelper`                                                                                                              | Compact message framing, but implemented as incremental socket-stream parsing                                                  |
+| Noise                          | `APINoiseFrameHelper`, `APINoiseContext`, noise-c                                                                                      | Socket stream and Noise handshake/cipher state                                                                                 |
+| TCP listen/client ownership    | `APIServer::setup()`, `accept_new_connections_()`, and `remove_client_()`                                                              | Concrete `socket::ListenSocket` and `socket::Socket`                                                                           |
+| Socket read/write              | `APIFrameHelper` and its plaintext/Noise subclasses                                                                                    | Base class owns a concrete socket and implements nonvirtual socket operations                                                  |
 
 `api_pb2_service.h` contains a generated `APIServerConnectionBase`, but its
 handler methods are empty and nonvirtual. It is not the older, reusable
@@ -135,15 +135,15 @@ small mechanically, but the sink would still need nearly all of
 
 Per-connection state was classified as follows:
 
-| State | Classification for Reticulum |
-|---|---|
-| Hello, API version, authenticated/setup state | API semantic state to retain; authentication completion becomes trust in the authorized Reticulum peer |
-| Entity/list/initial-state iterator and state subscription | Retain |
-| Service and Home Assistant state/action subscriptions | Retain when those features are enabled |
-| Deferred entity batch and deduplication | Retain, with transport-provided maximum payload |
-| Ping/keepalive and disconnect | Policy seam; useful for an always-on bridge but not necessarily for sleepy nodes |
-| TCP readiness, partial I/O, Nagle, overflow stream bytes, IP peer name | Remove from generic connection semantics |
-| Logs, camera, Bluetooth proxy, voice assistant, Z-Wave, serial proxy | Optional/out of current scope and compiled out by feature flags |
+| State                                                                  | Classification for Reticulum                                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Hello, API version, authenticated/setup state                          | API semantic state to retain; authentication completion becomes trust in the authorized Reticulum peer |
+| Entity/list/initial-state iterator and state subscription              | Retain                                                                                                 |
+| Service and Home Assistant state/action subscriptions                  | Retain when those features are enabled                                                                 |
+| Deferred entity batch and deduplication                                | Retain, with transport-provided maximum payload                                                        |
+| Ping/keepalive and disconnect                                          | Policy seam; useful for an always-on bridge but not necessarily for sleepy nodes                       |
+| TCP readiness, partial I/O, Nagle, overflow stream bytes, IP peer name | Remove from generic connection semantics                                                               |
+| Logs, camera, Bluetooth proxy, voice assistant, Z-Wave, serial proxy   | Optional/out of current scope and compiled out by feature flags                                        |
 
 ESPHome 2026.7.4 removed password authentication. After Hello, plaintext API
 auto-authenticates. Noise is isolated in `APINoiseFrameHelper` and is not needed
@@ -174,11 +174,11 @@ sensor, GPIO binary sensor, GPIO switch, `network:`, and disabled mDNS. They do
 not include Wi-Fi. The control omits `api:`; the other configurations differ
 only by plaintext API or API with a fixed Noise key.
 
-| Build | Flash | ELF text | Static RAM | ELF BSS | Delta from control |
-|---|---:|---:|---:|---:|---:|
-| Control | 268,115 B | 266,627 B | 28,788 B | 26,288 B | - |
-| Plaintext Native API | 289,707 B | 288,219 B | 28,912 B | 26,368 B | +21,592 B flash, +124 B static RAM |
-| Noise Native API | 373,223 B | not separately needed | 30,316 B | not separately needed | +105,108 B flash, +1,528 B static RAM |
+| Build                |     Flash |              ELF text | Static RAM |               ELF BSS |                    Delta from control |
+| -------------------- | --------: | --------------------: | ---------: | --------------------: | ------------------------------------: |
+| Control              | 268,115 B |             266,627 B |   28,788 B |              26,288 B |                                     - |
+| Plaintext Native API | 289,707 B |             288,219 B |   28,912 B |              26,368 B |    +21,592 B flash, +124 B static RAM |
+| Noise Native API     | 373,223 B | not separately needed |   30,316 B | not separately needed | +105,108 B flash, +1,528 B static RAM |
 
 The plaintext build's API object files total about 18.5 KB of pre-link `.text`;
 the remaining delta includes retained raw-lwIP socket support and glue. These
@@ -194,27 +194,27 @@ on the 4 MB target, subject to a real combined build and runtime measurement.
 
 ## Candidate comparison
 
-| Approach | Semantic reuse | Core patch | Stream emulation | Flash outlook | Complexity | External component only | Upstreamability | Recommendation |
-|---|---|---|---|---|---|---|---|---|
-| A. Injected generic message/frame transport under `APIConnection` | Excellent | Small, required | No | Good; retain roughly the measured plaintext semantic subset, omit Noise/TCP | Moderate | No until core seam lands | Excellent if transport-neutral | **Recommended** |
-| B. Existing `APIFrameHelper` unchanged | Excellent in theory | Still required because helper cannot be injected and socket operations are nonvirtual | No in a new helper, but current base assumes one | Good | Moderate | No | Good after becoming A | Insufficient as shipped |
-| C. Generated service/ProtoService seam | Poor-to-moderate | Generator/core patch required for reusable dispatch | No | Good | High semantic duplication | No useful seam today | Moderate | Reject as primary seam |
-| D. Reticulum-backed socket adapter | Excellent | Socket-core patch or invasive lwIP emulation | **Yes** | Poor-to-moderate; retains stream/socket framing, and Noise if configured | High | No clean implementation | Poor | Reject |
-| E. `api_pb2` plus custom entity integration | Protobuf only | None, subject to source-selection mechanics | No | Potentially best | High and permanently duplicative | Yes | N/A | Fallback only |
+| Approach                                                          | Semantic reuse      | Core patch                                                                            | Stream emulation                                 | Flash outlook                                                               | Complexity                       | External component only  | Upstreamability                | Recommendation          |
+| ----------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- | -------------------------------- | ------------------------ | ------------------------------ | ----------------------- |
+| A. Injected generic message/frame transport under `APIConnection` | Excellent           | Small, required                                                                       | No                                               | Good; retain roughly the measured plaintext semantic subset, omit Noise/TCP | Moderate                         | No until core seam lands | Excellent if transport-neutral | **Recommended**         |
+| B. Existing `APIFrameHelper` unchanged                            | Excellent in theory | Still required because helper cannot be injected and socket operations are nonvirtual | No in a new helper, but current base assumes one | Good                                                                        | Moderate                         | No                       | Good after becoming A          | Insufficient as shipped |
+| C. Generated service/ProtoService seam                            | Poor-to-moderate    | Generator/core patch required for reusable dispatch                                   | No                                               | Good                                                                        | High semantic duplication        | No useful seam today     | Moderate                       | Reject as primary seam  |
+| D. Reticulum-backed socket adapter                                | Excellent           | Socket-core patch or invasive lwIP emulation                                          | **Yes**                                          | Poor-to-moderate; retains stream/socket framing, and Noise if configured    | High                             | No clean implementation  | Poor                           | Reject                  |
+| E. `api_pb2` plus custom entity integration                       | Protobuf only       | None, subject to source-selection mechanics                                           | No                                               | Potentially best                                                            | High and permanently duplicative | Yes                      | N/A                            | Fallback only           |
 
 ### Semantic duplication matrix
 
-| Behavior | A / generalized helper | B unchanged | C service base | D socket adapter | E protobuf only |
-|---|---|---|---|---|---|
-| ListEntities | Reuse | Cannot instantiate cleanly | Reimplement | Reuse | Reimplement |
-| InitialState | Reuse | Cannot instantiate cleanly | Reimplement | Reuse | Reimplement |
-| Sensor/binary/switch state | Reuse | Cannot instantiate cleanly | Reimplement connection methods | Reuse | Reimplement |
-| Switch commands | Reuse | Cannot instantiate cleanly | Reimplement handler semantics | Reuse | Reimplement |
-| Entity keys | Reuse | Cannot instantiate cleanly | Reimplement fillers | Reuse | Reimplement |
-| Subscription state | Reuse | Cannot instantiate cleanly | Reimplement | Reuse | Reimplement |
-| Protobuf dispatch | Reuse | Cannot instantiate cleanly | Generator is currently bound to `APIConnection` | Reuse | Reimplement type switch |
-| Service dispatch | Reuse | Cannot instantiate cleanly | Partial generated decode only | Reuse | Reimplement |
-| Existing batching | Reuse after dynamic MTU | Cannot instantiate cleanly | Reimplement | Reuse unchanged but stream-oriented | Reimplement |
+| Behavior                   | A / generalized helper  | B unchanged                | C service base                                  | D socket adapter                    | E protobuf only         |
+| -------------------------- | ----------------------- | -------------------------- | ----------------------------------------------- | ----------------------------------- | ----------------------- |
+| ListEntities               | Reuse                   | Cannot instantiate cleanly | Reimplement                                     | Reuse                               | Reimplement             |
+| InitialState               | Reuse                   | Cannot instantiate cleanly | Reimplement                                     | Reuse                               | Reimplement             |
+| Sensor/binary/switch state | Reuse                   | Cannot instantiate cleanly | Reimplement connection methods                  | Reuse                               | Reimplement             |
+| Switch commands            | Reuse                   | Cannot instantiate cleanly | Reimplement handler semantics                   | Reuse                               | Reimplement             |
+| Entity keys                | Reuse                   | Cannot instantiate cleanly | Reimplement fillers                             | Reuse                               | Reimplement             |
+| Subscription state         | Reuse                   | Cannot instantiate cleanly | Reimplement                                     | Reuse                               | Reimplement             |
+| Protobuf dispatch          | Reuse                   | Cannot instantiate cleanly | Generator is currently bound to `APIConnection` | Reuse                               | Reimplement type switch |
+| Service dispatch           | Reuse                   | Cannot instantiate cleanly | Partial generated decode only                   | Reuse                               | Reimplement             |
+| Existing batching          | Reuse after dynamic MTU | Cannot instantiate cleanly | Reimplement                                     | Reuse unchanged but stream-oriented | Reimplement             |
 
 ## Recommended minimum core seam
 

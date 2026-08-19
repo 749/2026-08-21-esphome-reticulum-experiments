@@ -16,6 +16,7 @@ This directory contains end-to-end integration tests for ESPHome, focusing on te
 ### Automatic YAML Loading
 
 The `yaml_config` fixture automatically loads YAML configurations based on the test name:
+
 - It looks for a file named after the test function (e.g., `test_host_mode_basic` → `fixtures/host_mode_basic.yaml`)
 - The fixture file must exist or the test will fail with a clear error message
 - The fixture automatically injects a dynamic port number into the API configuration
@@ -34,17 +35,20 @@ The `yaml_config` fixture automatically loads YAML configurations based on the t
 The `InitialStateHelper` class solves a common problem in integration tests: when an API client connects, ESPHome automatically broadcasts the current state of all entities. This can interfere with tests that want to track only new state changes triggered by test actions.
 
 **What it does:**
+
 - Tracks all entities (except stateless ones like buttons)
 - Swallows the first state broadcast for each entity
 - Forwards all subsequent state changes to your test callback
 - Provides `wait_for_initial_states()` to synchronize before test actions
 
 **When to use it:**
+
 - Any test that triggers entity state changes and needs to verify them
 - Tests that would otherwise see duplicate or unexpected states
 - Tests that need clean separation between initial state and test-triggered changes
 
 **Implementation details:**
+
 - Uses `(device_id, key)` tuples to uniquely identify entities across devices
 - Automatically excludes `ButtonInfo` entities (stateless)
 - Provides debug logging to track state reception (use `--log-cli-level=DEBUG`)
@@ -58,11 +62,13 @@ Consider converting existing integration tests to use `InitialStateHelper` for m
 Two helper functions simplify finding entities in test code:
 
 **`find_entity(entities, object_id_substring, entity_type=None)`**
+
 - Finds an entity by searching for a substring in its `object_id` (case-insensitive)
 - Optionally filters by entity type (e.g., `BinarySensorInfo`)
 - Returns `None` if not found
 
 **`require_entity(entities, object_id_substring, entity_type=None, description=None)`**
+
 - Same as `find_entity` but raises `AssertionError` if not found
 - Use `description` parameter for clearer error messages
 
@@ -102,7 +108,7 @@ Create a YAML file in the `fixtures/` directory with the same name as your test 
 esphome:
   name: my-test-device
 host:
-api:  # Port will be automatically injected
+api: # Port will be automatically injected
 logger:
 # Add your components here
 ```
@@ -133,6 +139,7 @@ pytest -s tests/integration/test_host_mode_basic.py
 ### Test Patterns and Best Practices
 
 #### 1. Test File Naming Convention
+
 - Use descriptive names: `test_{category}_{feature}.py`
 - Common categories: `host_mode`, `api`, `scheduler`, `light`, `areas_and_devices`
 - Examples:
@@ -141,6 +148,7 @@ pytest -s tests/integration/test_host_mode_basic.py
   - `test_scheduler_stress.py` - Scheduler stress testing
 
 #### 2. Essential Imports
+
 ```python
 from __future__ import annotations
 
@@ -156,6 +164,7 @@ from .types import APIClientConnectedFactory, RunCompiledFunction
 #### 3. Common Test Patterns
 
 ##### Basic Entity Test
+
 ```python
 @pytest.mark.asyncio
 async def test_my_sensor(
@@ -245,6 +254,7 @@ except asyncio.TimeoutError:
 ```
 
 ##### Service Execution Pattern
+
 ```python
 # Find and execute service
 entities, services = await client.list_entities_services()
@@ -256,6 +266,7 @@ await client.execute_service(my_service, {"param1": "value1", "param2": 42})
 ```
 
 ##### Multiple Entity Tracking
+
 ```python
 # For tests with many entities
 loop = asyncio.get_running_loop()
@@ -275,19 +286,21 @@ await asyncio.wait_for(all_states_future, timeout=10.0)
 #### 4. YAML Fixture Guidelines
 
 ##### Naming Convention
+
 - Match test function name: `test_my_feature` → `fixtures/my_feature.yaml`
 - Note: Remove `test_` prefix for fixture filename
 
 ##### Basic Structure
+
 ```yaml
 esphome:
-  name: test-name  # Use kebab-case
+  name: test-name # Use kebab-case
   # Optional: areas, devices, platformio_options
 
-host:  # Always use host platform for integration tests
-api:   # Port injected automatically
+host: # Always use host platform for integration tests
+api: # Port injected automatically
 logger:
-  level: DEBUG  # Optional: Set log level
+  level: DEBUG # Optional: Set log level
 
 # Component configurations
 sensor:
@@ -295,16 +308,17 @@ sensor:
     name: "My Sensor"
     id: my_sensor
     lambda: return 42.0;
-    update_interval: 0.1s  # Fast updates for testing
+    update_interval: 0.1s # Fast updates for testing
 ```
 
 ##### Advanced Features
+
 ```yaml
 # External components for custom test code
 external_components:
   - source:
       type: local
-      path: EXTERNAL_COMPONENT_PATH  # Replaced by test framework
+      path: EXTERNAL_COMPONENT_PATH # Replaced by test framework
     components: [my_test_component]
 
 # Areas and devices
@@ -336,13 +350,16 @@ api:
 #### 5. Testing Complex Scenarios
 
 ##### External Components
+
 Create C++ components in `fixtures/external_components/` for:
+
 - Stress testing
 - Custom entity behaviors
 - Scheduler testing
 - Memory management tests
 
 ##### Log Line Monitoring
+
 ```python
 log_lines: list[str] = []
 
@@ -356,6 +373,7 @@ async with run_compiled(yaml_config, line_callback=on_log_line):
 ```
 
 Example using futures for specific log patterns:
+
 ```python
 import re
 
@@ -388,6 +406,7 @@ async with run_compiled(yaml_config, line_callback=check_output):
 **Note**: Tests that monitor log messages typically have fewer race conditions compared to state-based testing, making them more reliable. However, be aware that the host platform currently does not have a thread-safe logger, so logging from threads will not work correctly.
 
 ##### Timeout Handling
+
 ```python
 # Always use timeouts for async operations
 try:

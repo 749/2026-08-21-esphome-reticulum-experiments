@@ -1,5 +1,5 @@
 esphome:
-  debug_scheduler: true  # Enable scheduler leak detection
+  debug_scheduler: true # Enable scheduler leak detection
   name: scheduler-numeric-id-test
   on_boot:
     priority: -100
@@ -14,22 +14,22 @@ logger:
 globals:
   - id: timeout_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: interval_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: retry_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: defer_counter
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: tests_done
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
   - id: results_reported
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 script:
   - id: test_numeric_ids
@@ -197,9 +197,9 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(tests_done) == false;'
+            lambda: "return id(tests_done) == false;"
           then:
-            - lambda: 'id(tests_done) = true;'
+            - lambda: "id(tests_done) = true;"
             - script.execute: test_numeric_ids
             - logger.log: "Started numeric ID tests"
 
@@ -208,8 +208,8 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(tests_done) && !id(results_reported);'
+            lambda: "return id(tests_done) && !id(results_reported);"
           then:
-            - lambda: 'id(results_reported) = true;'
+            - lambda: "id(results_reported) = true;"
             - delay: 1.5s
             - script.execute: report_results

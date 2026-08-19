@@ -3,7 +3,7 @@ esphome:
 
 host:
 api:
-  batch_delay: 0ms  # Disable batching to receive every state transition
+  batch_delay: 0ms # Disable batching to receive every state transition
 logger:
   level: DEBUG
 

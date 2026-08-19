@@ -1,5 +1,5 @@
 esphome:
-  debug_scheduler: true  # Enable scheduler leak detection
+  debug_scheduler: true # Enable scheduler leak detection
   name: scheduler-removed-item-race
 
 host:
@@ -16,13 +16,13 @@ logger:
 globals:
   - id: test_passed
     type: bool
-    initial_value: 'true'
+    initial_value: "true"
   - id: removed_item_executed
     type: int
-    initial_value: '0'
+    initial_value: "0"
   - id: normal_item_executed
     type: int
-    initial_value: '0'
+    initial_value: "0"
 
 sensor:
   - platform: template

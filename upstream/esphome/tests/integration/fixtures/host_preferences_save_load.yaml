@@ -12,14 +12,14 @@ logger:
 api:
 
 preferences:
-  flash_write_interval: 0s  # Disable automatic saving for test control
+  flash_write_interval: 0s # Disable automatic saving for test control
 
 switch:
   - platform: template
     name: "Test Switch"
     id: test_switch
     optimistic: true
-    restore_mode: DISABLED  # Don't auto-restore for test control
+    restore_mode: DISABLED # Don't auto-restore for test control
 
 number:
   - platform: template
@@ -29,7 +29,7 @@ number:
     max_value: 100
     step: 0.1
     optimistic: true
-    restore_value: false  # Don't auto-restore for test control
+    restore_value: false # Don't auto-restore for test control
 
 button:
   - platform: template

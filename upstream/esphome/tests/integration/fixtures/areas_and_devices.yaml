@@ -14,13 +14,13 @@ esphome:
   devices:
     - id: light_controller_device
       name: Light Controller
-      area_id: living_room_area  # Uses top-level area
+      area_id: living_room_area # Uses top-level area
     - id: temp_sensor_device
       name: Temperature Sensor
       area_id: bedroom_area
     - id: motion_detector_device
       name: Motion Detector
-      area_id: living_room_area  # Reuses top-level area
+      area_id: living_room_area # Reuses top-level area
     - id: smart_switch_device
       name: Smart Switch
       area_id: kitchen_area

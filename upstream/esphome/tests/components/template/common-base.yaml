@@ -484,7 +484,7 @@ valve:
           state: OPEN
       - valve.control:
           id: template_valve
-          position: !lambda 'return 0.25f;'
+          position: !lambda "return 0.25f;"
     optimistic: true
 
 text:

@@ -110,11 +110,11 @@ script:
     then:
       - logger.log:
           format: "Queue test: START item %d"
-          args: ['value']
+          args: ["value"]
       - delay: 100ms
       - logger.log:
           format: "Queue test: END item %d"
-          args: ['value']
+          args: ["value"]
 
   # Test script 2: Ring buffer wrap test (max_runs=3)
   - id: wrap_script
@@ -125,11 +125,11 @@ script:
     then:
       - logger.log:
           format: "Ring buffer: START '%s'"
-          args: ['msg.c_str()']
+          args: ["msg.c_str()"]
       - delay: 50ms
       - logger.log:
           format: "Ring buffer: END '%s'"
-          args: ['msg.c_str()']
+          args: ["msg.c_str()"]
 
   # Test script 3: Stop test
   - id: stop_script
@@ -140,11 +140,11 @@ script:
     then:
       - logger.log:
           format: "Stop test: START %d"
-          args: ['num']
+          args: ["num"]
       - delay: 100ms
       - logger.log:
           format: "Stop test: END %d"
-          args: ['num']
+          args: ["num"]
 
   # Test script 4: Rejection test (max_runs=3)
   - id: rejection_script
@@ -155,11 +155,11 @@ script:
     then:
       - logger.log:
           format: "Rejection test: START %d"
-          args: ['val']
+          args: ["val"]
       - delay: 200ms
       - logger.log:
           format: "Rejection test: END %d"
-          args: ['val']
+          args: ["val"]
 
   # Test script 5: No parameters
   - id: no_params_script

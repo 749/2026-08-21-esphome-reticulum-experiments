@@ -2,10 +2,10 @@ esphome:
   on_boot:
     then:
       - sim800l.send_sms:
-          recipient: '+15551234567'
+          recipient: "+15551234567"
           message: Hello there
       - sim800l.dial:
-          recipient: '+15551234567'
+          recipient: "+15551234567"
       - sim800l.connect
       - sim800l.disconnect
       - sim800l.send_ussd:

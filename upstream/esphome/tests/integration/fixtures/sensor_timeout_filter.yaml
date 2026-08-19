@@ -3,7 +3,7 @@ esphome:
 
 host:
 api:
-  batch_delay: 0ms  # Disable batching to receive all state updates
+  batch_delay: 0ms # Disable batching to receive all state updates
 logger:
   level: DEBUG
 
@@ -37,7 +37,7 @@ sensor:
     filters:
       - timeout:
           timeout: 100ms
-          value: last  # Explicitly specify "last" mode to use TimeoutFilter class
+          value: last # Explicitly specify "last" mode to use TimeoutFilter class
 
   # Test 2: TimeoutFilter - reset behavior (same filter, different source)
   - platform: copy
@@ -47,7 +47,7 @@ sensor:
     filters:
       - timeout:
           timeout: 100ms
-          value: last  # Explicitly specify "last" mode
+          value: last # Explicitly specify "last" mode
 
   # Test 3: TimeoutFilterConfigured - static value mode
   - platform: copy

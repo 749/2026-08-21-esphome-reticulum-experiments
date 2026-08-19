@@ -95,7 +95,7 @@ button:
     on_press:
       - fan.turn_on:
           id: test_fan
-          speed: !lambda 'return 1;'
+          speed: !lambda "return 1;"
 
 # Exercise fan.turn_on inside triggers with non-empty Ts:
 #  - number.on_value: Ts = float (Python value type; previously raised

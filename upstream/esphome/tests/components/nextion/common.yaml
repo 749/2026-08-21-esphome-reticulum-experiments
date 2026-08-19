@@ -36,31 +36,31 @@ esphome:
     # Templated
     - binary_sensor.nextion.publish:
         id: r0_sensor
-        state: !lambda 'return true;'
+        state: !lambda "return true;"
 
     - binary_sensor.nextion.publish:
         id: r0_sensor
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return true;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return true;"
 
     - binary_sensor.nextion.publish:
         id: r0_sensor
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return true;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return true;"
 
     - binary_sensor.nextion.publish:
         id: r0_sensor
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return false;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return false;"
 
     - binary_sensor.nextion.publish:
         id: r0_sensor
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return false;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return false;"
 
     # Sensor publish action tests
     - sensor.nextion.publish:
@@ -94,31 +94,31 @@ esphome:
     # Templated
     - sensor.nextion.publish:
         id: testnumber
-        state: !lambda 'return 42.0;'
+        state: !lambda "return 42.0;"
 
     - sensor.nextion.publish:
         id: testnumber
-        state: !lambda 'return 42.0;'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return true;'
+        state: !lambda "return 42.0;"
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return true;"
 
     - sensor.nextion.publish:
         id: testnumber
-        state: !lambda 'return 42.0;'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return true;'
+        state: !lambda "return 42.0;"
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return true;"
 
     - sensor.nextion.publish:
         id: testnumber
-        state: !lambda 'return 42.0;'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return false;'
+        state: !lambda "return 42.0;"
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return false;"
 
     - sensor.nextion.publish:
         id: testnumber
-        state: !lambda 'return 42.0;'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return false;'
+        state: !lambda "return 42.0;"
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return false;"
 
     # Switch publish action tests
     - switch.nextion.publish:
@@ -152,54 +152,54 @@ esphome:
     # Templated
     - switch.nextion.publish:
         id: r0
-        state: !lambda 'return true;'
+        state: !lambda "return true;"
 
     - switch.nextion.publish:
         id: r0
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return true;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return true;"
 
     - switch.nextion.publish:
         id: r0
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return true;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return true;"
 
     - switch.nextion.publish:
         id: r0
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return false;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return false;"
 
     - switch.nextion.publish:
         id: r0
-        state: !lambda 'return true;'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return false;'
+        state: !lambda "return true;"
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return false;"
 
     # Test sensor publish action tests
     - text_sensor.nextion.publish:
         id: text0
-        state: 'Test'
+        state: "Test"
         publish_state: true
         send_to_nextion: true
 
     - text_sensor.nextion.publish:
         id: text0
-        state: 'Test'
+        state: "Test"
         publish_state: false
         send_to_nextion: true
 
     - text_sensor.nextion.publish:
         id: text0
-        state: 'Test'
+        state: "Test"
         publish_state: true
         send_to_nextion: false
 
     - text_sensor.nextion.publish:
         id: text0
-        state: 'Test'
+        state: "Test"
         publish_state: false
         send_to_nextion: false
 
@@ -211,26 +211,26 @@ esphome:
     - text_sensor.nextion.publish:
         id: text0
         state: !lambda 'return "Test";'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return true;'
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return true;"
 
     - text_sensor.nextion.publish:
         id: text0
         state: !lambda 'return "Test";'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return true;'
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return true;"
 
     - text_sensor.nextion.publish:
         id: text0
         state: !lambda 'return "Test";'
-        publish_state: !lambda 'return true;'
-        send_to_nextion: !lambda 'return false;'
+        publish_state: !lambda "return true;"
+        send_to_nextion: !lambda "return false;"
 
     - text_sensor.nextion.publish:
         id: text0
         state: !lambda 'return "Test";'
-        publish_state: !lambda 'return false;'
-        send_to_nextion: !lambda 'return false;'
+        publish_state: !lambda "return false;"
+        send_to_nextion: !lambda "return false;"
 
 wifi:
   ssid: MySSID
@@ -278,9 +278,9 @@ display:
     command_spacing: 5ms
     exit_reparse_on_start: true
     lambda: |-
-        ESP_LOGD("display","Display is being tested!");
+      ESP_LOGD("display","Display is being tested!");
     max_commands_per_loop: 20
-    max_queue_age: 5000ms         # Remove queue items after 5s
+    max_queue_age: 5000ms # Remove queue items after 5s
     max_queue_size: 50
     on_buffer_overflow:
       then:
@@ -322,14 +322,14 @@ display:
     on_touch:
       then:
         lambda: |-
-            ESP_LOGD("display",
-                "Display was touched at page %u, component %u, touch event: %s",
-                page_id, component_id, touch_event ? "press" : "release");
+          ESP_LOGD("display",
+              "Display was touched at page %u, component %u, touch event: %s",
+              page_id, component_id, touch_event ? "press" : "release");
     on_wake:
       then:
         lambda: 'ESP_LOGD("display","Display woke up");'
     start_up_page: 1
-    startup_override_ms: 10000ms  # Wait 10s for display ready
+    startup_override_ms: 10000ms # Wait 10s for display ready
     touch_sleep_timeout: 3
     update_interval: 5s
     wake_up_page: 2

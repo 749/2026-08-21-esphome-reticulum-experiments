@@ -2,7 +2,7 @@ esphome:
   name: rapid-transitions-test
 host:
 api:
-  batch_delay: 0ms  # Enable immediate sending for rapid transitions
+  batch_delay: 0ms # Enable immediate sending for rapid transitions
 logger:
   level: DEBUG
 

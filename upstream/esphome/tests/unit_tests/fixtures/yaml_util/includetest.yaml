@@ -12,7 +12,7 @@ esphome:
   # not overwritten by vars in the !include above
   name: ${name}
   name_add_mac_suffix: true
-  libraries: !include {file: includes/list.yaml, vars: {var1: Wire}}
+  libraries: !include { file: includes/list.yaml, vars: { var1: Wire } }
 
 esp8266:
-  board: !include {file: includes/scalar.yaml, vars: {var1: nodemcu}}
+  board: !include { file: includes/scalar.yaml, vars: { var1: nodemcu } }

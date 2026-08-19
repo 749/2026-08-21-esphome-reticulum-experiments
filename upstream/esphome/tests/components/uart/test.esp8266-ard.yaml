@@ -3,7 +3,7 @@ esphome:
     then:
       - uart.write:
           id: uart_id
-          data: 'Hello World'
+          data: "Hello World"
       - uart.write:
           id: uart_id
           data: [0x00, 0x20, 0x42]

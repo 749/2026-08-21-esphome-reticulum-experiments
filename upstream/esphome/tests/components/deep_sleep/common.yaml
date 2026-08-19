@@ -6,7 +6,7 @@ esphome:
       - deep_sleep.allow
       - if:
           condition:
-            lambda: 'return false;'
+            lambda: "return false;"
           then:
             - deep_sleep.enter:
                 sleep_duration: 60min

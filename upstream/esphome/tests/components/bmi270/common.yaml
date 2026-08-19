@@ -61,7 +61,7 @@ sensor:
 motion:
   - platform: bmi270
     id: bmi270_motion
-  # Accelerometer full-scale range: 2G | 4G | 8G | 16G
+    # Accelerometer full-scale range: 2G | 4G | 8G | 16G
     accelerometer_range: 4G
 
     # Accelerometer output data rate: 12_5HZ | 25HZ | 50HZ | 100HZ |

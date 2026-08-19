@@ -2,9 +2,7 @@
   "name": "ESPHome Dev",
   "context": "..",
   "dockerFile": "Dockerfile",
-  "postCreateCommand": [
-    "script/devcontainer-post-create"
-  ],
+  "postCreateCommand": ["script/devcontainer-post-create"],
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
@@ -45,12 +43,8 @@
         // mismatch the container's Python. See .devcontainer/Dockerfile (esphome-venv).
         "python.defaultInterpreterPath": "/home/esphome/.local/esphome-venv/bin/python",
         "python.terminal.activateEnvironment": true,
-        "pylint.args": [
-          "--rcfile=${workspaceFolder}/pyproject.toml"
-        ],
-        "flake8.args": [
-          "--config=${workspaceFolder}/.flake8"
-        ],
+        "pylint.args": ["--rcfile=${workspaceFolder}/pyproject.toml"],
+        "flake8.args": ["--config=${workspaceFolder}/.flake8"],
         "ruff.configuration": "${workspaceFolder}/pyproject.toml",
         "[python]": {
           // VS will say "Value is not accepted" before building the devcontainer, but the warning

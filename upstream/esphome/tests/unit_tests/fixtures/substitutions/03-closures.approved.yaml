@@ -9,10 +9,10 @@ package_result:
   - key79: Key should substitute to key79
 local_results:
   - The value of B is 5
-  - 'You will see, however, that
+  - "You will see, however, that
 
     ${A} is not substituted here, since
 
     it is out of scope.
 
-    '
+    "

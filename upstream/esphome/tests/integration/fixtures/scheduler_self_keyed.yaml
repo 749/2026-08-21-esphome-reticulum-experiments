@@ -1,5 +1,5 @@
 esphome:
-  debug_scheduler: true  # Enable scheduler leak detection
+  debug_scheduler: true # Enable scheduler leak detection
   name: scheduler-self-keyed-test
   on_boot:
     priority: -100
@@ -14,7 +14,7 @@ logger:
 globals:
   - id: tests_done
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 script:
   - id: test_self_keyed
@@ -106,7 +106,7 @@ interval:
     then:
       - if:
           condition:
-            lambda: 'return id(tests_done) == false;'
+            lambda: "return id(tests_done) == false;"
           then:
-            - lambda: 'id(tests_done) = true;'
+            - lambda: "id(tests_done) = true;"
             - script.execute: test_self_keyed

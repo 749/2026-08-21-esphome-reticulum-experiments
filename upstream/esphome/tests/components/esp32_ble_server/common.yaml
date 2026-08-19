@@ -25,7 +25,7 @@ esp32_ble_server:
               on_write:
                 logger.log:
                   format: "Descriptor write id %u, data %s"
-                  args: [id, 'format_hex_pretty(x.data(), x.size()).c_str()']
+                  args: [id, "format_hex_pretty(x.data(), x.size()).c_str()"]
               value:
                 data: "123.1"
                 type: float
@@ -63,7 +63,7 @@ esp32_ble_server:
                   ESP_LOGD("BLE", "Characteristic received: %s from %d", std::string(x.begin(), x.end()).c_str(), id);
               - ble_server.characteristic.set_value:
                   id: test_change_characteristic
-                  value: !lambda 'return bytebuffer::ByteBuffer::wrap({0x00, 0x01, 0x02}).get_data();'
+                  value: !lambda "return bytebuffer::ByteBuffer::wrap({0x00, 0x01, 0x02}).get_data();"
               - ble_server.characteristic.notify:
                   id: test_notify_characteristic
               - ble_server.descriptor.set_value:

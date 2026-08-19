@@ -47,19 +47,19 @@ modem on `/dev/ttyUSB0` to D1 minis on `/dev/ttyUSB2` (node A) and
 variant 2 (`node_variant=2`); the identities produce distinct Reticulum
 destinations and distinct hop-local ESP-NOW aliases.
 
-| Gate | Result | Evidence |
-|---|---:|---|
-| Raw bidirectional Buffer | PASS | 20 + 1,024 + 4,096 bytes, byte exact; one Channel DATA loss injected and recovered |
-| Native API functional | PASS | Hello, entity list, subscribe, initial/sensor/binary states, dedup, ten ordered switch commands |
-| Large logical API body | PASS | 1,004-byte protobuf body over 417-byte Buffer MDU |
-| 1,000 operations | PASS | 992 pings, 8 switches, 3 large bodies; zero loss, duplicate, ordering error, or disconnect |
-| 10,000 operations | PASS | 9,920 pings, 80 switches, 39 large bodies; zero loss, duplicate, ordering error, or disconnect |
-| 370-second idle | PASS | five server keepalives answered and post-idle client ping returned |
-| ESP8266 restart | PASS | cached-identity/path Link replacement, then Hello and ping |
-| ESP32 modem restart | PASS | serial reconfiguration, replacement Link, then ping |
-| Two simultaneous nodes | PASS | two destinations and Links; 25 pings and 10 ordered switch commands per node; zero cross-dispatch |
-| ESP8266 memory | PASS | static RAM 51,772 B; minimum heap 3,984 B during 10k; final sampled free heap 9,520 B |
-| Preserved roles | PASS | ESP8266 transport + leaf, ESP32 transport, and ESP32 modem all compile |
+| Gate                     | Result | Evidence                                                                                          |
+| ------------------------ | -----: | ------------------------------------------------------------------------------------------------- |
+| Raw bidirectional Buffer |   PASS | 20 + 1,024 + 4,096 bytes, byte exact; one Channel DATA loss injected and recovered                |
+| Native API functional    |   PASS | Hello, entity list, subscribe, initial/sensor/binary states, dedup, ten ordered switch commands   |
+| Large logical API body   |   PASS | 1,004-byte protobuf body over 417-byte Buffer MDU                                                 |
+| 1,000 operations         |   PASS | 992 pings, 8 switches, 3 large bodies; zero loss, duplicate, ordering error, or disconnect        |
+| 10,000 operations        |   PASS | 9,920 pings, 80 switches, 39 large bodies; zero loss, duplicate, ordering error, or disconnect    |
+| 370-second idle          |   PASS | five server keepalives answered and post-idle client ping returned                                |
+| ESP8266 restart          |   PASS | cached-identity/path Link replacement, then Hello and ping                                        |
+| ESP32 modem restart      |   PASS | serial reconfiguration, replacement Link, then ping                                               |
+| Two simultaneous nodes   |   PASS | two destinations and Links; 25 pings and 10 ordered switch commands per node; zero cross-dispatch |
+| ESP8266 memory           |   PASS | static RAM 51,772 B; minimum heap 3,984 B during 10k; final sampled free heap 9,520 B             |
+| Preserved roles          |   PASS | ESP8266 transport + leaf, ESP32 transport, and ESP32 modem all compile                            |
 
 The final 10,000-operation run took 1,192.920 seconds. Its modem counters were
 6,256 RX frames, 6,152 RX packets, 10,619 TX frames, 4,742 TX packets, 96 RX

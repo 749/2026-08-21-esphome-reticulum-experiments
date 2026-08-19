@@ -47,18 +47,18 @@ script:
     then:
       - logger.log:
           format: "Son script started with iteration %d"
-          args: ['iteration']
+          args: ["iteration"]
       - if:
           condition:
-            lambda: 'return iteration >= 5;'
+            lambda: "return iteration >= 5;"
           then:
             - logger.log:
                 format: "Son script delaying for iteration %d"
-                args: ['iteration']
+                args: ["iteration"]
             - delay: 100ms
       - logger.log:
           format: "Son script finished with iteration %d"
-          args: ['iteration']
+          args: ["iteration"]
 
   # Reproduces issue #12044: parent script with repeat loop
   - id: father_script
@@ -69,14 +69,14 @@ script:
           then:
             - logger.log:
                 format: "Father iteration %d: calling son"
-                args: ['iteration']
+                args: ["iteration"]
             - script.execute:
                 id: son_script
-                iteration: !lambda 'return iteration;'
+                iteration: !lambda "return iteration;"
             - script.wait: son_script
             - logger.log:
                 format: "Father iteration %d: son finished, wait returned"
-                args: ['iteration']
+                args: ["iteration"]
 
   # Reproduces issue #12043: script.wait hangs
   - id: show_start_page
@@ -96,11 +96,11 @@ script:
     then:
       - logger.log:
           format: "Int test: before delay, val=%d"
-          args: ['val']
+          args: ["val"]
       - delay: 50ms
       - logger.log:
           format: "Int test: after delay, val=%d"
-          args: ['val']
+          args: ["val"]
 
   # Test delay with string parameter
   - id: delay_with_string
@@ -110,11 +110,11 @@ script:
     then:
       - logger.log:
           format: "String test: before delay, msg=%s"
-          args: ['msg.c_str()']
+          args: ["msg.c_str()"]
       - delay: 50ms
       - logger.log:
           format: "String test: after delay, msg=%s"
-          args: ['msg.c_str()']
+          args: ["msg.c_str()"]
 
   # Test delay with float parameter
   - id: delay_with_float
@@ -124,8 +124,8 @@ script:
     then:
       - logger.log:
           format: "Float test: before delay, num=%.2f"
-          args: ['num']
+          args: ["num"]
       - delay: 50ms
       - logger.log:
           format: "Float test: after delay, num=%.2f"
-          args: ['num']
+          args: ["num"]

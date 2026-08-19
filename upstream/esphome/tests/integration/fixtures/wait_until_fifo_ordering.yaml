@@ -10,7 +10,7 @@ api:
         - logger.log: "=== TEST: wait_until should execute in FIFO order ==="
         - globals.set:
             id: gate_open
-            value: 'false'
+            value: "false"
         - delay: 100ms
         # Start multiple parallel executions of coordinator script
         # Each will call the shared waiter script, queueing in same wait_until
@@ -24,14 +24,14 @@ api:
         - logger.log: "Opening gate - all wait_until should complete now"
         - globals.set:
             id: gate_open
-            value: 'true'
+            value: "true"
         - delay: 500ms
         - logger.log: "Test complete"
 
 globals:
   - id: gate_open
     type: bool
-    initial_value: 'false'
+    initial_value: "false"
 
 script:
   # Shared waiter with single wait_until action (all coordinators call this)
@@ -43,7 +43,7 @@ script:
       - lambda: 'ESP_LOGD("main", "Queueing iteration %d", iter);'
       - wait_until:
           condition:
-            lambda: 'return id(gate_open);'
+            lambda: "return id(gate_open);"
           timeout: 5s
       - lambda: 'ESP_LOGD("main", "Completed iteration %d", iter);'
 

@@ -146,14 +146,14 @@ framing, shared-interface architecture, and optional Transport roles remain
 unchanged and compile-regressed. Full protocol and log details are in
 [`docs/channel-qualification.md`](docs/channel-qualification.md).
 
-| ESPHome carrier comparison | Standalone Packet | Buffer / Channel / Link |
-|---|---:|---:|
-| ESP8266 flash | 642,685 B | 671,897 B (+29,212 B) |
-| ESP8266 static RAM | 40,768 B | 51,772 B (+11,004 B) |
-| maximum tested logical API body | 379 B | 1,004 B |
-| functional Native API | PASS | PASS |
-| carrier endurance | not run | 10,000/10,000 PASS |
-| reliability owner | manual Packet receipt/replay | Channel |
+| ESPHome carrier comparison      |            Standalone Packet | Buffer / Channel / Link |
+| ------------------------------- | ---------------------------: | ----------------------: |
+| ESP8266 flash                   |                    642,685 B |   671,897 B (+29,212 B) |
+| ESP8266 static RAM              |                     40,768 B |    51,772 B (+11,004 B) |
+| maximum tested logical API body |                        379 B |                 1,004 B |
+| functional Native API           |                         PASS |                    PASS |
+| carrier endurance               |                      not run |      10,000/10,000 PASS |
+| reliability owner               | manual Packet receipt/replay |                 Channel |
 
 The Channel carrier costs materially more constrained RAM, but it removes the
 379-byte logical-message ceiling and replaces application-specific reliability
@@ -228,19 +228,19 @@ had a 383-byte plaintext and a 483-byte raw Reticulum representation, mapped to
 exactly two ESP-NOW payloads of 250 and 233 bytes. It waited for both MAC
 callbacks and a valid standalone proof before beginning the next transaction.
 
-| Result | Measurement |
-|---|---:|
-| Proven transactions | 1,000 / 1,000 |
-| Failures | 0 |
-| Physical data frames / positive callbacks | 2,000 / 2,000 |
-| Valid standalone proofs | 1,000 |
-| Total runtime | 760.345 s |
-| Proof latency min / mean / max | 576.440 / 592.630 / 638.358 ms |
-| Mean two-frame transport latency | 26.477 ms |
-| Minimum sender free heap | 32,216 B |
-| Final sender free heap | 34,568 B |
-| Final largest block | 32,992 B |
-| Final fragmentation | 5% |
+| Result                                    |                    Measurement |
+| ----------------------------------------- | -----------------------------: |
+| Proven transactions                       |                  1,000 / 1,000 |
+| Failures                                  |                              0 |
+| Physical data frames / positive callbacks |                  2,000 / 2,000 |
+| Valid standalone proofs                   |                          1,000 |
+| Total runtime                             |                      760.345 s |
+| Proof latency min / mean / max            | 576.440 / 592.630 / 638.358 ms |
+| Mean two-frame transport latency          |                      26.477 ms |
+| Minimum sender free heap                  |                       32,216 B |
+| Final sender free heap                    |                       34,568 B |
+| Final largest block                       |                       32,992 B |
+| Final fragmentation                       |                             5% |
 
 Checkpoint free heap was 33,736 bytes at every 100-transaction interval. There
 was no negative ESP-NOW callback, reset, watchdog message, orphan continuation,
@@ -331,18 +331,18 @@ and `results/logs/identity-derived-endurance-receiver-1000-20260813.log`.
 
 ## Reproducibility pins
 
-| Item | Exact version |
-|---|---|
-| microReticulum | `40fa628809d57140180c1c833559ab96fec992c1` (library 0.5.0) |
-| microStore | `0f28567fe00ab8ab14624a34c2e9e0a000a44c46` (0.1.7) |
-| attermann/Crypto | `984dc891330986c302a86c4e312d4f5abcc28359` (0.4.0) |
-| ArduinoJson | 7.4.3 |
-| MsgPack | 0.4.2; ArxContainer 0.7.0; ArxTypeTraits 0.3.2; DebugLog 0.8.4 |
-| PlatformIO | 6.1.19 |
-| espressif8266 platform | 4.2.1 |
-| ESP8266 Arduino core | 3.1.2 (`framework-arduinoespressif8266` 3.30102.0) |
-| compiler | xtensa-lx106-elf GCC 10.3.0 |
-| linker | GNU ld/binutils 2.32 |
+| Item                   | Exact version                                                  |
+| ---------------------- | -------------------------------------------------------------- |
+| microReticulum         | `40fa628809d57140180c1c833559ab96fec992c1` (library 0.5.0)     |
+| microStore             | `0f28567fe00ab8ab14624a34c2e9e0a000a44c46` (0.1.7)             |
+| attermann/Crypto       | `984dc891330986c302a86c4e312d4f5abcc28359` (0.4.0)             |
+| ArduinoJson            | 7.4.3                                                          |
+| MsgPack                | 0.4.2; ArxContainer 0.7.0; ArxTypeTraits 0.3.2; DebugLog 0.8.4 |
+| PlatformIO             | 6.1.19                                                         |
+| espressif8266 platform | 4.2.1                                                          |
+| ESP8266 Arduino core   | 3.1.2 (`framework-arduinoespressif8266` 3.30102.0)             |
+| compiler               | xtensa-lx106-elf GCC 10.3.0                                    |
+| linker                 | GNU ld/binutils 2.32                                           |
 
 The initial unmodified upstream native17 build failed because `Memory.h` uses
 fixed-width integer types without directly including `<cstdint>` under the host's
@@ -355,12 +355,12 @@ silently treated as an ESP8266 result.
 additional reserved RAM sections). Named sections come from
 `xtensa-lx106-elf-size -A`.
 
-| Build | Flash | Static RAM | `.text` total | `.rodata` | `.data` | `.bss` | Runtime heap |
-|---|---:|---:|---:|---:|---:|---:|---|
-| bare ESP8266 | 293,623 | 28,272 | 292,119 | 1,040 | 1,560 | 25,728 | hardware required |
-| microR linked, unused | 293,723 | 28,300 | 292,219 | 1,060 | 1,560 | 25,736 | hardware required |
-| Identity + Destination + packed packet | 485,697 | 33,140 | 484,129 | 3,916 | 1,624 | 27,656 | hardware required |
-| endpoint + ESP-NOW, exceptions + probes | 553,277 | 34,296 | 551,705 | 4,724 | 1,628 | 28,000 | 37,048 B minimum |
+| Build                                   |   Flash | Static RAM | `.text` total | `.rodata` | `.data` | `.bss` | Runtime heap      |
+| --------------------------------------- | ------: | ---------: | ------------: | --------: | ------: | -----: | ----------------- |
+| bare ESP8266                            | 293,623 |     28,272 |       292,119 |     1,040 |   1,560 | 25,728 | hardware required |
+| microR linked, unused                   | 293,723 |     28,300 |       292,219 |     1,060 |   1,560 | 25,736 | hardware required |
+| Identity + Destination + packed packet  | 485,697 |     33,140 |       484,129 |     3,916 |   1,624 | 27,656 | hardware required |
+| endpoint + ESP-NOW, exceptions + probes | 553,277 |     34,296 |       551,705 |     4,724 |   1,628 | 28,000 | 37,048 B minimum  |
 
 The hardware run measured 43,464 bytes free at application entry, 39,968 after
 Reticulum plus ESP-NOW initialization, 37,736 after encrypted packet packing,
@@ -478,15 +478,15 @@ scan, authentication, or association exists in the ESP-NOW data path.
 
 ## Required patches and failures classified
 
-| Failure | Class | Patch |
-|---|---|---|
-| ESP8266 `StringSumHelper` is incomplete | Arduino architecture API | omit two redundant overloads; `String` overload remains |
-| ESP8266 `Stream::read(buffer,size)` returns `int` | dependency/API | conditional covariant signature in microStore |
-| in-memory packet hash list instantiated with `PathStore` | minimal-profile bug | use the selected `BytesStore` type |
-| explicit `-flto` caused archive-plugin/link failure | toolchain flag | removed; retained `-Os`, sections and GC |
-| first hardware run aborted at `Transport::start()` | ESP8266 exception runtime | enabled `PIO_FRAMEWORK_ARDUINO_ENABLE_EXCEPTIONS`; removing `-fno-exceptions` alone selected the non-exception runtime library |
-| receive processing reset in ESP-NOW callback | architecture/context assumption | callback copies at most 250 bytes into a fixed buffer; Arduino loop performs Reticulum parsing/crypto |
-| filesystem-free start leaves Transport identity unset | initialization/minimal-profile bug | provision leaf Transport identity explicitly; separate upstream startup fix remains |
+| Failure                                                  | Class                              | Patch                                                                                                                          |
+| -------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ESP8266 `StringSumHelper` is incomplete                  | Arduino architecture API           | omit two redundant overloads; `String` overload remains                                                                        |
+| ESP8266 `Stream::read(buffer,size)` returns `int`        | dependency/API                     | conditional covariant signature in microStore                                                                                  |
+| in-memory packet hash list instantiated with `PathStore` | minimal-profile bug                | use the selected `BytesStore` type                                                                                             |
+| explicit `-flto` caused archive-plugin/link failure      | toolchain flag                     | removed; retained `-Os`, sections and GC                                                                                       |
+| first hardware run aborted at `Transport::start()`       | ESP8266 exception runtime          | enabled `PIO_FRAMEWORK_ARDUINO_ENABLE_EXCEPTIONS`; removing `-fno-exceptions` alone selected the non-exception runtime library |
+| receive processing reset in ESP-NOW callback             | architecture/context assumption    | callback copies at most 250 bytes into a fixed buffer; Arduino loop performs Reticulum parsing/crypto                          |
+| filesystem-free start leaves Transport identity unset    | initialization/minimal-profile bug | provision leaf Transport identity explicitly; separate upstream startup fix remains                                            |
 
 Patches are in `patches/`. No wire-format or cryptographic change was made.
 
@@ -708,10 +708,10 @@ node; those hardware results are recorded below.
 
 The connected boards were detected rather than assigned by port name:
 
-| Port | USB bridge | Target | Factory MAC | CPU |
-|---|---|---|---|---:|
-| `/dev/ttyUSB0` | CP2104 | ESP32-D0WDQ6 rev 1 | `a4:cf:12:24:94:00` | 240 MHz |
-| `/dev/ttyUSB1` | FT232R | ESP8266EX D1 mini | `3c:61:05:cf:d1:54` | 160 MHz |
+| Port           | USB bridge | Target             | Factory MAC         |     CPU |
+| -------------- | ---------- | ------------------ | ------------------- | ------: |
+| `/dev/ttyUSB0` | CP2104     | ESP32-D0WDQ6 rev 1 | `a4:cf:12:24:94:00` | 240 MHz |
+| `/dev/ttyUSB1` | FT232R     | ESP8266EX D1 mini  | `3c:61:05:cf:d1:54` | 160 MHz |
 
 The ESP32 used PlatformIO espressif32 6.12.0, Arduino-ESP32 2.0.17
 (`framework-arduinoespressif32` 3.20017.241212), ESP-IDF 4.4.7 and Xtensa GCC
@@ -741,10 +741,10 @@ Arduino-ESP32 exposes the supported `esp_wifi_set_mac(WIFI_IF_STA, mac)` and
 `esp_wifi_get_mac()` APIs. With ESP-NOW already initialized, the ESP32 switched
 among the same deterministic identity-derived aliases used by ESP8266:
 
-| Device identity | COMPLETE | START | CONT |
-|---|---|---|---|
+| Device identity  | COMPLETE            | START               | CONT                |
+| ---------------- | ------------------- | ------------------- | ------------------- |
 | ESP32 controller | `e6:84:23:d9:9d:10` | `e6:84:23:d9:9d:11` | `e6:84:23:d9:9d:12` |
-| ESP8266 node | `96:6b:ec:65:f3:2c` | `96:6b:ec:65:f3:2d` | `96:6b:ec:65:f3:2e` |
+| ESP8266 node     | `96:6b:ec:65:f3:2c` | `96:6b:ec:65:f3:2d` | `96:6b:ec:65:f3:2e` |
 
 The aliases matched the independent host derivation tool. ESP-NOW remained
 initialized, its peer table remained valid, and both nodes continued receiving
@@ -757,17 +757,17 @@ The final endurance run performed 1,000 bidirectional application transactions:
 500 sends and 500 receives on each board, alternating 8-byte direct and
 383-byte fragmented plaintext, with one valid standalone proof per send.
 
-| Endurance metric | ESP32 | ESP8266 |
-|---|---:|---:|
-| sent / received / byte-valid | 500 / 500 / 500 | 500 / 500 / 500 |
-| valid proofs / timeouts | 500 / 0 | 500 / 0 |
-| queue drops / orphan continuations | 0 / 0 | 0 / 0 |
-| minimum free heap | 248,032 B | 32,096 B |
-| checkpoint largest block | 110,580 B | >=28,944 B |
-| checkpoint fragmentation | not reported by ESP32 API | 5--10% |
-| proof latency min / mean / max | 350.076 / 522.303 / 533.330 ms | 346.811 / 357.879 / 370.926 ms |
-| physical transport mean | 6.957 ms | 4.629 ms |
-| MAC switch min / mean / max | 121 / 394.4 / 993 us | 13 / 214.7 / 941 us |
+| Endurance metric                   |                          ESP32 |                        ESP8266 |
+| ---------------------------------- | -----------------------------: | -----------------------------: |
+| sent / received / byte-valid       |                500 / 500 / 500 |                500 / 500 / 500 |
+| valid proofs / timeouts            |                        500 / 0 |                        500 / 0 |
+| queue drops / orphan continuations |                          0 / 0 |                          0 / 0 |
+| minimum free heap                  |                      248,032 B |                       32,096 B |
+| checkpoint largest block           |                      110,580 B |                     >=28,944 B |
+| checkpoint fragmentation           |      not reported by ESP32 API |                         5--10% |
+| proof latency min / mean / max     | 350.076 / 522.303 / 533.330 ms | 346.811 / 357.879 / 370.926 ms |
+| physical transport mean            |                       6.957 ms |                       4.629 ms |
+| MAC switch min / mean / max        |           121 / 394.4 / 993 us |            13 / 214.7 / 941 us |
 
 The flat checkpoints and zero error counters show no progressive heap decline,
 stuck reassembly, stuck proof state, reset or watchdog event. An earlier
@@ -850,11 +850,11 @@ dispatch and re-proves the identical packet. Both remain above the modem.
 
 Current clean builds are:
 
-| Profile | Flash | Static RAM | Status |
-|---|---:|---:|---|
-| ESP32 opaque modem | 735,593 B | 49,304 B | compile + hardware functional |
-| ESP32 embedded controller | 1,025,353 B | 54,436 B | regression compile proven |
-| ESP32 standalone Transport | 951,441 B | 51,060 B | compile + boot proven |
+| Profile                    |       Flash | Static RAM | Status                        |
+| -------------------------- | ----------: | ---------: | ----------------------------- |
+| ESP32 opaque modem         |   735,593 B |   49,304 B | compile + hardware functional |
+| ESP32 embedded controller  | 1,025,353 B |   54,436 B | regression compile proven     |
+| ESP32 standalone Transport |   951,441 B |   51,060 B | compile + boot proven         |
 
 The modem removes **289,760 B flash** and **5,132 B static RAM** relative to the
 current embedded-controller build (and 215,848 B / 1,756 B relative to the
@@ -941,11 +941,11 @@ milestone.
 On 2026-08-14 the attached boards were detected by USB bridge, chip probe and
 factory MAC rather than assumed from tty numbering:
 
-| Port | Bridge | Chip | Factory MAC |
-|---|---|---|---|
+| Port           | Bridge                                | Chip               | Factory MAC         |
+| -------------- | ------------------------------------- | ------------------ | ------------------- |
 | `/dev/ttyUSB0` | CP2104 `10c4:ea60`, serial `01B96197` | ESP32-D0WDQ6 rev 1 | `a4:cf:12:24:94:00` |
-| `/dev/ttyUSB1` | FT232R `0403:6001` | ESP8266EX | `3c:61:05:cf:d1:54` |
-| `/dev/ttyUSB2` | FT232R `0403:6001` | ESP8266EX | `8c:aa:b5:7b:db:35` |
+| `/dev/ttyUSB1` | FT232R `0403:6001`                    | ESP8266EX          | `3c:61:05:cf:d1:54` |
+| `/dev/ttyUSB2` | FT232R `0403:6001`                    | ESP8266EX          | `8c:aa:b5:7b:db:35` |
 
 The raw three-role harness used channel 1 with no AP association and broadcast
 destination `ff:ff:ff:ff:ff:ff`. It completed the first acceptance gate:
@@ -977,11 +977,11 @@ cannot validate accidentally.
 
 The ESP32 captured all required reassembly cases:
 
-| Physical order observed at ESP32 | Result |
-|---|---|
-| `A_START, B_START, A_CONT, B_CONT` | `active=2`, then exact A 500 B with one B slot remaining, then exact B 500 B |
-| `A_START, B_START, B_CONT, A_CONT` | `active=2`, then exact B 500 B with one A slot remaining, then exact A 500 B |
-| `A_START, B_COMPLETE, A_CONT` | B's exact 50-byte COMPLETE arrived while `active=1`; A then reassembled to exact 500 B |
+| Physical order observed at ESP32   | Result                                                                                 |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| `A_START, B_START, A_CONT, B_CONT` | `active=2`, then exact A 500 B with one B slot remaining, then exact B 500 B           |
+| `A_START, B_START, B_CONT, A_CONT` | `active=2`, then exact B 500 B with one A slot remaining, then exact A 500 B           |
+| `A_START, B_COMPLETE, A_CONT`      | B's exact 50-byte COMPLETE arrived while `active=1`; A then reassembled to exact 500 B |
 
 The first row is visible in the stage-2 and stage-3 ESP32 captures; the second
 and third are together in the stage-3 ESP32 capture. The A/B logs independently
@@ -1006,11 +1006,11 @@ partial captures are retained alongside them.
 
 The reliability work used channel 1 and the following verified hardware map:
 
-| role | serial device | factory MAC | Reticulum destination | COMPLETE MAC |
-|---|---|---|---|---|
+| role             | serial device  | factory MAC         | Reticulum destination              | COMPLETE MAC        |
+| ---------------- | -------------- | ------------------- | ---------------------------------- | ------------------- |
 | ESP32 controller | `/dev/ttyUSB0` | `a4:cf:12:24:94:00` | `cc2ff96ae486eeda8b6e6d5e0b20dd17` | `e6:84:23:d9:9d:10` |
-| ESP8266 A | `/dev/ttyUSB1` | `3c:61:05:cf:d1:54` | `885c5e8046967bd1b7ec4284536acf7e` | `96:6b:ec:65:f3:2c` |
-| ESP8266 B | `/dev/ttyUSB2` | `8c:aa:b5:7b:db:35` | `c1f9a9751517544ba902b9c9c1be6d51` | `0a:62:f2:56:fd:c8` |
+| ESP8266 A        | `/dev/ttyUSB1` | `3c:61:05:cf:d1:54` | `885c5e8046967bd1b7ec4284536acf7e` | `96:6b:ec:65:f3:2c` |
+| ESP8266 B        | `/dev/ttyUSB2` | `8c:aa:b5:7b:db:35` | `c1f9a9751517544ba902b9c9c1be6d51` | `0a:62:f2:56:fd:c8` |
 
 Boot-time checks log all configured 64-byte public identities, destination
 hashes and derived COMPLETE aliases on every environment. In particular, A is
@@ -1093,15 +1093,15 @@ Controlled hooks drop complete Reticulum DATA or PROOF transmissions above
 framing; they do not synthesize radio acknowledgements. Hardware acceptance
 covered:
 
-| case | direction/payload | result |
-|---|---|---|
-| DATA lost | controller→A, 8-byte plaintext / 115 raw | identical attempt 2; one A dispatch; proof success |
-| DATA lost | controller→B, 383-byte plaintext / 483 raw | identical attempt 2; one B dispatch; proof success |
-| DATA lost | A→controller, 383 / 483 | identical attempt 2; one controller dispatch; proof success |
-| DATA lost | B→controller, 8 / 115 | identical retry; one controller dispatch; proof success |
-| PROOF lost | controller→A and controller→B | target suppressed duplicate DATA and replayed proof; one dispatch |
-| PROOF lost | A→controller and B→controller | controller suppressed duplicate DATA and replayed proof; one dispatch |
-| all attempts lost | controller→A small | seven identical attempts exhausted; transaction 2 and later transactions worked |
+| case              | direction/payload                          | result                                                                          |
+| ----------------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
+| DATA lost         | controller→A, 8-byte plaintext / 115 raw   | identical attempt 2; one A dispatch; proof success                              |
+| DATA lost         | controller→B, 383-byte plaintext / 483 raw | identical attempt 2; one B dispatch; proof success                              |
+| DATA lost         | A→controller, 383 / 483                    | identical attempt 2; one controller dispatch; proof success                     |
+| DATA lost         | B→controller, 8 / 115                      | identical retry; one controller dispatch; proof success                         |
+| PROOF lost        | controller→A and controller→B              | target suppressed duplicate DATA and replayed proof; one dispatch               |
+| PROOF lost        | A→controller and B→controller              | controller suppressed duplicate DATA and replayed proof; one dispatch           |
+| all attempts lost | controller→A small                         | seven identical attempts exhausted; transaction 2 and later transactions worked |
 
 Every retry log includes transaction ID, Reticulum packet hash, raw length,
 eight-byte SHA-256 prefix, attempt and an identical-byte assertion. All forced
@@ -1122,12 +1122,12 @@ independently proven leaf responses. Thus it contains 2,000 successful DATA
 deliveries, not 2,000 physical attempts. Aggregate DATA attempts were 2,140:
 
 | attempt | successes | percent of 2,000 DATA deliveries |
-|---:|---:|---:|
-| 1 | 1,874 | 93.70% |
-| 2 | 113 | 5.65% |
-| 3 | 12 | 0.60% |
-| 4 | 1 | 0.05% |
-| 5 | 0 | 0.00% |
+| ------: | --------: | -------------------------------: |
+|       1 |     1,874 |                           93.70% |
+|       2 |       113 |                            5.65% |
+|       3 |        12 |                            0.60% |
+|       4 |         1 |                            0.05% |
+|       5 |         0 |                            0.00% |
 
 There were zero exhausted transactions and zero application duplicates. An
 independent scan of every `(origin, sequence)` dispatch found 1,000/1,000
@@ -1140,12 +1140,12 @@ recovered by retry, with no cross-source corruption.
 
 Direction and size split:
 
-| DATA direction | plaintext/raw | attempt-1 | later attempts | logical latency mean |
-|---|---:|---:|---:|---:|
-| controller→A | 8 / 115 | 495/500 (99.0%) | 4 / 1 / 0 / 0 | 389.9 ms |
-| controller→B | 383 / 483 | 422/500 (84.4%) | 67 / 10 / 1 / 0 | 937.0 ms |
-| A→controller | 383 / 483 | 493/500 (98.6%) | 7 / 0 / 0 / 0 | 425.4 ms |
-| B→controller | 8 / 115 | 464/500 (92.8%) | 35 / 1 / 0 / 0 | 598.5 ms |
+| DATA direction | plaintext/raw |       attempt-1 |  later attempts | logical latency mean |
+| -------------- | ------------: | --------------: | --------------: | -------------------: |
+| controller→A   |       8 / 115 | 495/500 (99.0%) |   4 / 1 / 0 / 0 |             389.9 ms |
+| controller→B   |     383 / 483 | 422/500 (84.4%) | 67 / 10 / 1 / 0 |             937.0 ms |
+| A→controller   |     383 / 483 | 493/500 (98.6%) |   7 / 0 / 0 / 0 |             425.4 ms |
+| B→controller   |       8 / 115 | 464/500 (92.8%) |  35 / 1 / 0 / 0 |             598.5 ms |
 
 “Later attempts” lists attempt 2 / 3 / 4 / 5. Logical latency includes each
 three-second proof timeout and retry backoff, rather than only the final
@@ -1165,14 +1165,14 @@ proves 20,000 logical DATA deliveries. Those deliveries required 21,256 DATA
 attempts, for a mean of 1.0628 attempts per logical DATA packet:
 
 | successful attempt | deliveries | percent |
-|---:|---:|---:|
-| 1 | 18,897 | 94.485% |
-| 2 | 972 | 4.860% |
-| 3 | 110 | 0.550% |
-| 4 | 20 | 0.100% |
-| 5 | 1 | 0.005% |
-| 6 | 0 | 0.000% |
-| 7 | 0 | 0.000% |
+| -----------------: | ---------: | ------: |
+|                  1 |     18,897 | 94.485% |
+|                  2 |        972 |  4.860% |
+|                  3 |        110 |  0.550% |
+|                  4 |         20 |  0.100% |
+|                  5 |          1 |  0.005% |
+|                  6 |          0 |  0.000% |
+|                  7 |          0 |  0.000% |
 
 Retry exhaustion and duplicate application dispatch were both zero. An
 independent raw-log scan found exactly 20,000 unique `(origin, sequence)`
@@ -1184,12 +1184,12 @@ ESP-NOW acknowledgement frame.
 
 Direction and size remained asymmetric:
 
-| DATA direction | plaintext/raw | attempt 1 | attempts 2 / 3 / 4 / 5 / 6 / 7 | mean attempts | logical latency mean |
-|---|---:|---:|---:|---:|---:|
-| controller→A | 8 / 115 | 4,927/5,000 (98.54%) | 73 / 0 / 0 / 0 / 0 / 0 | 1.0146 | 398.8 ms |
-| controller→B | 383 / 483 | 4,295/5,000 (85.90%) | 594 / 91 / 19 / 1 / 0 / 0 | 1.1674 | 897.3 ms |
-| A→controller | 383 / 483 | 4,926/5,000 (98.52%) | 72 / 2 / 0 / 0 / 0 / 0 | 1.0152 | 429.1 ms |
-| B→controller | 8 / 115 | 4,749/5,000 (94.98%) | 233 / 17 / 1 / 0 / 0 / 0 | 1.0540 | 537.0 ms |
+| DATA direction | plaintext/raw |            attempt 1 | attempts 2 / 3 / 4 / 5 / 6 / 7 | mean attempts | logical latency mean |
+| -------------- | ------------: | -------------------: | -----------------------------: | ------------: | -------------------: |
+| controller→A   |       8 / 115 | 4,927/5,000 (98.54%) |         73 / 0 / 0 / 0 / 0 / 0 |        1.0146 |             398.8 ms |
+| controller→B   |     383 / 483 | 4,295/5,000 (85.90%) |      594 / 91 / 19 / 1 / 0 / 0 |        1.1674 |             897.3 ms |
+| A→controller   |     383 / 483 | 4,926/5,000 (98.52%) |         72 / 2 / 0 / 0 / 0 / 0 |        1.0152 |             429.1 ms |
+| B→controller   |       8 / 115 | 4,749/5,000 (94.98%) |       233 / 17 / 1 / 0 / 0 / 0 |        1.0540 |             537.0 ms |
 
 The controller-to-B fragmented path is significantly worse than
 controller-to-A small traffic; fragmentation alone is not the full cause,
@@ -1219,19 +1219,19 @@ transaction to proceed. Raw logs are
 
 ### Broadcast versus unicast and recommendation
 
-| measurement | MAC_ROLE unicast baseline | MAC_ROLE broadcast + RNS retry |
-|---|---:|---:|
-| logical DATA deliveries | 1,000 | 20,000 |
-| logical successes / final failures | 1,000 / 0 | 20,000 / 0 |
-| first-attempt success | 100% observed | 94.485% |
-| mean DATA attempts | 1.0000 | 1.0628 |
-| duplicate application dispatch | 0 | 0 |
-| proof timeouts / retry exhaustion | 0 / 0 | 1,256 / 0 |
-| final-attempt proof RTT mean | 440.1 ms weighted baseline | 369.6 ms |
-| policy-adjusted logical latency mean | same as proof RTT | 565.5 ms |
-| queue drops / hard reassembly errors / resets | 0 / 0 / 0 | 0 / 0 / 0 |
-| ESP32 minimum heap | 248,032 B | 209,972 B |
-| ESP8266 minimum heap | 32,096 B | A 22,064 B; B 23,312 B |
+| measurement                                   |  MAC_ROLE unicast baseline | MAC_ROLE broadcast + RNS retry |
+| --------------------------------------------- | -------------------------: | -----------------------------: |
+| logical DATA deliveries                       |                      1,000 |                         20,000 |
+| logical successes / final failures            |                  1,000 / 0 |                     20,000 / 0 |
+| first-attempt success                         |              100% observed |                        94.485% |
+| mean DATA attempts                            |                     1.0000 |                         1.0628 |
+| duplicate application dispatch                |                          0 |                              0 |
+| proof timeouts / retry exhaustion             |                      0 / 0 |                      1,256 / 0 |
+| final-attempt proof RTT mean                  | 440.1 ms weighted baseline |                       369.6 ms |
+| policy-adjusted logical latency mean          |          same as proof RTT |                       565.5 ms |
+| queue drops / hard reassembly errors / resets |                  0 / 0 / 0 |                      0 / 0 / 0 |
+| ESP32 minimum heap                            |                  248,032 B |                      209,972 B |
+| ESP8266 minimum heap                          |                   32,096 B |         A 22,064 B; B 23,312 B |
 
 The broadcast mode consumes more RAM in this instrumented three-node harness
 and has a retry-driven latency tail, especially controller-to-B. Nevertheless,

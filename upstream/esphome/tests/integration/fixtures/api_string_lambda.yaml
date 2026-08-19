@@ -18,13 +18,13 @@ api:
         # where x is already a string. This would fail to compile in 2025.7.0b5
         # with "no matching function for call to 'to_string(std::string)'"
         # This is the exact case from issue #9539
-        - homeassistant.tag_scanned: !lambda 'return input_string.c_str();'
+        - homeassistant.tag_scanned: !lambda "return input_string.c_str();"
 
         # Also test with homeassistant.event to verify our fix works with data fields
         - homeassistant.event:
             event: esphome.test_string_lambda
             data:
-              value: !lambda 'return input_string.c_str();'
+              value: !lambda "return input_string.c_str();"
 
     # Service that tests int lambda functionality
     - action: test_int_lambda
@@ -41,7 +41,7 @@ api:
         - homeassistant.event:
             event: esphome.test_int_lambda
             data:
-              value: !lambda 'return input_number;'
+              value: !lambda "return input_number;"
 
     # Service that tests float lambda functionality
     - action: test_float_lambda
@@ -58,7 +58,7 @@ api:
         - homeassistant.event:
             event: esphome.test_float_lambda
             data:
-              value: !lambda 'return input_float;'
+              value: !lambda "return input_float;"
 
     # Service that tests char* lambda functionality (e.g., from itoa or sprintf)
     - action: test_char_ptr_lambda
@@ -79,7 +79,7 @@ api:
               # Test snprintf returning char*
               decimal_value: !lambda 'static char buffer[20]; snprintf(buffer, sizeof(buffer), "%d", input_number); return buffer;'
               # Test strdup returning char* (dynamically allocated)
-              string_copy: !lambda 'return strdup(input_string.c_str());'
+              string_copy: !lambda "return strdup(input_string.c_str());"
               # Test string literal (const char*)
               literal: !lambda 'return "test literal";'
 

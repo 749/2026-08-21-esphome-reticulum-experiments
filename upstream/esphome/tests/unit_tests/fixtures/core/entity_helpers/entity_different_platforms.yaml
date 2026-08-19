@@ -11,10 +11,10 @@ sensor:
 
 binary_sensor:
   - platform: template
-    name: "Status"  # Same name, different platform - should pass
+    name: "Status" # Same name, different platform - should pass
     lambda: return true;
 
 text_sensor:
   - platform: template
-    name: "Status"  # Same name, different platform - should pass
+    name: "Status" # Same name, different platform - should pass
     lambda: return {"OK"};

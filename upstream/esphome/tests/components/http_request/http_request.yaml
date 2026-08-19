@@ -76,7 +76,7 @@ esphome:
               # Same with json: lambda variant, exercises json_func_ path
               - http_request.post:
                   url: https://esphome.io
-                  json: !lambda "root[\"status\"] = \"ok\";"
+                  json: !lambda 'root["status"] = "ok";'
 
 http_request:
   useragent: esphome/tagreader

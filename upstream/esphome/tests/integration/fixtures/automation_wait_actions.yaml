@@ -29,7 +29,7 @@ api:
         - delay: 100ms
         - globals.set:
             id: test_flag
-            value: 'true'
+            value: "true"
 
     # Test 2: Trigger script.wait automation 5 times rapidly
     - action: test_script_wait
@@ -82,12 +82,12 @@ globals:
   - id: test_flag
     type: bool
     restore_value: false
-    initial_value: 'false'
+    initial_value: "false"
 
   - id: timeout_flag
     type: bool
     restore_value: false
-    initial_value: 'false'
+    initial_value: "false"
 
 # Sensors with wait_until/script.wait in their on_value automations
 sensor:

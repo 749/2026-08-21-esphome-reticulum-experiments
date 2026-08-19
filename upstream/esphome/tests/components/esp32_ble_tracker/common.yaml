@@ -38,7 +38,7 @@ esp32_ble_tracker:
   on_scan_end:
     - then:
         - lambda: |-
-             ESP_LOGD("ble_auto", "The scan has ended!");
+            ESP_LOGD("ble_auto", "The scan has ended!");
 
 wifi:
   ssid: MySSID

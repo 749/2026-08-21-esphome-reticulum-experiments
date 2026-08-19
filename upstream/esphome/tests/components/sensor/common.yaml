@@ -13,7 +13,7 @@ sensor:
     filters:
       - min:
           window_size: 10
-          send_every: 10  # Batch window → StreamingMinFilter
+          send_every: 10 # Batch window → StreamingMinFilter
 
   - platform: copy
     source_id: source_sensor
@@ -21,7 +21,7 @@ sensor:
     filters:
       - max:
           window_size: 10
-          send_every: 10  # Batch window → StreamingMaxFilter
+          send_every: 10 # Batch window → StreamingMaxFilter
 
   - platform: copy
     source_id: source_sensor
@@ -29,7 +29,7 @@ sensor:
     filters:
       - sliding_window_moving_average:
           window_size: 10
-          send_every: 10  # Batch window → StreamingMovingAverageFilter
+          send_every: 10 # Batch window → StreamingMovingAverageFilter
 
   # Sliding window filters (window_size != send_every) - uses SlidingWindowFilter base class with ring buffer
   - platform: copy
@@ -38,7 +38,7 @@ sensor:
     filters:
       - min:
           window_size: 10
-          send_every: 5  # Sliding window → MinFilter with ring buffer
+          send_every: 5 # Sliding window → MinFilter with ring buffer
 
   - platform: copy
     source_id: source_sensor
@@ -46,7 +46,7 @@ sensor:
     filters:
       - max:
           window_size: 10
-          send_every: 5  # Sliding window → MaxFilter with ring buffer
+          send_every: 5 # Sliding window → MaxFilter with ring buffer
 
   - platform: copy
     source_id: source_sensor
@@ -54,7 +54,7 @@ sensor:
     filters:
       - median:
           window_size: 10
-          send_every: 5  # Sliding window → MedianFilter with ring buffer
+          send_every: 5 # Sliding window → MedianFilter with ring buffer
 
   - platform: copy
     source_id: source_sensor
@@ -63,7 +63,7 @@ sensor:
       - quantile:
           window_size: 10
           send_every: 5
-          quantile: 0.9  # Sliding window → QuantileFilter with ring buffer
+          quantile: 0.9 # Sliding window → QuantileFilter with ring buffer
 
   - platform: copy
     source_id: source_sensor
@@ -71,7 +71,7 @@ sensor:
     filters:
       - sliding_window_moving_average:
           window_size: 10
-          send_every: 5  # Sliding window → SlidingWindowMovingAverageFilter with ring buffer
+          send_every: 5 # Sliding window → SlidingWindowMovingAverageFilter with ring buffer
 
   # Edge cases
   - platform: copy
@@ -80,7 +80,7 @@ sensor:
     filters:
       - min:
           window_size: 1000
-          send_every: 1000  # Large batch → StreamingMinFilter (4 bytes, not 4KB)
+          send_every: 1000 # Large batch → StreamingMinFilter (4 bytes, not 4KB)
 
   - platform: copy
     source_id: source_sensor
@@ -88,7 +88,7 @@ sensor:
     filters:
       - median:
           window_size: 3
-          send_every: 1  # Frequent output → MedianFilter with 3-element ring buffer
+          send_every: 1 # Frequent output → MedianFilter with 3-element ring buffer
 
   # send_first_at parameter test
   - platform: copy
@@ -98,7 +98,7 @@ sensor:
       - max:
           window_size: 10
           send_every: 10
-          send_first_at: 1  # Send after first value
+          send_first_at: 1 # Send after first value
 
   # ValueListFilter-based filters tests
   # FilterOutValueFilter - single value
@@ -106,21 +106,21 @@ sensor:
     source_id: source_sensor
     name: "Filter Out Single Value"
     filters:
-      - filter_out: 42.0  # Should filter out exactly 42.0
+      - filter_out: 42.0 # Should filter out exactly 42.0
 
   # FilterOutValueFilter - multiple values
   - platform: copy
     source_id: source_sensor
     name: "Filter Out Multiple Values"
     filters:
-      - filter_out: [0.0, 42.0, 100.0]  # List of values to filter
+      - filter_out: [0.0, 42.0, 100.0] # List of values to filter
 
   # FilterOutValueFilter - with NaN
   - platform: copy
     source_id: source_sensor
     name: "Filter Out NaN"
     filters:
-      - filter_out: nan  # Filter out NaN values
+      - filter_out: nan # Filter out NaN values
 
   # FilterOutValueFilter - mixed values with NaN
   - platform: copy
@@ -136,7 +136,7 @@ sensor:
     filters:
       - throttle_with_priority:
           timeout: 1000ms
-          value: 42.0  # Priority value bypasses throttle
+          value: 42.0 # Priority value bypasses throttle
 
   # ThrottleWithPriorityFilter - multiple priority values
   - platform: copy
@@ -145,7 +145,7 @@ sensor:
     filters:
       - throttle_with_priority:
           timeout: 500ms
-          value: [0.0, 42.0, 100.0]  # Multiple priority values
+          value: [0.0, 42.0, 100.0] # Multiple priority values
 
   # ThrottleWithPriorityFilter - with NaN priority
   - platform: copy
@@ -154,7 +154,7 @@ sensor:
     filters:
       - throttle_with_priority:
           timeout: 1000ms
-          value: nan  # NaN as priority value
+          value: nan # NaN as priority value
 
   # Combined filters - FilterOutValueFilter + other filters
   - platform: copy
